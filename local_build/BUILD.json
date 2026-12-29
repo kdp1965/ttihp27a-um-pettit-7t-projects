@@ -1,0 +1,29 @@
+{
+  "top": "tt_um_pettit_7t_projects",
+  "container_run": "build/ihp-sg13cmos5l/tt_um_pettit_7t_projects/src/runs/c5",
+  "container_metrics": {
+    "route__drc_errors": 0,
+    "magic__drc_error__count": 0,
+    "magic__illegal_overlap__count": 0,
+    "design__lvs_error__count": 0,
+    "antenna__violating__nets": 0,
+    "antenna__violating__pins": 0,
+    "design__power_grid_violation__count": 0,
+    "timing__setup_vio__count": 0,
+    "timing__hold_vio__count": 0
+  },
+  "slots": {
+    "tall": {
+      "macro": "tt_um_pettit_tall_test",
+      "select": 3
+    },
+    "proj2": {
+      "macro": "tt_um_pettit_adpcm_7t",
+      "select": 0
+    },
+    "proj4": {
+      "macro": "tt_um_pettit_microcpu_7t",
+      "select": 1
+    }
+  }
+}

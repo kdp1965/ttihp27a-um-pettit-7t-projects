@@ -1,0 +1,124 @@
+# Building the projects tile
+
+The 1x1 tile `tt_um_pettit_7t_projects` is the shuttle's micro tile container with its
+left column made one slot two micro tiles high, holding Ken's designs on Michael Bell's
+sg13cmos5l7t library: the 1x2 micro tile on the left, the Micro ADPCM and the MicroCPU
+ports on the right. The characterization tile (ttihp27a-um-pettit-7t-char-quad) is the
+shuttle's container unchanged; this one is the next step, a container of our own.
+
+## The geometry (2026-12-29)
+
+The shuttle's container (tt-support-tools `micro_container.py` at a329b99, the `tt`
+symlink) is a 1x1 (202.08 x 154.98 um) with four 86.40 x 68.04 micro tile slots: at
+(0, 0) and (0, 69.84) upright, at (115.68, 0) and (115.68, 69.84) mirrored so every tile's
+pins face the spine between the columns. Each slot is a placeholder macro 87.60 wide: the
+tile, then a jumper on every one of its 18 Metal3 pins (the pin extended 0.6 um out of the
+tile, a Via3 up to a Metal4 bridge running 1.26 um upward, a Via3 down onto a 0.6 x 0.29
+Metal3 landing pad, the placeholder's pin). The container's Metal4 power stripes (2.1 um,
+pairs every 30 um at x 12.88/16.98 + 30k) cross the slots and connect to the tiles' Metal3
+straps (11.34 + 15.12k) through vias; the container's own cells live in the strip above the
+slots (y 137.88 to 151.20) and in the spine.
+
+What this tile changes:
+
+- the left column is one slot: the tile 96.48 x 135.24 (86.40 + 10.08, twenty-one more
+  sites; 2.64 short of two slots and the 1.80 gap, see c3 below), at (0, 0) upright. The spine's left edge moves from
+  87.60 to 97.68; the Metal4 stripe pair in the spine (102.88/106.98) stays clear of both
+  sides' landing pads (97.08-97.68 and 114.48-115.08).
+- the tall tile's 18 micro tile pins sit on its right edge in the upper half (clk at
+  69.30, every 3.78 to uo_out[7] at 133.56, 1.68 below the top as the template's), facing
+  the upper right tile's; the lower leg's slot is gone.
+- its 18 uio pins (in, out, oe x 6) sit on its top edge, in three groups of six
+  at a 2.88 um pitch (x 21.12-35.52, 51.36-65.76, 79.68-94.08) between the Metal4 stripe
+  pairs over the tile (12.88/16.98, 42.88/46.98, 72.88/76.98). Their jumpers are the
+  shuttle's turned upward: the pin extended 0.6 above the tile, Via3, a Metal4 bridge
+  (Metal4 is the vertical layer) 1.26 up, Via3, the landing pad 2.15 above the tile's top
+  edge. The placeholder is 97.68 x 137.39.
+- the select moves to uio_in[7:6] (3 the tall tile, 0 and 1 the right tiles, 2 nothing),
+  and uio[5:0] are wired to the tall tile. With the QSPI Pmod, 3 deselects the PSRAMs.
+- the tall tile's power grid is the micro tile's on seven-track rows: the Metal3 straps at
+  11.34 + 15.12k (PDN_HOFFSET 8.40 on the 2.94 um margin row, eight straps to 117.18), the
+  Metal2 stripe pairs at the ends of the core (PDN_VPITCH 86.88, the micro tile's 76.8 plus
+  the extra width).
+
+`harden/tall_container.py` holds it: the slots, the tall interface (read from
+`tall/harden/def_template_tall.py`, as the tools read the micro template), the tall
+placeholder, the container configuration (the right column's obstructions as the shuttle's,
+the tall slot's box with the same clearances, the power connections of three instances),
+`check_views` and `assemble` for the three slots, and `check_tile` (the shuttle's
+`check_micro_tile` against a given interface) for the tall tile. The micro slots use the
+shuttle's code unchanged.
+
+## The 1x2 micro tile's first design: tt_um_pettit_tall_test, runs t1 and t2 (2026-12-29)
+
+A 24-bit counter and a loopback on all 36 pins (`tall/src`), hardened with the Micro ADPCM
+port's recipe (`tall/src/config.json`: density 80, AREA 0, the hold uncertainty at 0.05 in
+the SDC, no delay cells, buf_2/buf_4 clock tree, no clock NDR, slew margin 35%) at 20 ns.
+t1, on the 137.88 um tile: clean in one run, 211 cells, 1636 um2, 13.9% of the 11673 um2
+core, every signoff metric 0, hold +0.135 ns, setup +11.2 ns; the straps at 11.34 ...
+132.30 (x 2.88-93.60), the Metal2 pairs at 3.84/5.76 and 90.72/92.64; `make check
+RUN=runs/t1` (the slot's gate) OK; the gate-level bench 2/2. t2, on the 135.24 um tile
+with the right pins from 69.30: the same 211 cells, clean, hold +0.139 ns, setup +11.2;
+pdngen puts a ninth strap on the core's top edge (131.70-132.90, centred on 132.30: it
+places a strap whose centre is inside the core, where the shuttle's interface function
+wants the whole strap inside; `tall_interface()` follows pdngen), and the slot's gate and
+the bench pass. Its views are `macros/tt_um_pettit_tall_test.*`.
+
+## The container
+
+- **c1**: the shuttle's container configuration with the three slots. Every step through
+  routing ran (the mux: 97 cells), but the IR drop report found the grid in two islands:
+  the left Metal4 stripes hang on the tall tile's straps only. In the shuttle's container
+  the standard cell rows above the slots run the whole width and their Metal1 rails tie
+  every stripe together; here the tall slot's box reaches 140.03 um, and OpenROAD's
+  cut_rows keeps rows above a macro only if three fit between its halo (1.8) and the core
+  top (151.20): 9.4 um is two and a half, so the rows of the top strip start at the spine
+  (x 99.84), and nothing on the left connects to the right. (The shuttle's own sky130
+  container has this problem too and solves it with a Metal3 strap pair across the top
+  strip, `pdn_cfg.tcl`.)
+- **c2**: that strap pair for IHP (0.6 wide, 0.4 apart, centres at 142.00 / 143.00): the
+  power grid step refused it. PDN-0178, a remaining channel on Metal1 for VPWR over the
+  top-right rows: the VGND strap's top (143.30) came within 0.12 of the VPWR rail at
+  143.64, closer than Metal3 allows, so pdngen dropped that rail's via stacks to the Metal4
+  stripes and could not repair the channel.
+- **c3**: the pair moved midway between the rails at 139.86 and 143.64 (centres 141.25 /
+  142.25, PDN_HOFFSET 137.47), 0.9 um from each rail's via patch, 0.3 above the tall
+  slot's halo. The grid was whole, but the router left 8 shorts: the clock and three other
+  nets ran horizontally on Metal4 over the upper right tile (where Metal1-3 are the tile's)
+  across the container's Metal4 power stripes, which no detailed routing can fix. Global
+  routing had finished with overflow (Metal2 90% used, Metal3 128 overflow): with no rows
+  above the tall tile, every uio mux gate sat across the spine, and the 24 uio_out/uio_oe
+  nets crossed the strip above the tall tile twice each (tile pin to gate, gate to the
+  1x1's pins at x 37-91) on Metal3's thirty tracks, plus 18 uio nets down the 16.8 um
+  spine. The strip above the tall tile has to hold cells: the tile is made 2.64 um shorter
+  (135.24: 46 seven-track rows, the core unchanged at 44), the slot box ends at 137.39 and
+  cut_rows keeps the three rows above it (as above the shuttle's upper slots, whose boxes
+  end at 137.88). The strap pair goes again (the rails tie the stripes, as in the shuttle's
+  container; `harden/attic/pdn_cfg.tcl` keeps it), the right pins move down to 69.30.
+- **c4**: the container on the 135.24 tall slot, the shuttle's configuration unchanged:
+  clean. 114 cells (25 of them above the tall tile now), every signoff metric 0, hold
+  +7.9 ns, setup +10.1 ns at 20 ns, 5726 um of wire (c3: 10872); global routing at
+  Metal2 66% / Metal3 35% with a little overflow the detailed router cleared. The
+  placeholder still had eight straps; c5 is the same run with nine. The c4 assembly went
+  through the whole chain as a rehearsal: `collect` (the container's guarantees hold),
+  `assemble`, LVS "Circuits match uniquely" (Magic extraction against the powered
+  netlist with both libraries' SPICE models), the shuttle's precheck passed, the
+  gate-level bench 5/5 once its ADPCM checks read `uo_out[5:0]` as a string (the PWM flop
+  has no reset: `uo_out[7:6]` are X in reset, as in that tile's own bench).
+- **c5** (the promoted run): the nine-strap placeholder, otherwise c4. Clean: 114 cells,
+  1243 um2 (34.5% of the strip and spine rows), every signoff metric 0, hold +7.9 ns,
+  setup +10.1 ns at 20 ns, 5934 um of wire, global routing Metal2 67% / Metal3 37% / Metal4
+  34% with a little overflow the detailed router cleared. The chain on it: `collect` OK (the
+  container's shapes out of the tiles, a Via3 from a stripe of the right net on every one of
+  the 9 + 4 + 4 straps), `assemble` (tall test t2, ADPCM t1, MicroCPU t4), LVS "Circuits
+  match uniquely", the precheck passed, the gate-level bench 5/5 (the tall loopback and
+  counter, the ADPCM's reset, idle PWM, eight codes and PWM high time, 400 random MicroCPU
+  words, the selection). PROMOTED to `local_build/` 2026-12-29; `docs/layout.png` is the
+  assembled tile.
+
+## What is left to Ken
+
+The tall tile's real design (the test design holds the slot: a QSPI-flash ADPCM player, the
+MicroCPU with its program in flash, or both are the candidates), the repository on GitHub,
+and whether the extra 10.08 um of width stays (the spine is 16.8 um; its Metal2 ran at 67%
+in c5, nothing failed).

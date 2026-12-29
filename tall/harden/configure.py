@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""configure.py [--overlay=FILE] - the LibreLane configuration for a harden of the 1x2
+micro tile, built the way tt-support-tools' librelane_user_config does it for a micro tile:
+../src/config.json, then the tile's die, floorplan template and power grid (tech.py's
+IHPCmos5lTech micro configuration, copied below, with the stripe pitch and offset for this
+tile's size and rows), then recipe.json (this project's own variables, each with a "//"
+saying why) if there is one, then the overlay (one trial's change), last wins.  Writes
+config_merged.json.  The floorplan template is written by def_template_tall.py."""
+import json
+import os
+import sys
+
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import def_template_tall  # noqa: E402
+
+ROOT = os.path.dirname(HERE)
+TILE_SIZES = {"tall": [0, 0, def_template_tall.DIE_W / 1000, def_template_tall.DIE_H / 1000]}
+# IHPCmos5lTech.micro_librelane_config (tt-support-tools a329b99): the micro tile routes up
+# to Metal3; its horizontal Metal3 stripes are its power pins, crossed by the container's
+# Metal4 stripes.  One pair of Metal2 stripes at each end of the core ties the Metal1 rails
+# together; no standard cell can be placed under them.
+MICRO = {
+    "RT_MAX_LAYER": "Metal3",
+    "PDN_MULTILAYER": True,
+    "PDN_VERTICAL_LAYER": "Metal2",
+    "PDN_VWIDTH": 1.2,
+    "PDN_VSPACING": 0.72,
+    "PDN_VPITCH": 76.8,
+    "PDN_VOFFSET": 0.96,
+    "PDN_HORIZONTAL_LAYER": "Metal3",
+    "PDN_HWIDTH": 1.2,
+    "PDN_HSPACING": 13.92,
+    "PDN_HPITCH": 30.24,
+    "PDN_HOFFSET": 7.56,
+}
+# This tile: the core is 10 um wider, so the second Metal2 pair sits 10 um further right
+# (the pitch is centre to centre); the straps keep the micro tile's heights, 11.34 um from
+# the die bottom and every 15.12 after, which on the 2.94 um seven-track margin row is an
+# offset of 8.40 (7.56 + 3.78 - 2.94).  harden/tall_container.py expects exactly these.
+TALL = {
+    "PDN_VPITCH": round(MICRO["PDN_VPITCH"] + (TILE_SIZES["tall"][2] - 86.40), 2),
+    "PDN_HOFFSET": round(MICRO["PDN_HOFFSET"] + 3.78 - 2.94, 2),
+}
+
+
+def load_json(path):
+    with open(path, encoding="utf8") as f:
+        return {k: v for k, v in json.load(f).items() if not k.startswith("//")}
+
+
+def main():
+    info = yaml.safe_load(open(os.path.join(ROOT, "info.yaml")))["project"]
+    tiles = info["tiles"]
+    cfg = load_json(os.path.join(ROOT, "src", "config.json"))
+    for k, v in cfg.items():
+        if isinstance(v, str) and v.startswith("dir::"):
+            cfg[k] = "dir::../src/" + v[5:]
+    cfg.update({
+        "DESIGN_NAME": info["top_module"],
+        "VERILOG_FILES": ["dir::../src/" + s for s in info["source_files"]],
+        "DIE_AREA": TILE_SIZES[tiles],
+        "FP_DEF_TEMPLATE": "dir::tt_block_%s_pgvdd_7t.def" % tiles,
+        "VDD_PIN": "VPWR",
+        "GND_PIN": "VGND",
+    })
+    cfg.update(MICRO)
+    cfg.update(TALL)
+    recipe = os.path.join(HERE, "recipe.json")
+    if os.path.exists(recipe):
+        cfg.update(load_json(recipe))
+    overlay = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--overlay=")), None)
+    if overlay:
+        cfg.update(load_json(overlay))
+    for k in [k for k in cfg if k.startswith("FP_PDN_") and k[3:] in cfg]:
+        del cfg[k]
+    BOOL_PREFIXES = ("RUN_", "ERROR_ON_", "LINTER_INCLUDE", "DESIGN_REPAIR_BUFFER", "MAGIC_DEF", "MAGIC_WRITE")
+    BOOL_KEYS = ("GRT_ALLOW_CONGESTION", "FP_PDN_MULTILAYER", "PDN_MULTILAYER")
+    for k, v in list(cfg.items()):
+        if type(v) is int and v in (0, 1) and (k.startswith(BOOL_PREFIXES) or k in BOOL_KEYS):
+            cfg[k] = bool(v)
+    rows, sites = def_template_tall.write(os.path.join(HERE, "tt_block_%s_pgvdd_7t.def" % tiles))
+    out = os.path.join(HERE, "config_merged.json")
+    with open(out, "w", encoding="utf8") as f:
+        json.dump(cfg, f, indent=2)
+    print("%s: %s tile %s (%d rows of %d CoreSite7T sites)%s" % (
+        out, info["top_module"], tiles, rows, sites, ", overlay %s" % overlay if overlay else ""))
+
+
+if __name__ == "__main__":
+    main()

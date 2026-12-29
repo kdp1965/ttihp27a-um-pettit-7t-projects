@@ -1,0 +1,63 @@
+name: test
+on: [push, workflow_dispatch]
+jobs:
+  # The tile is an assembly of hardened layouts: the test is the gate-level bench on the
+  # published netlist (local_build/nl), with the PDK's cell models from ciel and the 7T
+  # library's from lib/ overlaid on them.
+  test:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Install the ihp-sg13cmos5l PDK
+        uses: TinyTapeout/ciel-action@v1
+        with:
+          pdk_name: ihp-sg13cmos5l
+          pdk_version: e73adb4045731ddec21634146d536380057f6a26
+          pdk_root: /home/runner/pdk
+
+      - name: Install iverilog
+        run: |
+          wget https://github.com/TinyTapeout/iverilog/releases/download/v13.0/iverilog_13.0-1_amd64.deb
+          sudo apt-get update -y
+          sudo apt-get install -y ./iverilog_13.0-1_amd64.deb
+
+      - name: Setup python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install Python packages
+        run: pip install -r test/requirements.txt
+
+      - name: The PDK overlay with the 7T library
+        run: make -C harden pdk PDK_ROOT=/home/runner/pdk PYTHON=python
+
+      - name: Run the gate-level bench on the published netlist
+        env:
+          PDK: ihp-sg13cmos5l
+          PDK_ROOT: ${{ github.workspace }}/pdk
+        run: |
+          cp local_build/nl/*.nl.v test/gate_level_netlist.v
+          cd test
+          GATES=yes make clean
+          GATES=yes make
+          python -m cocotb_tools.check_results results.xml
+
+      - name: Test Summary
+        uses: test-summary/action@v2.6
+        with:
+          paths: "test/results.xml"
+        if: always()
+
+      - name: upload waveform and test results
+        if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: |
+            test/tb.fst
+            test/results.xml

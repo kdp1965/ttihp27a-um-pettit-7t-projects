@@ -1,0 +1,13 @@
+# The 1x2 micro tile's project description, read by tall/harden/configure.py (the tile
+# size "tall" is this repository's, not a shuttle size: the tile is submitted inside the
+# container, ../info.yaml)
+project:
+  title:        "The 1x2 micro tile's test design"
+  author:       "Ken Pettit"
+  description:  "A loopback and a counter on all 36 pins of the 1x2 micro tile"
+  language:     "Verilog"
+  clock_hz:     50000000
+  tiles: "tall"
+  top_module:  "tt_um_pettit_tall_test"
+  source_files:
+    - "tt_um_pettit_tall_test.v"

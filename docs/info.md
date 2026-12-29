@@ -1,0 +1,59 @@
+<!---
+
+This file is used to generate your project datasheet. Please fill in the information below and delete any unused
+sections.
+
+You can also include images in this folder and reference them in the markdown. Each image must be less than
+512 kb in size, and the combined size of all images must be less than 1 MB.
+-->
+
+## How it works
+
+Three separately hardened tiles in one 1x1 tile, in a container built like the shuttle's
+micro tile container with one change: its left column, two micro tile slots there, is one
+slot here, two micro tiles high and 10 um wider, with the six uio pins the shuttle's
+container leaves unused brought to it. All three tiles are hardened in Michael Bell's
+seven-track cell library for sg13cmos5l, `sg13cmos5l7t`
+([ihp-cmos5l-7t](https://github.com/MichaelBell/ihp-cmos5l-7t)); they are working designs
+on the library (the comparison against the PDK's cells is the
+[7T characterization tile](https://github.com/kdp1965/ttihp27a-um-pettit-7t-char-quad)).
+
+`uio_in[7:6]` selects the tile: only the selected one gets `clk`, `rst_n` and `ui_in` and
+drives `uo_out`; the others get no clock and are held in reset.
+
+| Select | Slot | Tile | What it is |
+| :----- | :---------- | :---------------------- | :------------------------------------------------ |
+| 3 | left, 1x2 | `tt_um_pettit_tall_test` | the first design in the 1x2 tile: a loopback and a counter on all its pins, to prove the integration (the design the slot is for is to come) |
+| 0 | lower right | `tt_um_pettit_adpcm_7t` | the Micro ADPCM decoder: 4-bit codes in, a 1 MHz PWM out ([ttihp27a-um-pettit-adpcm-7t](https://github.com/kdp1965/ttihp27a-um-pettit-adpcm-7t)) |
+| 1 | upper right | `tt_um_pettit_microcpu_7t` | the 4-bit MicroCPU, its program fed by the host a word at a time ([ttihp27a-um-pettit-microcpu-7t](https://github.com/kdp1965/ttihp27a-um-pettit-microcpu-7t)) |
+| 2 | (none) | | `uo_out` reads 0 |
+
+![the assembled tile: the 1x2 tile on the left, the Micro ADPCM lower right, the MicroCPU upper right, the container's mux in the strip above and the spine between](layout.png)
+
+`uio[5:0]` belong to the 1x2 tile: its `uio_in`, `uio_out` and `uio_oe`, inputs while
+another tile is selected. The select value 3 also holds the QSPI Pmod's two PSRAM chip
+selects (uio[6], uio[7]) high, so with that Pmod plugged in the flash on `uio[5:0]` is the
+1x2 tile's to use.
+
+The 1x2 tile is 96.48 x 135.24 um (a micro tile is 86.40 x 68.04): 44 seven-track rows of
+189 sites, a core of 11673 um2, routing up to Metal3, its power straps on Metal3 where the
+container's Metal4 stripes cross them. Its 18 micro tile pins sit on its right edge in the
+upper half, facing the upper right slot's; its 18 uio pins sit on its top edge, where the
+container's logic lives.
+
+## How to test
+
+Select a tile with `uio_in[7:6]` and drive it through `ui_in` and `uo_out` as if it were
+alone; the demo board's RP2 drives both. Each tile's own repository has its host side:
+
+- the 1x2 test design: with `ui_in[6]` low, `uo_out` reads `{ui_in[7:6], uio_in[5:0]}` and
+  `uio_out[5:0]` reads `ui_in[5:0]`, driven when `ui_in[7]` is high; with `ui_in[6]` high,
+  `uo_out` is the low byte of a counter running on `clk`, `uio_out[5:0]` its bits 23 to 18
+- the Micro ADPCM: a code on `ui_in[3:0]` and a strobe on `ui_in[4]` once a sample; the PWM
+  on `uo_out[7]`, its complement on `uo_out[6]`; a 32 MHz clock for a 1 MHz PWM period
+- the MicroCPU: the program's words on `ui_in`, four clocks a word, the state on `uo_out`
+
+## External hardware
+
+None for the right tiles (an RC filter or a speaker on `uo_out[7:6]` plays the ADPCM). The
+1x2 tile's uio pins are placed for the QSPI Pmod.

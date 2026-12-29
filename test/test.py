@@ -1,0 +1,250 @@
+# SPDX-FileCopyrightText: © 2026 Ken Pettit
+# SPDX-License-Identifier: Apache-2.0
+"""The assembled tile at gate level: each slot answers as its tile does on its own, the
+unselected ones are quiet, and uio[5:0] belong to the tall tile. The checks are drawn from
+each tile's own bench (the library models have no delay):
+
+  select 3  tall      the 1x2 micro tile's test design: ui_in[6] = 0 loops uio_in back on
+                      uo_out and ui_in[5:0] out on uio_out with uio_oe following ui_in[7];
+                      ui_in[6] = 1 shows a counter
+  select 0  proj2     Micro ADPCM: mid-scale in reset, a 50% PWM after it, eight codes of +7
+                      raise the predictor by 7650 (the reference decoder, uadpcm.py): the
+                      duty bits and the PWM's high time over 1024 clocks say so
+  select 1  proj4     MicroCPU: reset, the init words, then random words checked against
+                      the model (microcpu.py), word by word
+  select 2  (none)    uo_out reads 0
+"""
+import os
+import random
+import sys
+
+import cocotb
+from cocotb.clock import Clock
+from cocotb.triggers import FallingEdge, RisingEdge, Timer
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import uadpcm  # noqa: E402
+from microcpu import Model, assemble  # noqa: E402
+
+ADPCM, CPU, NONE, TALL = 0, 1, 2, 3
+CLK = 20  # ns
+
+_clock = None   # the running clock's task; cocotb cancels it at the end of every test
+
+
+def clock(dut, period=CLK):
+    global _clock
+    _clock = cocotb.start_soon(Clock(dut.clk, period, unit="ns").start())
+
+
+def no_clock(dut):
+    global _clock
+    if _clock is not None:
+        _clock.cancel()
+        _clock = None
+    dut.clk.value = 0
+
+
+def select(dut, slot, uio=0):
+    """the select on uio_in[7:6], the tall tile's inputs on uio_in[5:0]"""
+    dut.uio_in.value = (slot << 6) | (uio & 0x3F)
+    dut.ena.value = 1
+
+
+async def settle():
+    await Timer(2, unit="ns")
+
+
+def low6(dut):
+    """uo_out[5:0] as a string: uo_out[7:6] may be X (the ADPCM's PWM flop in reset)"""
+    return str(dut.uo_out.value)[2:]
+
+
+def check_uio_quiet(dut):
+    assert int(dut.uio_oe.value) == 0 and int(dut.uio_out.value) == 0, "uio driven: oe 0x%02x out 0x%02x" % (int(dut.uio_oe.value), int(dut.uio_out.value))
+
+
+# ---- the tall tile (select 3): its bench's checks through the container ------------------
+
+async def tall_reset(dut):
+    select(dut, TALL)
+    clock(dut)
+    dut.ui_in.value = 0
+    dut.rst_n.value = 0
+    await Timer(3 * CLK, unit="ns")
+    dut.rst_n.value = 1
+    await RisingEdge(dut.clk)
+    await settle()
+
+
+@cocotb.test()
+async def test_tall_loopback(dut):
+    await tall_reset(dut)
+    for ui in (0x00, 0x15, 0x2A, 0x3F, 0x80, 0x95, 0xBF):
+        for uio in (0x00, 0x3F, 0x2A, 0x15, 0x01, 0x20):
+            dut.ui_in.value = ui
+            select(dut, TALL, uio)
+            await settle()
+            assert int(dut.uo_out.value) == ((ui & 0xC0) | uio), "ui 0x%02x uio 0x%02x: uo_out 0x%02x" % (ui, uio, int(dut.uo_out.value))
+            assert int(dut.uio_out.value) == (ui & 0x3F), "ui 0x%02x: uio_out 0x%02x" % (ui, int(dut.uio_out.value))
+            assert int(dut.uio_oe.value) == (0x3F if ui & 0x80 else 0), "ui 0x%02x: uio_oe 0x%02x" % (ui, int(dut.uio_oe.value))
+
+
+@cocotb.test()
+async def test_tall_counter(dut):
+    await tall_reset(dut)
+    dut.ui_in.value = 0x40
+    await settle()
+    first = int(dut.uo_out.value)
+    for n in range(1, 200):
+        await RisingEdge(dut.clk)
+        await settle()
+        assert int(dut.uo_out.value) == (first + n) & 0xFF, "clock %d: uo_out 0x%02x" % (n, int(dut.uo_out.value))
+    assert int(dut.uio_out.value) == 0 and int(dut.uio_oe.value) == 0
+    dut.rst_n.value = 0
+    await settle()
+    assert int(dut.uo_out.value) == 0, "uo_out 0x%02x in reset" % int(dut.uo_out.value)
+
+
+# ---- the Micro ADPCM (select 0): its bench's protocol, shortened ---------------------------
+
+ADPCM_CLK = 32  # ns, 31.25 MHz: 32 clocks a PWM period
+
+
+@cocotb.test()
+async def test_adpcm(dut):
+    no_clock(dut)
+    select(dut, ADPCM)
+    clock(dut, ADPCM_CLK)
+    dut.ui_in.value = 0
+    dut.rst_n.value = 0
+    for _ in range(20):
+        await FallingEdge(dut.clk)
+    # the PWM flop has no reset: uo[7:6] are X until the first clock after it (the tile's bench)
+    assert low6(dut) == "010000", "uo_out[5:0] in reset: %s" % low6(dut)
+    check_uio_quiet(dut)
+    dut.rst_n.value = 1
+    # no code: a 50% PWM of 32 clocks, uo[6] its complement, the duty bits mid-scale
+    high = 0
+    for n in range(64):
+        await FallingEdge(dut.clk)
+        v = int(dut.uo_out.value)
+        assert v & 0x3F == 0b010000, "clock %d after reset: uo_out 0x%02x" % (n, v)
+        assert (v >> 7) != ((v >> 6) & 1), "uo[6] is not the complement of uo[7]: 0x%02x" % v
+        high += v >> 7
+    assert high == 32, "PWM high %d of 64 clocks at mid-scale" % high
+    # eight codes of +7 (step 16, 32, ... 2048: the predictor up by 7650), a strobe a code
+    codes = [0x7] * 8
+    ref = uadpcm.decode(codes)
+    period = 128
+    busy_seen = False
+    for j, code in enumerate(codes):
+        for ph in range(period):
+            dut.ui_in.value = code | (0x10 if 3 <= ph < 3 + period // 2 else 0)
+            await FallingEdge(dut.clk)
+            busy_seen |= bool(int(dut.uo_out.value) & 0x20)
+        assert int(dut.uo_out.value) & 0x20 == 0, "sample %d still busy at the end of its period" % j
+    assert busy_seen, "uo[5] (busy) never rose"
+    assert int(dut.uo_out.value) & 0x1F == ref[-1] >> 11, "duty %d after the codes, the reference predictor %d says %d" % (int(dut.uo_out.value) & 0x1F, ref[-1], ref[-1] >> 11)
+    # the PWM's high time over 1024 clocks is the predictor's top 10 bits (the sigma-delta)
+    for _ in range(3072):
+        await FallingEdge(dut.clk)
+    high = 0
+    for _ in range(1024):
+        await FallingEdge(dut.clk)
+        high += int(dut.uo_out.value) >> 7
+    assert abs(high - (ref[-1] >> 6)) <= 1, "PWM high %d of 1024 clocks, predictor %d wants %d" % (high, ref[-1], ref[-1] >> 6)
+    check_uio_quiet(dut)
+    dut._log.info("ADPCM: predictor %d after eight +7 codes, duty %d, PWM high %d/1024", ref[-1], ref[-1] >> 11, high)
+
+
+# ---- the MicroCPU (select 1): its bench's word protocol, the clock driven by hand ----------
+
+HALF = 10  # ns
+
+
+async def cpu_reset(dut):
+    no_clock(dut)
+    select(dut, CPU)
+    dut.clk.value = 0
+    dut.ui_in.value = 0
+    dut.rst_n.value = 0
+    await Timer(HALF, unit="ns")
+    dut.rst_n.value = 1
+    await Timer(HALF, unit="ns")
+
+
+async def word(dut, m, w, what, check=True):
+    """Four clocks (the MicroCPU bench's): w is ui_in for an instruction, the 12-bit address
+    after a JMP; check=False while the registers are not known yet."""
+    lo = int(dut.uo_out.value)
+    assert lo == m.pc & 0xFF, "%s: PC[7:0] %02x, model PC %03x" % (what, lo, m.pc)
+    operand = m.pend
+    old = list(m.r)
+    m.step(w)
+    wr = () if operand else (w & 3,) if (w >> 4) == 8 and (w & 0xC) else ((), (), (2, 3), (3,))[w & 3] if (w & 0xF8) == 0xF8 else ()
+    r32 = [(old[k] & 0xE) | (m.r[k] & 1) if k in wr else old[k] for k in (2, 3)]
+    r32 = (r32[1] << 4) | r32[0]
+    for ph in range(4):
+        dut.ui_in.value = ((w >> (3 * ph)) & 7) if operand else w
+        await Timer(HALF, unit="ns")
+        if ph == 3:
+            v = int(dut.uo_out.value) if check else int(str(dut.uo_out.value)[-4:], 2) | (m.a << 4)
+            assert v == (m.a << 4) | (m.pc >> 8), \
+                "%s after %03x: A %x PC[11:8] %x, model %x %x" % (what, w, v >> 4, v & 15, m.a, m.pc >> 8)
+        dut.clk.value = 1
+        await Timer(HALF, unit="ns")
+        if ph == 0 and check:
+            got32 = int(dut.uo_out.value)
+            assert got32 == r32, "%s, %03x: {R3, R2} %02x, expected %02x" % (what, w, got32, r32)
+        if ph == 2 and check:
+            f = int(dut.uo_out.value) >> 4 & 3
+            assert f == (m.z << 1) | m.c, "%s after %03x: Z C = %d %d, model %d %d" % (what, w, f >> 1, f & 1, m.z, m.c)
+        if ph == 3:
+            port = int(dut.uo_out.value) if check else m.port
+            assert port == m.port, "%s after %03x: {R1, R0} %02x, model %02x" % (what, w, port, m.port)
+        dut.clk.value = 0
+    await Timer(1, unit="ns")
+
+
+INIT = assemble("LDI 0\n ST R0\n ST R1\n ST R2\n ST R3\n ADI 0")
+
+
+@cocotb.test()
+async def test_microcpu_random_words(dut):
+    await cpu_reset(dut)
+    m = Model()
+    for i, w in enumerate(INIT):
+        await word(dut, m, w, "init %d" % i, check=False)
+    rng = random.Random(1)
+    steps = int(os.environ.get("STEPS", "400"))
+    for i in range(steps):
+        if m.pend:
+            w = rng.randrange(4096)
+        else:
+            w = rng.randrange(256) if rng.random() < 0.5 else rng.randrange(0xA0)
+        await word(dut, m, w, "word %d" % i)
+    check_uio_quiet(dut)
+    dut._log.info("%d random words: PC, flags, A and {R1, R0} equal to the model", steps)
+
+
+# ---- the selection -------------------------------------------------------------------------
+
+@cocotb.test()
+async def test_selection(dut):
+    """the same pins read differently by select: the tall tile loops uio_in back, the ADPCM
+    shows mid-scale, the MicroCPU its PC, the empty code 0; uio is the tall tile's only"""
+    no_clock(dut)
+    dut.rst_n.value = 0
+    dut.ui_in.value = 0x80          # the tall tile would drive uio
+    select(dut, TALL, 0x2A)
+    await Timer(20, unit="ns")
+    assert int(dut.uo_out.value) == 0xAA, "tall: 0x%02x" % int(dut.uo_out.value)
+    assert int(dut.uio_oe.value) == 0x3F and int(dut.uio_out.value) == 0, "tall: oe 0x%02x out 0x%02x" % (int(dut.uio_oe.value), int(dut.uio_out.value))
+    for slot, expect, what in ((ADPCM, "010000", "ADPCM uo_out[5:0] in reset"), (CPU, "00000000", "MicroCPU PC in reset"), (NONE, "00000000", "no tile")):
+        select(dut, slot, 0x2A)
+        await Timer(20, unit="ns")
+        got = low6(dut) if slot == ADPCM else str(dut.uo_out.value)
+        assert got == expect, "%s: %s" % (what, got)
+        check_uio_quiet(dut)
