@@ -13,7 +13,7 @@
 
   "//": "PL_TARGET_DENSITY_PCT - You can increase this if Global Placement fails with error GPL-0302.",
   "//": "Users have reported that values up to 80 worked well for them.",
-  "//": "The 1x2 micro tile's core is 44 seven-track rows of 188 sites, 11673 um2. The test design is a few dozen cells; 80 is the micro tile ports' value, for the designs that will follow.",
+  "//": "The 1x2 micro tile's core is 46 seven-track rows of 195 sites, 12658 um2. The test design is a few dozen cells; 80 is the micro tile ports' value, for the designs that will follow.",
   "PL_TARGET_DENSITY_PCT": 80,
 
   "//": "AREA 0 as on the micro tile ports.",

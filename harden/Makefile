@@ -27,7 +27,8 @@ TOP = tt_um_pettit_7t_projects
 PYTHON ?= python3
 TAG ?= $(shell date +%Y%m%d-%H%M%S)
 TO ?=
-FLOW = librelane --manual-pdk --pdk-root $(OVERLAY_PDK) --pdk $(PDK) --scl $(SCL) --hide-progress-bar --run-tag $(TAG) $(if $(TO),--to $(TO),)
+# flow.py: LibreLane's Classic flow with the cut-rows step replaced (by overlap only)
+FLOW = python3 $(CURDIR)/flow.py --pdk-root $(OVERLAY_PDK) --pdk $(PDK) --scl $(SCL) --run-tag $(TAG) $(if $(TO),--to $(TO),)
 
 ifeq ($(IN_NIX_SHELL),)
 NIX_RUN = nix-shell $(LIBRELANE)/shell.nix --run

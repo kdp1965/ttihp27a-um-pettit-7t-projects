@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The 1x2 micro tile's DEF template: a micro tile two slots high and 10 um wider, on the
+"""The 1x2 micro tile's DEF template: a micro tile nearly two slots high and 10 um wider, on the
 seven-track rows, with the micro tile's 18 pins on its right edge in the upper half and the
 six bidirectional pins (in, out, oe) on its top edge.
 
@@ -8,16 +8,17 @@ six bidirectional pins (in, out, oe) on its top edge.
 Geometry (harden/tall_container.py reads this file for the pins, as the shuttle's tools
 read tt_block_micro_pgvdd.def):
 
-  die          96.48 x 135.24 um  (86.40 + 10.08 = 21 more sites; 46 seven-track rows, 2.64 um
-               short of two slots and the container's 1.80 gap: with the top-edge jumpers the
-               slot box then ends at 137.39, and OpenROAD's cut_rows keeps the three rows of
-               the container's top strip above it, whose rails tie the power grid and whose
-               cells are the uio mux; at 137.88 the box reached 140.03 and the rows went)
-  rows         CoreSite7T 0.48 x 2.94, one row of margin top and bottom, six sites left and
-               right: 44 rows of 189 sites (core 90.72 x 129.36)
+  die          96.48 x 138.18 um  (86.40 + 10.08 = 21 more sites; 47 seven-track rows: the
+               container's top strip keeps two of its three rows above the tile - with the
+               top-edge jumpers the slot box ends at 140.33, cut by the container's own
+               cut-rows step by overlap alone, harden/flow.py; OpenROAD's cut_rows drops a
+               strip shorter than three rows and would take both)
+  rows         CoreSite7T 0.48 x 2.94, with margins only on the edges that are the 1x1
+               tile's own (six sites on the left, one row at the bottom: the shuttle's, as
+               the micro template's); none on the top and right, where the container's halo
+               keeps 1.8 um free: 46 rows of 195 sites (core 93.60 x 135.24)
   right pins   clk, rst_n, ui_in[7:0], uo_out[7:0] on Metal3 at the micro template's
-               pitch (3.78) from 69.30, the top one 1.68 below the top edge as the
-               template's, facing the upper right slot's
+               pitch (3.78) from 69.30, facing the upper right slot's
   top pins     uio_in[5:0], uio_out[5:0], uio_oe[5:0] on Metal3 at the top edge, in three
                groups of six between the container's Metal4 power stripes (x 11.8-18.0,
                41.8-48.0, 71.8-78.0): the container routes to them from the strip above
@@ -25,12 +26,13 @@ read tt_block_micro_pgvdd.def):
 import sys
 
 UNITS = 1000
-DIE_W, DIE_H = 96480, 135240
+DIE_W, DIE_H = 96480, 138180
 SITE, SITE_W, SITE_H = "CoreSite7T", 480, 2940
-MARGIN_X, MARGIN_Y = 6 * SITE_W, SITE_H
+# the shuttle's margins on the 1x1 tile's own edges (left, bottom), none inside the container
+MARGIN_LEFT, MARGIN_RIGHT, MARGIN_BOTTOM, MARGIN_TOP = 6 * SITE_W, 0, SITE_H, 0
 # the micro template's pins: PLACED (85900, 2100 + 3780 k), the box (-500 -150) (500 150)
 MICRO_PIN_X, MICRO_PIN_Y0, MICRO_PIN_PITCH = 85900, 2100, 3780
-RIGHT_PIN_Y0 = 69300  # the top pin at DIE_H - 1680, as the micro template's (66360 of 68040)
+RIGHT_PIN_Y0 = 69300  # the band 69.30-133.56, facing the upper right slot's 71.94-136.20
 RIGHT_PINS = ["clk", "rst_n"] + ["ui_in[%d]" % i for i in range(8)] + ["uo_out[%d]" % i for i in range(8)]
 RIGHT_INPUT = lambda n: not n.startswith("uo_out")
 # the top pins: x on the 0.48 track grid, six per group, groups clear of the Metal4 stripes
@@ -54,10 +56,10 @@ def pins():
 
 def rows():
     out = []
-    sites = (DIE_W - 2 * MARGIN_X) // SITE_W
-    y, n = MARGIN_Y, 0
-    while y + SITE_H <= DIE_H - MARGIN_Y:
-        out.append("ROW ROW_%d %s %d %d %s DO %d BY 1 STEP %d 0 ;" % (n, SITE, MARGIN_X, y, "N" if n % 2 == 0 else "FS", sites, SITE_W))
+    sites = (DIE_W - MARGIN_LEFT - MARGIN_RIGHT) // SITE_W
+    y, n = MARGIN_BOTTOM, 0
+    while y + SITE_H <= DIE_H - MARGIN_TOP:
+        out.append("ROW ROW_%d %s %d %d %s DO %d BY 1 STEP %d 0 ;" % (n, SITE, MARGIN_LEFT, y, "N" if n % 2 == 0 else "FS", sites, SITE_W))
         y += SITE_H
         n += 1
     return out, sites

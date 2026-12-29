@@ -5,13 +5,14 @@ The generic container (tt-support-tools tt/micro_container.py) holds four 86.40 
 micro tiles in a 1x1 tile: two columns, a 1.80 um gap between the rows, a spine between the
 columns carrying each tile's 18 pins (clk, rst_n, ui_in, uo_out) through a mux selected by
 two uio pins. This container keeps the right column as it is and gives the left column to one
-tile nearly two slots high and 10.08 um wider (the 1x2 micro tile, tall/): 96.48 x 135.24 um,
+tile nearly two slots high and 10.08 um wider (the 1x2 micro tile, tall/): 96.48 x 138.18 um,
 its 18 standard pins on its right edge in the upper half, facing the upper right tile's, and
 18 more on its top edge, uio_in/uio_out/uio_oe [5:0], which the container wires to the
-tile's uio[5:0] pins. (135.24, not two slots and the gap, 137.88: with the top-edge jumpers
-the slot box ends at 137.39, and OpenROAD's cut_rows keeps the three rows of the container's
-top strip above it; at 140.03 it dropped them, the left power stripes hung on the tall tile's
-straps alone, and the uio mux had to live across the spine: HARDEN.md c1-c3.) The select moves to uio[7:6]
+tile's uio[5:0] pins. The container keeps two of its top strip's three rows above the tile
+(the slot box ends at 140.33 with the jumpers; cut by overlap alone, flow.py: OpenROAD's
+cut_rows drops a strip shorter than three rows, and at 140.03 it dropped them all, the left
+power stripes hung on the tall tile's straps alone and the uio mux had to live across the
+spine: HARDEN.md c1-c3). The select moves to uio[7:6]
 (3 selects the tall tile; on the demo board uio[7:6] high also deselects the QSPI Pmod's two
 PSRAMs, leaving its flash on uio[5:0] to the tall tile).
 
@@ -50,9 +51,10 @@ PDK = "ihp-sg13cmos5l"
 TALL_SLOT = "tt_microtile_tall_slot"      # the tall placeholder; mc.PLACEHOLDER is the micro one
 TALL_W, TALL_H = tall_def.DIE_W / 1000, tall_def.DIE_H / 1000
 # The tall tile's power grid (tall/harden/configure.py): the micro tile's straps on seven-track
-# rows, one row (2.94 um) of margin, the straps 11.34 um from the bottom and every 15.12 after
+# rows, one row (2.94 um) of margin at the bottom, the straps 11.34 um from the bottom and
+# every 15.12 after, across the core (six sites in from the left edge, to the right edge)
 TALL_ROW = tall_def.SITE_H / 1000
-TALL_MARGIN = (tall_def.MARGIN_X / 1000, tall_def.MARGIN_Y / 1000)
+TALL_MARGIN = tuple(v / 1000 for v in (tall_def.MARGIN_LEFT, tall_def.MARGIN_RIGHT, tall_def.MARGIN_BOTTOM, tall_def.MARGIN_TOP))
 TALL_HOFFSET = 8.40
 Box = Tuple[float, float, float, float]
 
@@ -79,18 +81,18 @@ def tall_interface() -> mc.MicroTileInterface:
         pins.append(mc.Pin(name, direction, "Metal3", (r3((x + x1) / 1000), r3((y + y1) / 1000), r3((x + x2) / 1000), r3((y + y2) / 1000))))
     pdn = tech_map[PDK].micro_librelane_config
     w, pitch, spacing = (float(pdn[k]) for k in ("PDN_HWIDTH", "PDN_HPITCH", "PDN_HSPACING"))
-    mx, my = TALL_MARGIN
-    right, top = r3(TALL_W - mx), r3(TALL_H - my)
+    ml, mr, mb, mt = TALL_MARGIN
+    left, right, top = ml, r3(TALL_W - mr), r3(TALL_H - mt)
     stripes: Dict[str, List[Box]] = {"VPWR": [], "VGND": []}
-    # pdngen places a strap whose centre is inside the core (on this tile the ninth sits on
-    # the core's top edge, 131.70-132.90); the shuttle's micro_tile_interface wants the whole
-    # strap inside, which on the micro tile comes to the same straps
-    y = r3(my + TALL_HOFFSET)
+    # pdngen places a strap whose centre is inside the core (on the 135.24 tile the ninth sat
+    # on the core's top edge); the shuttle's micro_tile_interface wants the whole strap
+    # inside, which on the micro tile comes to the same straps
+    y = r3(mb + TALL_HOFFSET)
     while y <= top:
-        stripes["VPWR"].append((mx, r3(y - w / 2), right, r3(y + w / 2)))
+        stripes["VPWR"].append((left, r3(y - w / 2), right, r3(y + w / 2)))
         yg = r3(y + w + spacing)
         if yg <= top:
-            stripes["VGND"].append((mx, r3(yg - w / 2), right, r3(yg + w / 2)))
+            stripes["VGND"].append((left, r3(yg - w / 2), right, r3(yg + w / 2)))
         y = r3(y + pitch)
     return mc.MicroTileInterface(TALL_W, TALL_H, pins, stripes)
 

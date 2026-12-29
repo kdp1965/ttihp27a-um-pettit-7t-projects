@@ -6,7 +6,7 @@
  * tt/microtile/container) with the left column made one slot. Three hardened tiles in a
  * 1x1 tile, one selected by uio_in[7:6]:
  *
- *   3   tall    the 1x2 micro tile (96.48 x 135.24 um, the left column): clk, rst_n, ui_in
+ *   3   tall    the 1x2 micro tile (96.48 x 138.18 um, the left column): clk, rst_n, ui_in
  *               and uo_out as a micro tile's, plus uio[5:0] in, out and enable
  *   0   proj2   the lower right micro tile
  *   1   proj4   the upper right micro tile

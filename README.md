@@ -15,7 +15,7 @@ working designs on the library, not comparisons (the comparison tile is
 
 | select (`uio_in[7:6]`) | slot | tile | repository |
 |---|---|---|---|
-| 3 | tall (left, 96.48 x 135.24 um) | `tt_um_pettit_tall_test`: a loopback and a counter on all 36 pins, there to prove the integration; the real design is to come | `tall/` here |
+| 3 | tall (left, 96.48 x 138.18 um) | `tt_um_pettit_tall_test`: a loopback and a counter on all 36 pins, there to prove the integration; the real design is to come | `tall/` here |
 | 0 | proj2 (lower right) | `tt_um_pettit_adpcm_7t`: the Micro ADPCM decoder with a 1 MHz PWM output | ttihp27a-um-pettit-adpcm-7t |
 | 1 | proj4 (upper right) | `tt_um_pettit_microcpu_7t`: the 4-bit MicroCPU | ttihp27a-um-pettit-microcpu-7t |
 | 2 | (none) | `uo_out` reads 0 | |
@@ -27,15 +27,18 @@ high, so the flash on `uio[5:0]` is the tall tile's.
 
 ## The 1x2 micro tile
 
-`tall/` is a micro tile project like any other, on a tile of its own size: 96.48 x 135.24
-um (86.40 + 10.08; 2.64 short of two slots and the container's 1.80 um gap, so that the
-container keeps its three rows of cells above the tile: HARDEN.md), 44 seven-track rows of
-189 sites (a core of 11673 um2, 2.3 micro tiles), routing up to Metal3, the micro tile's
-Metal2 power stripes at the ends of the core and its Metal3 power straps 11.34 um from the
-bottom and every 15.12 after (eight of them). Its pins are on Metal3: the micro tile's 18
-(`clk`, `rst_n`, `ui_in`, `uo_out`) on the right edge in the upper half, facing the upper
-right slot's, and `uio_in[5:0]`, `uio_out[5:0]`, `uio_oe[5:0]` on the top edge in three
-groups of six between the container's Metal4 power stripes. `tall/harden/def_template_tall.py` writes the DEF template (the die, the rows, the
+`tall/` is a micro tile project like any other, on a tile of its own size: 96.48 x 138.18
+um (86.40 + 10.08 wide; as tall as two slots and the container's gap less one of the
+container's three rows above it, which it took - the container cuts its rows by overlap
+alone, HARDEN.md), with the shuttle's margins only on the edges that are the 1x1 tile's own
+(six sites on the left, one row at the bottom) and none on the top and right, where the
+container's halo keeps 1.8 um free: 46 seven-track rows of 195 sites (a core of 12658 um2,
+2.5 micro tiles), routing up to Metal3, the micro tile's Metal2 power stripes near the ends
+of the core and its Metal3 power straps 11.34 um from the bottom and every 15.12 after (nine
+of them). Its pins are on Metal3: the micro tile's 18 (`clk`, `rst_n`, `ui_in`, `uo_out`)
+on the right edge in the upper half, facing the upper right slot's, and `uio_in[5:0]`,
+`uio_out[5:0]`, `uio_oe[5:0]` on the top edge in three groups of six between the
+container's Metal4 power stripes. `tall/harden/def_template_tall.py` writes the DEF template (the die, the rows, the
 pins), `tall/harden/configure.py` the LibreLane configuration (the micro tile's power grid
 with the stripe pitch for the wider core), and `make -C tall/harden harden TAG=` hardens
 the design in `tall/src` with the 7T library through the PDK overlay. `make check RUN=`
@@ -76,7 +79,8 @@ synthesizes (the mux), and the tiles take the black boxes' place in the assembly
   gate level)
 - `macros/` the three tiles' views and their provenance; `macros/rtl/` the two micro
   tiles' RTL for reference
-- `harden/` `tall_container.py` (the container), `build.py` (prepare, check, collect,
+- `harden/` `flow.py` (LibreLane's flow with the cut-rows step replaced by `odb_cut_rows.py`,
+  which cuts by overlap alone, and the tap step dropped), `tall_container.py` (the container), `build.py` (prepare, check, collect,
   assemble, lvs, promote), the Makefile, `build/` (gitignored: the container's runs and
   views), `out/` (the assembled tile)
 - `local_build/` the published tile: `gds/`, `lef/`, `nl/` (the netlist the gds workflow

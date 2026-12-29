@@ -40,9 +40,17 @@ MICRO = {
 # (the pitch is centre to centre); the straps keep the micro tile's heights, 11.34 um from
 # the die bottom and every 15.12 after, which on the 2.94 um seven-track margin row is an
 # offset of 8.40 (7.56 + 3.78 - 2.94).  harden/tall_container.py expects exactly these.
+# LibreLane makes the rows from the die and the margin multipliers (a DEF template gives it
+# the pins; its ROW lines are not read: run t3 had the template's 46 rows of 195 sites and
+# got 45 of 189), so the template's margins go in as multipliers too: the shuttle's six
+# sites / one row on the 1x1 tile's own edges (left, bottom), none on the top and right.
 TALL = {
     "PDN_VPITCH": round(MICRO["PDN_VPITCH"] + (TILE_SIZES["tall"][2] - 86.40), 2),
     "PDN_HOFFSET": round(MICRO["PDN_HOFFSET"] + 3.78 - 2.94, 2),
+    "LEFT_MARGIN_MULT": def_template_tall.MARGIN_LEFT // def_template_tall.SITE_W,
+    "RIGHT_MARGIN_MULT": def_template_tall.MARGIN_RIGHT // def_template_tall.SITE_W,
+    "BOTTOM_MARGIN_MULT": def_template_tall.MARGIN_BOTTOM // def_template_tall.SITE_H,
+    "TOP_MARGIN_MULT": def_template_tall.MARGIN_TOP // def_template_tall.SITE_H,
 }
 
 

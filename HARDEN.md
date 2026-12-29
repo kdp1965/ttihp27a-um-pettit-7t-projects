@@ -21,8 +21,9 @@ slots (y 137.88 to 151.20) and in the spine.
 
 What this tile changes:
 
-- the left column is one slot: the tile 96.48 x 135.24 (86.40 + 10.08, twenty-one more
-  sites; 2.64 short of two slots and the 1.80 gap, see c3 below), at (0, 0) upright. The spine's left edge moves from
+- the left column is one slot: the tile 96.48 x 138.18 (86.40 + 10.08, twenty-one more
+  sites; two slots and the 1.80 gap plus one of the container's rows, see c3 and c6
+  below), at (0, 0) upright. The spine's left edge moves from
   87.60 to 97.68; the Metal4 stripe pair in the spine (102.88/106.98) stays clear of both
   sides' landing pads (97.08-97.68 and 114.48-115.08).
 - the tall tile's 18 micro tile pins sit on its right edge in the upper half (clk at
@@ -33,13 +34,23 @@ What this tile changes:
   pairs over the tile (12.88/16.98, 42.88/46.98, 72.88/76.98). Their jumpers are the
   shuttle's turned upward: the pin extended 0.6 above the tile, Via3, a Metal4 bridge
   (Metal4 is the vertical layer) 1.26 up, Via3, the landing pad 2.15 above the tile's top
-  edge. The placeholder is 97.68 x 137.39.
+  edge. The placeholder is 97.68 x 140.33.
 - the select moves to uio_in[7:6] (3 the tall tile, 0 and 1 the right tiles, 2 nothing),
   and uio[5:0] are wired to the tall tile. With the QSPI Pmod, 3 deselects the PSRAMs.
 - the tall tile's power grid is the micro tile's on seven-track rows: the Metal3 straps at
-  11.34 + 15.12k (PDN_HOFFSET 8.40 on the 2.94 um margin row, eight straps to 117.18), the
-  Metal2 stripe pairs at the ends of the core (PDN_VPITCH 86.88, the micro tile's 76.8 plus
-  the extra width).
+  11.34 + 15.12k (PDN_HOFFSET 8.40 on the 2.94 um margin row, nine straps to 132.30), the
+  Metal2 stripe pairs near the ends of the core (PDN_VPITCH 86.88, the micro tile's 76.8
+  plus the extra width).
+- the tile's margins (2026-12-29, Ken: "maximize the tile's placeable area; there is no
+  reason to limit placement at the bottom or on the edges, the clearance is outside the
+  tile"): the shuttle's six sites / one row stay on the left and bottom edges, which are the
+  1x1 tile's own edges (the neighbouring tile is outside them; the shuttle's 1x1 template
+  keeps 2.88 / 3.78 there, the micro tiles 2.88 / 2.94); the top and right margins are gone,
+  the container's halo keeps 1.8 um free of cells there and its routing stays 0.4-0.6 out.
+  The rows reach the right edge (195 sites, the pins on Metal3 above the last cells) and
+  the top edge, where the top rail and the Metal2 stripes overhang the tile by 0.22 um,
+  inside the jumper band. Taking the left and bottom margins too would add six sites and
+  one row (about 675 um2, 5%); it is Ken's call, not the shuttle's template's.
 
 `harden/tall_container.py` holds it: the slots, the tall interface (read from
 `tall/harden/def_template_tall.py`, as the tools read the micro template), the tall
@@ -49,7 +60,7 @@ the tall slot's box with the same clearances, the power connections of three ins
 `check_micro_tile` against a given interface) for the tall tile. The micro slots use the
 shuttle's code unchanged.
 
-## The 1x2 micro tile's first design: tt_um_pettit_tall_test, runs t1 and t2 (2026-12-29)
+## The 1x2 micro tile's first design: tt_um_pettit_tall_test, runs t1 to t4 (2026-12-29)
 
 A 24-bit counter and a loopback on all 36 pins (`tall/src`), hardened with the Micro ADPCM
 port's recipe (`tall/src/config.json`: density 80, AREA 0, the hold uncertainty at 0.05 in
@@ -62,7 +73,14 @@ with the right pins from 69.30: the same 211 cells, clean, hold +0.139 ns, setup
 pdngen puts a ninth strap on the core's top edge (131.70-132.90, centred on 132.30: it
 places a strap whose centre is inside the core, where the shuttle's interface function
 wants the whole strap inside; `tall_interface()` follows pdngen), and the slot's gate and
-the bench pass. Its views are `macros/tt_um_pettit_tall_test.*`.
+the bench pass. t3, the first on the 138.18 um tile without top and right margins: LibreLane
+makes the rows from the die and the margin multipliers, not from the template's ROW lines,
+so it got 45 rows of 189 sites (the config's 6/6/1/1); configure.py now sets the multipliers
+from the template's margins. t4: 46 rows of 195 sites, a core of 12658 um2 (t2: 11673),
+clean, 215 cells, 1633 um2, 12.9%, hold +0.138 ns, setup +11.2; nine straps 2.88-96.48, the
+Metal2 pairs at 3.84/5.76 and 90.72/92.64 (2.72 to 138.40: the top rail is centred on the
+tile's top edge); the slot's gate and the bench pass. Its views are
+`macros/tt_um_pettit_tall_test.*`.
 
 ## The container
 
@@ -113,12 +131,34 @@ the bench pass. Its views are `macros/tt_um_pettit_tall_test.*`.
   the 9 + 4 + 4 straps), `assemble` (tall test t2, ADPCM t1, MicroCPU t4), LVS "Circuits
   match uniquely", the precheck passed, the gate-level bench 5/5 (the tall loopback and
   counter, the ADPCM's reset, idle PWM, eight codes and PWM high time, 400 random MicroCPU
-  words, the selection). PROMOTED to `local_build/` 2026-12-29; `docs/layout.png` is the
+  words, the selection). PROMOTED to `local_build/` 2026-12-29 (superseded by c7 the same
+  day).
+- **c6** (the 138.18 tile, slot box top 140.33; the flow's cut-rows step replaced,
+  `flow.py`): OpenROAD's cut_rows removes a strip of rows between a macro and the core
+  edge whose whole rows stack up to less than its minimum row height, which in the
+  installed build (lln-26.4.post5) comes to three rows on this library even with no
+  endcap cell (a probe on c5's floorplan: a slot box top of 140.03 or 141.17 with a halo of
+  1.8, 1.0 or 0.5 left no row above the slot). `Project.CutRowsByOverlap`
+  (`odb_cut_rows.py`) cuts by overlap alone and left rows 37 and 38 whole with row 36's
+  right part. Then OpenROAD.TapEndcapInsertion cut them again: `tapcell` runs cut_rows
+  itself before inserting (and LibreLane's tapcell.tcl runs it even with WELLTAP_CELL and
+  ENDCAP_CELL both unset, as they are for this PDK): "39 rows (1961 sites) were cut with 3
+  shapes for a total of 39 rows (1557 sites)", no cell above the tall tile, the power grid
+  in islands (PSM-0069, 164 violations) as in c1. The step is dropped from the flow.
+- **c7** (the promoted run): c6 without the tap step. Rows 37 and 38 whole above the tall
+  tile, row 36 from 99.84: 25 cells placed there, 12 + 49 in the spine, 28 + 2 on the
+  right. Clean: 114 cells, 1243 um2 (37.5% of the rows left), every signoff metric 0, hold
+  +7.9 ns, setup +10.1 ns at 20 ns, 5705 um of wire, global routing Metal2 70% / Metal3 36%
+  / Metal4 38% with a little overflow the detailed router cleared, "All shapes on net VPWR
+  are connected", the same for VGND. The chain: `collect` OK, `assemble` (tall test t4,
+  ADPCM t1, MicroCPU t4), LVS "Circuits match uniquely", the precheck passed, the
+  gate-level bench 5/5. PROMOTED to `local_build/` 2026-12-29; `docs/layout.png` is the
   assembled tile.
 
 ## What is left to Ken
 
 The tall tile's real design (the test design holds the slot: a QSPI-flash ADPCM player, the
 MicroCPU with its program in flash, or both are the candidates), the repository on GitHub,
-and whether the extra 10.08 um of width stays (the spine is 16.8 um; its Metal2 ran at 67%
-in c5, nothing failed).
+whether the extra 10.08 um of width stays (the spine is 16.8 um; its Metal2 ran at 70% in
+c7, nothing failed), and whether the tile's left and bottom margins go too (the 1x1 tile's
+own edges: the shuttle's template keeps them; about 675 um2 more).

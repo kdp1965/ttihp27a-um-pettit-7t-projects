@@ -35,8 +35,8 @@ another tile is selected. The select value 3 also holds the QSPI Pmod's two PSRA
 selects (uio[6], uio[7]) high, so with that Pmod plugged in the flash on `uio[5:0]` is the
 1x2 tile's to use.
 
-The 1x2 tile is 96.48 x 135.24 um (a micro tile is 86.40 x 68.04): 44 seven-track rows of
-189 sites, a core of 11673 um2, routing up to Metal3, its power straps on Metal3 where the
+The 1x2 tile is 96.48 x 138.18 um (a micro tile is 86.40 x 68.04): 46 seven-track rows of
+195 sites, a core of 12658 um2, routing up to Metal3, its power straps on Metal3 where the
 container's Metal4 stripes cross them. Its 18 micro tile pins sit on its right edge in the
 upper half, facing the upper right slot's; its 18 uio pins sit on its top edge, where the
 container's logic lives.
