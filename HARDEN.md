@@ -223,44 +223,14 @@ in the slot: `TALL_MACRO`, else `local_build/BUILD.json`).
   the result no longer depends on the machine; a slower one only takes longer. The recipe
   (`player/src/abc_area.abc`) is `-J 500 -T 0` now; p9's views are that netlist.
 
-## Multi-bit flops: OpenROAD's cluster_flops with stub cells (2026-12-29)
+## Multi-bit flops (2026-12-29): on the branch dfxtp2
 
 Ken asked whether the flow could use 2-bit and 4-bit flops if Michael added them to the 7T
-library (a library-wide saving, not the player's). Yosys maps flops one bit at a time, but
-the OpenROAD in the shell (lln-26.4.post5) has `cluster_flops` (gpl's MBFF: capacitated
-k-means + min-cost flow over the placed flops, an ILP picking the tray sizes), and
-LibreLane 3.1 has no step for it, so it would be one custom OpenROAD step between global
-and detailed placement. Tried before any cell exists, with STUBS: `tall/harden/mbff/`
-(`mbff_stub.py` writes `sg13cmos5l7t_dfxtp2_1/4_1` and `dfrtp2_1/4_1` into a copy of the
-typ liberty and a LEF; `odb2def.tcl` + `mbff_try.tcl` run the clustering on a LibreLane
-run's global-placement DEF, legalize, estimate timing and route globally).
-
-What `mbff.cpp` wants of a tray cell (read from the 26.4 source in the Nix store, since
-GitHub's tree has moved): a sequential cell with N `D` pins and N `Q` (or `QN`) pins in
-`bundle (D) { members (D0, D1); }` / `bundle (Q) { members (Q0, Q1); function : "IQ"; }`,
-one clock, the single-bit cell's clear/preset pins if it has them, and `ff_bank (IQ, IQN,
-N) { clocked_on; next_state; clear; }` matching the single-bit cell's `ff` group in
-structure (the match is on the function expression's shape and pin kinds, not names);
-N a power of two, 2 to 64; nothing else on the cell. The clustering prices a tray against
-the single-bit cell by POWER (leakage + internal energy x activity): the 7T liberty has no
-`leakage_power` groups, and with a zero single-bit power the cost of every tray is infinite
-and nothing banks (the first try). The stubs give the two single-bit flops a nominal 1 nW and
-the trays N x the area factor.
-
-On p8's placement (156 flops: 78 `dfxtp_1`, 78 `dfrtp_1`), stub areas 2 x 87.5% and
-4 x 80% of the single-bit cell, whole sites:
-
-| | banked | trays | design area | setup / hold slack (placement estimate) |
-|---|---|---|---|---|
-| no clustering | 0 | | 8282 um2 | 9.42 / -0.12 ns |
-| `cluster_flops` defaults (tray weight 32) | 106 | 25 x 4-bit, 3 x 2-bit | 7747 um2 (-535, -6.5%) | 9.00 / -0.02 |
-| `-clock_power_weight 2` | 150 | 39 x 4-bit, 1 x 2-bit | 7650 um2 (-632, -7.6%) | 8.91 / +0.05 |
-
-The flops' area went 4073 → 3538 → 3441 um2 (-13% / -16%); the legalizer moved cells up
-to 43 um; a plain global route saw no congestion change (Metal2 36-37% in that setup, not
-LibreLane's numbers). The saving scales with the real cells' widths: at the stubs' factors a
-4-bit tray saves 20% of four flops. Beyond the player this is the same for every 7T design:
-the cells once, the step once, the saving on every flop-heavy block. Not in any recipe.
+library. The stub-cell trial of OpenROAD's `cluster_flops` on the player, the two-bit dfxtp
+built in a clone of Michael's generator (30 sites against 32, every check of his passing),
+the census that bounds the saving at about 1% of cell area with the clock tree as the open
+question, and the decision to stop there are all on the branch `dfxtp2` of this repository
+(HARDEN.md, `docs/dfxtp2_1.png`, `tall/harden/mbff/`), kept off main at Ken's word.
 
 ## The container
 
@@ -341,5 +311,5 @@ The tall tile's real design (the test design holds the slot; the uADPCM player i
 hardened and proven in the container, above; the MicroCPU with its program in flash and
 others are still to be built, then the choice), the repository on GitHub,
 whether the extra 10.08 um of width stays (the spine is 16.8 um; its Metal2 ran at 70% in
-c7, nothing failed), and whether the tile's left and bottom margins go too (the 1x1 tile's
-own edges: the shuttle's template keeps them; about 675 um2 more).
+c7, nothing failed). Decided 2026-12-29: the tile's left and bottom margins stay as they
+are, consistent with the shuttle's tile margins (the 1x1 tile's own edges).

@@ -40,4 +40,4 @@ tt
 player/fpga/build/
 player/songs/*.bin
 *.swp
-tall/harden/mbff/out/
+tall/harden/mbff/
