@@ -33,8 +33,8 @@ container's three rows above it, which it took - the container cuts its rows by 
 alone, HARDEN.md), with the shuttle's margins only on the edges that are the 1x1 tile's own
 (six sites on the left, one row at the bottom) and none on the top and right, where the
 container's halo keeps 1.8 um free: 46 seven-track rows of 195 sites (a core of 12658 um2,
-2.5 micro tiles), routing up to Metal3, the micro tile's Metal2 power stripes near the ends
-of the core and its Metal3 power straps 11.34 um from the bottom and every 15.12 after (nine
+2.5 micro tiles), routing up to Metal3, a pair of Metal2 power stripes at each end of the
+core (the micro tile's, the right pair moved to the wider tile's edge) and its Metal3 power straps 11.34 um from the bottom and every 15.12 after (nine
 of them). Its pins are on Metal3: the micro tile's 18 (`clk`, `rst_n`, `ui_in`, `uo_out`)
 on the right edge in the upper half, facing the upper right slot's, and `uio_in[5:0]`,
 `uio_out[5:0]`, `uio_oe[5:0]` on the top edge in three groups of six between the

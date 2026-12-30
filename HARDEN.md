@@ -38,9 +38,14 @@ What this tile changes:
 - the select moves to uio_in[7:6] (3 the tall tile, 0 and 1 the right tiles, 2 nothing),
   and uio[5:0] are wired to the tall tile. With the QSPI Pmod, 3 deselects the PSRAMs.
 - the tall tile's power grid is the micro tile's on seven-track rows: the Metal3 straps at
-  11.34 + 15.12k (PDN_HOFFSET 8.40 on the 2.94 um margin row, nine straps to 132.30), the
-  Metal2 stripe pairs near the ends of the core (PDN_VPITCH 86.88, the micro tile's 76.8
-  plus the extra width).
+  11.34 + 15.12k (PDN_HOFFSET 8.40 on the 2.94 um margin row, nine straps to 132.30), a
+  Metal2 stripe pair at each end of the core: the left pair at 3.84/5.76 (PDN_VOFFSET
+  0.96 from the core's left edge, as the micro tile's), the right pair at 93.60/95.52,
+  its outer stripe 0.36 um inside the die's right edge as the left pair's is inside the
+  core's left edge (PDN_VPITCH 89.76; runs up to t4 and p9 had 86.88 = the micro tile's
+  76.8 plus the extra width, which left the right pair at 90.12/92.04, 3.24 um short of
+  the edge with a strip of seven sites beyond it: Ken, 2026-12-29, "the stripe should
+  have moved also"; t5 and p10 are the first runs with it at the edge).
 - the tile's margins (2026-12-29, Ken: "maximize the tile's placeable area; there is no
   reason to limit placement at the bottom or on the edges, the clearance is outside the
   tile"): the shuttle's six sites / one row stay on the left and bottom edges, which are the
@@ -222,6 +227,34 @@ in the slot: `TALL_MACRO`, else `local_build/BUILD.json`).
   byte for byte (8066 um2). The random sequence is seeded (`-S 0`), so with a step bound
   the result no longer depends on the machine; a slower one only takes longer. The recipe
   (`player/src/abc_area.abc`) is `-J 500 -T 0` now; p9's views are that netlist.
+
+- **p10** (p9's RTL and recipe, the right Metal2 stripe pair moved from 90.12/92.04 to the
+  die's right edge, 93.60/95.52: `PDN_VPITCH` 89.76 in `configure.py`, see "The geometry";
+  the same netlist as p9, 8066 um2): clean in the five error counts, 9442 um2 = 74.6%
+  (p9 9428; 963 cells against 961, the clock tree the same 49 buf_4), hold +0.043
+  fast / +0.095 typical / +0.112 slow (p9 +0.051 / +0.106 / +0.129), setup +9.09 ns at
+  20 ns (p9 +8.92), 20218 um of wire (p9 20343, 0.6% less), global routing Metal2 82.9%
+  with no overflowed g-cell (p9 82.5%), the router 610 → 0 in 7 iterations (p9 9). Two
+  max-slew violations at the slow corner (0.867 ns on the 0.8 ns limit: one net from a
+  `nor3_0` at y 44 to a flop at y 129, the placement's, not the stripes'; p9 had none, the
+  typical and fast corners have none). What the move changed in the placement: p9 had 32
+  cells on the seven-site strip beyond the right pair, fed across the stripes; p10 has
+  none beyond the pair and 14 cells at x >= 90. `check-tall` OK (the container reads the
+  Metal3 straps and the pins, not the Metal2 stripes), the gate-level bench 7/7. The tall
+  test design re-hardened the same way as **t5**: identical to t4 but for 4% less wire
+  (2804 um), clean, `check-tall` OK, bench 2/2. NOT the macro (p9 stays in `macros/`
+  until Ken says).
+- **p11** (p10's recipe at density 81, overlay `tall/harden/density81.json`: a second
+  draw with the stripes at the edge): clean in every metric, no slew violation at any
+  corner, so p10's two were its draw. 959 cells, 9407 um2 = 74.3%, hold +0.049 fast /
+  +0.104 typical / +0.123 slow, setup +8.46 ns at 20 ns, 20836 um of wire (2.4% more than
+  p9), global routing Metal2 84.5% with three overflowed g-cells, the router 660 → 0 in 11
+  iterations. `check-tall` OK, the gate-level bench 7/7. Verdict on the move: the
+  stripes at the edge cost nothing (two draws, p10 and p11, bracket p9 on every number:
+  wire -0.6% / +2.4%, router 7 / 11 iterations against 9, setup +9.09 / +8.46 against
+  +8.92) and the placement is tidier, with no strip of cells stranded beyond the right
+  pair; p10 is the better draw of the two and the one to put in `macros/` in p9's place
+  when Ken says.
 
 ## Multi-bit flops (2026-12-29): on the branch dfxtp2
 

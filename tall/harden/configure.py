@@ -38,8 +38,13 @@ MICRO = {
     "PDN_HPITCH": 30.24,
     "PDN_HOFFSET": 7.56,
 }
-# This tile: the core is 10 um wider, so the second Metal2 pair sits 10 um further right
-# (the pitch is centre to centre); the straps keep the micro tile's heights, 11.34 um from
+# This tile: the core is 10 um wider and has no right margin, so the second Metal2 pair goes
+# to the right edge: its outer stripe as far inside the die's right edge as the first pair's
+# outer stripe is inside the core's left edge (0.36 um), i.e. the inner stripe at
+# 96.48 - 0.36 - 0.6 - 1.92 = 93.60 and the pitch 89.76 from the first pair's 3.84.  Runs up
+# to t4 and p9 kept the micro tile's 76.8 plus the extra width (86.88), which left the pair
+# 3.24 um short of the edge (Ken, 2026-12-29: the stripes should have moved with the width).
+# The straps keep the micro tile's heights, 11.34 um from
 # the die bottom and every 15.12 after, which on the 2.94 um seven-track margin row is an
 # offset of 8.40 (7.56 + 3.78 - 2.94).  harden/tall_container.py expects exactly these.
 # LibreLane makes the rows from the die and the margin multipliers (a DEF template gives it
@@ -47,7 +52,8 @@ MICRO = {
 # got 45 of 189), so the template's margins go in as multipliers too: the shuttle's six
 # sites / one row on the 1x1 tile's own edges (left, bottom), none on the top and right.
 TALL = {
-    "PDN_VPITCH": round(MICRO["PDN_VPITCH"] + (TILE_SIZES["tall"][2] - 86.40), 2),
+    "PDN_VPITCH": round(TILE_SIZES["tall"][2] - def_template_tall.MARGIN_LEFT / 1000
+                        - 2 * MICRO["PDN_VOFFSET"] - MICRO["PDN_VWIDTH"] - MICRO["PDN_VSPACING"], 2),
     "PDN_HOFFSET": round(MICRO["PDN_HOFFSET"] + 3.78 - 2.94, 2),
     "LEFT_MARGIN_MULT": def_template_tall.MARGIN_LEFT // def_template_tall.SITE_W,
     "RIGHT_MARGIN_MULT": def_template_tall.MARGIN_RIGHT // def_template_tall.SITE_W,
