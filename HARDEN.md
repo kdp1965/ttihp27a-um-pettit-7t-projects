@@ -533,15 +533,24 @@ power-up states (GL_INIT_SEED 1, 2 and 0 = all zeros). It failed first, every te
 the flash seeing X on SD0: `ttlc/test/census.py` (the first-X census: every net of the
 flattened netlist still X after reset, by name) showed `i_fetch.cnt[3]` X two cycles after
 the reset although the RTL resets it. The netlist computes that bit's next state as
-`cnt3 ? !B : A` with A = 0 and B = 1 under reset - zero for either real value of cnt3,
-X forever for the X a simulated flop powers up with, and the X spread through the
-counter into the command bits. The bench now deposits a pseudo-random value into every
+`(cnt3 | A) & !(cnt3 & B)` (an o21ai and a nand2) where the reset forces A = 0 and B = 1:
+ABC folded the synchronous reset into the counter's toggle term instead of putting it in
+series with the bit, so under reset D = cnt3 & !cnt3 - zero for either real value of
+cnt3, `X & !X` = X forever for the X a simulated flop powers up with, and the X spread
+through the counter into the command bits. The bench now deposits a pseudo-random value into every
 flop of the netlist at time 0 (`init_flops` in test.py, through the 7T models' `reg Q`),
 lets the inputs and the values settle a nanosecond before the first clock edge (an edge
 in the same timestep as the first input values samples X too), and the flash model
 ignores the power-up instant in its CS-setup check. The player's GL run passed without
-any of this by the luck of its logic's shape; the pattern is the 7T library's for any
-design with a counter.
+any of this by the luck of its logic's shape. The pattern is NOT the 7T library's: it is
+four-state gate evaluation of a reconvergent `a & !a`, and the PDK library's UDP-based
+models give the same X; the 7T models (`always @(posedge CLK) Q <= D;`) are correct and
+minimal. The luck is in the mapping: had ABC used the library's mux2 (`S ? A1 : A0`),
+Verilog's conditional operator merges equal legs and the bit would have cleared. The
+remedy belongs in every gate-level bench (random power-up values, what Verilator's
+`--x-initial unique` does), not in the library; an asynchronous reset would route rst_n
+to the flop's own pin and clear X by construction (dfrtp_1 is 7.1 um2 more than dfxtp_1,
+about the reset gate it removes).
 
 ### The TTLC-lite on the FPGA breakout (2026-12-30, 01:10)
 
