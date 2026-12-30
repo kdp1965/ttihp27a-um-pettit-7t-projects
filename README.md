@@ -12,20 +12,24 @@ the shuttle's container does. All three tiles are hardened in Michael Bell's sev
 library ([ihp-cmos5l-7t](https://github.com/MichaelBell/ihp-cmos5l-7t), `sg13cmos5l7t`):
 working designs on the library, not comparisons (the comparison tile is
 [ttihp27a-um-pettit-7t-char-quad](https://github.com/kdp1965/ttihp27a-um-pettit-7t-char-quad)).
-Two tiles of this container go to the shuttle. This repository is the **ADPCM tile**: the
-uADPCM player in the 1x2 slot and the Micro ADPCM decoder in both micro slots, once in the
-PDK's cells and once in the 7T library. The second tile holds the TTLC-lite in the 1x2 slot,
-the MicroCPU's 7T port and a third 7T experiment.
+Two tiles of this container go to the shuttle. This repository is the **projects tile**: the
+TTLC-lite in the 1x2 slot, the MicroCPU's 7T port and a third 7T design still to be
+hardened (the Micro ADPCM's 7T port stands in its slot meanwhile). The sister tile,
+[ttihp27a-um-pettit-micro-audio](https://github.com/kdp1965/ttihp27a-um-pettit-micro-audio)
+(split from this repository on 2026-12-30, with its history), holds the uADPCM player in
+the 1x2 slot and the Micro ADPCM decoder in both micro slots, in the PDK's cells and in the
+7T library.
 
 | select (`uio_in[7:6]`) | slot | tile | repository |
 |---|---|---|---|
-| 3 | tall (left, 96.48 x 138.18 um) | `tt_um_pettit_adpcm_player_7t`: a uADPCM audio player from the QSPI Pmod's flash on the audio Pmod, hardened and proven in the container as `player/` of this repository before it got its own (`macros/` still holds that run, p10, under the old name; the slot is `tt_um_pettit_tall_test`, `tall/`, a loopback and a counter on all 36 pins that proved the integration, until the player is re-hardened under its new name) | [ttihp27a-um-pettit-adpcm-player-7t](https://github.com/kdp1965/ttihp27a-um-pettit-adpcm-player-7t); `tall/` here |
-| 0 | proj2 (lower right) | `tt_um_pettit_adpcm_7t`: the Micro ADPCM decoder with a 1 MHz PWM output, 7T cells | ttihp27a-um-pettit-adpcm-7t |
-| 1 | proj4 (upper right) | `tt_um_pettit_adpcm`: the same decoder in the PDK's cells (planned; `macros/` holds `tt_um_pettit_microcpu_7t`, the 4-bit MicroCPU, there now) | ttihp27a-um-pettit-adpcm |
+| 3 | tall (left, 96.48 x 138.18 um) | `tt_um_pettit_ttlc_7t`: the TTLC-lite, an MC14500B controller fetching its program from the QSPI Pmod's flash on `uio[5:0]`, a 74HC595 / 74HC165 chain on `uo[2:0]` / `ui[0]`, direct inputs on `ui`, direct outputs on `uo[7:3]` | [ttihp27a-um-pettit-ttlc-7t](https://github.com/kdp1965/ttihp27a-um-pettit-ttlc-7t); `tall/` here is the slot's test design |
+| 0 | proj2 (lower right) | `tt_um_pettit_adpcm_7t`: the Micro ADPCM decoder with a 1 MHz PWM output, standing in for the third 7T design | ttihp27a-um-pettit-adpcm-7t |
+| 1 | proj4 (upper right) | `tt_um_pettit_microcpu_7t`: the 4-bit MicroCPU, its program fed by the host a word at a time | ttihp27a-um-pettit-microcpu-7t |
 | 2 | (none) | `uo_out` reads 0 | |
 
-The other 1x2 design, the TTLC-lite ([ttihp27a-um-pettit-ttlc-7t](https://github.com/kdp1965/ttihp27a-um-pettit-ttlc-7t)),
-was built here too (`ttlc/`, 2026-12-29/30) and goes to the second tile.
+The uADPCM player, the other 1x2 design
+([ttihp27a-um-pettit-adpcm-player-7t](https://github.com/kdp1965/ttihp27a-um-pettit-adpcm-player-7t)),
+was built here too (`player/`, 2026-12-29) and went to the micro audio tile.
 
 Only the selected tile gets `clk`, `rst_n` and `ui_in` and drives `uo_out`. `uio[5:0]`
 (in, out and enable) belong to the tall tile and are inputs while another tile is selected.
@@ -41,20 +45,22 @@ alone, HARDEN.md), with the shuttle's margins only on the edges that are the 1x1
 (six sites on the left, one row at the bottom) and none on the top and right, where the
 container's halo keeps 1.8 um free: 46 seven-track rows of 195 sites (a core of 12658 um2,
 2.5 micro tiles), routing up to Metal3, a pair of Metal2 power stripes at each end of the
-core (the micro tile's, the right pair moved to the wider tile's edge) and its Metal3 power straps 11.34 um from the bottom and every 15.12 after (nine
-of them). Its pins are on Metal3: the micro tile's 18 (`clk`, `rst_n`, `ui_in`, `uo_out`)
-on the right edge in the upper half, facing the upper right slot's, and `uio_in[5:0]`,
-`uio_out[5:0]`, `uio_oe[5:0]` on the top edge in three groups of six between the
-container's Metal4 power stripes. `tall/harden/def_template_tall.py` writes the DEF template (the die, the rows, the
-pins), `tall/harden/configure.py` the LibreLane configuration (the micro tile's power grid
-with the stripe pitch for the wider core), and `make -C tall/harden harden TAG=` hardens
-the design in `tall/src` with the 7T library through the PDK overlay. `make check RUN=`
-there is the slot's gate: the pins and the straps exactly where the container expects them.
-The slot's real designs have repositories of their own (ttihp27a-um-pettit-adpcm-player-7t,
-ttihp27a-um-pettit-ttlc-7t), each with a copy of the template and configure in its `harden/`
-and the same Makefile targets; `make -C harden check RUN=` there calls this repository's
-`harden/tall_container.py`, and `make -C harden promote RUN=` writes the views this
-repository's `macros/` takes.
+core (the micro tile's, the right pair moved to the wider tile's edge) and its Metal3 power
+straps 11.34 um from the bottom and every 15.12 after (nine of them). Its pins are on
+Metal3: the micro tile's 18 (`clk`, `rst_n`, `ui_in`, `uo_out`) on the right edge in the
+upper half, facing the upper right slot's, and `uio_in[5:0]`, `uio_out[5:0]`, `uio_oe[5:0]`
+on the top edge in three groups of six between the container's Metal4 power stripes.
+`tall/harden/def_template_tall.py` writes the DEF template (the die, the rows, the pins),
+`tall/harden/configure.py` the LibreLane configuration (the micro tile's power grid with
+the stripe pitch for the wider core), and `make -C tall/harden harden TAG=` hardens the
+design in `tall/src` (the slot's test design: a loopback and a counter on all 36 pins, the
+first design the slot carried) with the 7T library through the PDK overlay. `make check
+RUN=` there is the slot's gate: the pins and the straps exactly where the container expects
+them. The slot's real designs have repositories of their own (ttihp27a-um-pettit-ttlc-7t,
+ttihp27a-um-pettit-adpcm-player-7t), each with a copy of the template and configure in its
+`harden/` and the same Makefile targets; `make -C harden check RUN=` there calls this
+repository's `harden/tall_container.py`, and `make -C harden promote RUN=` writes the
+views the container's `macros/` takes.
 
 ## How the tile is built
 
@@ -69,7 +75,8 @@ reuses the micro slot's, lays the three out, and keeps the shuttle's checks. The
    says where each came from. `make -C harden check` runs each against its slot.
 2. `make -C harden prepare`, `container TAG=`, `collect`: the container hardened with
    LibreLane 3.1.0rc1 on the PDK's cells and checked (every signoff metric 0, nothing of
-   the container inside a tile, the power vias on every strap).
+   the container inside a tile, the power vias on every strap). The container run does
+   not depend on which tile is in a slot: a new tile needs only the steps below.
 3. `make -C harden assemble`: the container with the three tiles in the slots and the
    jumpers kept; one netlist of everything.
 4. `make -C harden lvs`, `precheck`, `gl`: netgen LVS of the assembled layout with both
@@ -86,19 +93,20 @@ synthesizes (the mux), and the tiles take the black boxes' place in the assembly
 
 - `src/` the container's RTL and its LibreLane configuration (the shuttle's); `info.yaml`,
   `docs/info.md` the datasheet
-- `tall/` the 1x2 micro tile: `src/` (the test design, its configuration and SDC),
+- `tall/` the 1x2 micro tile: `src/` (the slot's test design, its configuration and SDC),
   `harden/` (the template, configure, the Makefile that hardens any design directory on
   the tile: `DESIGN=`; `runs/` gitignored), `test/` (the test design's bench, RTL and
   gate level)
-- `macros/` the three tiles' views and their provenance (`SOURCES.md`); `macros/rtl/` the
-  two micro tiles' RTL for reference
+- `macros/` the tiles' views and their provenance (`SOURCES.md`); `macros/rtl/` the
+  tiles' RTL for reference
 - `harden/` `flow.py` (LibreLane's flow with the cut-rows step replaced by `odb_cut_rows.py`,
-  which cuts by overlap alone, and the tap step dropped), `tall_container.py` (the container), `build.py` (prepare, check, collect,
-  assemble, lvs, promote; `TALL=` names the design in the 1x2 slot), the Makefile, `build/`
-  (gitignored: the container's runs and views), `out/` (the assembled tile)
+  which cuts by overlap alone, and the tap step dropped), `tall_container.py` (the
+  container), `build.py` (prepare, check, collect, assemble, lvs, promote; `TALL=` names
+  the design in the 1x2 slot), the Makefile, `build/` (gitignored: the container's runs
+  and views), `out/` (the assembled tile)
 - `local_build/` the published tile: `gds/`, `lef/`, `nl/` (the netlist the gds workflow
   submits and the gate-level test compiles), `pnl/` (the powered one, for LVS)
-- `test/` the gate-level bench of the assembled tile (it imports the player's
-  `player_bench.py` from the player's repository beside this one)
+- `test/` the gate-level bench of the assembled tile (it imports the TTLC-lite's
+  `ttlc_bench.py` and flash model from its repository beside this one, `TTLC_REPO`)
 - `lib/`, `tools/pdk_overlay.py`: the 7T library overlaid on the PDK (`make -C harden pdk`)
 - `tt` a symlink to a tt-support-tools checkout with the micro tile container (a329b99)

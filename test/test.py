@@ -6,15 +6,17 @@ each tile's own bench (the library models have no delay):
 
   select 3  tall      whichever design is in the 1x2 micro tile (TALL_MACRO in the
                       environment, else local_build/BUILD.json):
-                      tt_um_pettit_tall_test: ui_in[6] = 0 loops uio_in back on uo_out and
-                      ui_in[5:0] out on uio_out with uio_oe following ui_in[7]; ui_in[6] = 1
-                      shows a counter
-                      tt_um_pettit_adpcm_player: its bench's checks (player_bench.py of
-                      ttihp27a-um-pettit-adpcm-player-7t, the repository beside this one or
-                      PLAYER_REPO) with the flash model on the QSPI pins
-  select 0  proj2     Micro ADPCM: mid-scale in reset, a 50% PWM after it, eight codes of +7
-                      raise the predictor by 7650 (the reference decoder, uadpcm.py): the
-                      duty bits and the PWM's high time over 1024 clocks say so
+                      tt_um_pettit_ttlc_7t, the TTLC-lite: its bench's checks (ttlc_bench.py
+                      of ttihp27a-um-pettit-ttlc-7t, the repository beside this one or
+                      TTLC_REPO) with the flash model on the QSPI pins and the 74HC595 /
+                      74HC165 chain on uo[2:0] / ui[0]
+                      tt_um_pettit_tall_test, the slot's test design: ui_in[6] = 0 loops
+                      uio_in back on uo_out and ui_in[5:0] out on uio_out with uio_oe
+                      following ui_in[7]; ui_in[6] = 1 shows a counter
+  select 0  proj2     Micro ADPCM (the 7T port, standing in for the third 7T design):
+                      mid-scale in reset, a 50% PWM after it, eight codes of +7 raise the
+                      predictor by 7650 (the reference decoder, uadpcm.py): the duty bits
+                      and the PWM's high time over 1024 clocks say so
   select 1  proj4     MicroCPU: reset, the init words, then random words checked against
                       the model (microcpu.py), word by word
   select 2  (none)    uo_out reads 0
@@ -26,21 +28,24 @@ import sys
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import FallingEdge, RisingEdge, Timer
+from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge, Timer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-PLAYER_REPO = os.environ.get("PLAYER_REPO") or os.path.join(os.path.dirname(ROOT), "ttihp27a-um-pettit-adpcm-player-7t")
-sys.path.insert(0, os.path.join(PLAYER_REPO, "test"))
+TTLC_REPO = os.environ.get("TTLC_REPO") or os.path.join(os.path.dirname(ROOT), "ttihp27a-um-pettit-ttlc-7t")
+sys.path.insert(0, os.path.join(TTLC_REPO, "test"))
 import uadpcm  # noqa: E402
 from microcpu import Model, assemble  # noqa: E402
-import player_bench as pb  # noqa: E402
+import ttlc_bench as tb  # noqa: E402
+
+tb.FLOP_ROOT = lambda dut: dut.user_project.tall   # the gate-level deposit goes into the tile under test: the
+                                                   # others are held in reset without a clock and would keep it
 
 ADPCM, CPU, NONE, TALL = 0, 1, 2, 3
 CLK = 20  # ns
 
-TALL_TEST, PLAYER = "tt_um_pettit_tall_test", "tt_um_pettit_adpcm_player"
+TALL_TEST, TTLC = "tt_um_pettit_tall_test", "tt_um_pettit_ttlc_7t"
 TALL_MACRO = os.environ.get("TALL_MACRO") or json.load(open(os.path.join(ROOT, "local_build", "BUILD.json")))["slots"]["tall"]["macro"]
 
 _clock = None   # the running clock's task; cocotb cancels it at the end of every test
@@ -57,6 +62,22 @@ def no_clock(dut):
         _clock.cancel()
         _clock = None
     dut.clk.value = 0
+
+
+def bench_idle(dut):
+    """no clock, the flash and the chain models off: every test starts here (a failed test
+    leaves them as they were)"""
+    no_clock(dut)
+    dut.flash_en.value = 0
+    dut.chain_en.value = 0
+
+
+async def in_reset(dut):
+    """a few clocks in reset before a tile's reset state is read: the TTLC-lite's reset is
+    synchronous, and a tile held in reset without a clock keeps its state, as on the chip"""
+    await ClockCycles(dut.clk, 4)
+    await FallingEdge(dut.clk)
+    await settle()
 
 
 def select(dut, slot, uio=0):
@@ -84,7 +105,7 @@ def check_uio_quiet(dut):
 async def tall_reset(dut):
     select(dut, TALL)
     clock(dut)
-    dut.ui_in.value = 0
+    dut.ui_drive.value = 0
     dut.rst_n.value = 0
     await Timer(3 * CLK, unit="ns")
     dut.rst_n.value = 1
@@ -97,7 +118,7 @@ async def test_tall_loopback(dut):
     await tall_reset(dut)
     for ui in (0x00, 0x15, 0x2A, 0x3F, 0x80, 0x95, 0xBF):
         for uio in (0x00, 0x3F, 0x2A, 0x15, 0x01, 0x20):
-            dut.ui_in.value = ui
+            dut.ui_drive.value = ui
             select(dut, TALL, uio)
             await settle()
             assert int(dut.uo_out.value) == ((ui & 0xC0) | uio), "ui 0x%02x uio 0x%02x: uo_out 0x%02x" % (ui, uio, int(dut.uo_out.value))
@@ -108,7 +129,7 @@ async def test_tall_loopback(dut):
 @cocotb.test(skip=TALL_MACRO != TALL_TEST)
 async def test_tall_counter(dut):
     await tall_reset(dut)
-    dut.ui_in.value = 0x40
+    dut.ui_drive.value = 0x40
     await settle()
     first = int(dut.uo_out.value)
     for n in range(1, 200):
@@ -121,73 +142,49 @@ async def test_tall_counter(dut):
     assert int(dut.uo_out.value) == 0, "uo_out 0x%02x in reset" % int(dut.uo_out.value)
 
 
-# ---- the tall tile (select 3): the player's bench through the container --------------------
+# ---- the tall tile (select 3): the TTLC-lite's bench through the container -----------------
 
-def player_setup(dut):
-    no_clock(dut)
+async def ttlc_run(dut, check):
+    """the tall slot selected, the flash and the chain models on, the TTLC-lite bench's check;
+    then the models off again, and the TTLC-lite drove CS, SCK and (in a command) SD0 only"""
+    bench_idle(dut)
     select(dut, TALL)
     dut.flash_en.value = 1
-
-
-def player_done(dut):
-    """the player drives CS, SCK and (in a command) SD0 only"""
-    dut.flash_en.value = 0
+    dut.chain_en.value = 1
+    try:
+        await check(dut)
+    finally:
+        dut.flash_en.value = 0
+        dut.chain_en.value = 0
     assert int(dut.uio_oe.value) & ~0x0B == 0, "uio_oe 0x%02x" % int(dut.uio_oe.value)
 
 
-@cocotb.test(skip=TALL_MACRO != PLAYER)
-async def test_player_play(dut):
-    player_setup(dut)
-    await pb.check_play(dut)
-    player_done(dut)
+@cocotb.test(skip=TALL_MACRO != TTLC)
+async def test_ttlc_io(dut):
+    await ttlc_run(dut, tb.check_io)
 
 
-@cocotb.test(skip=TALL_MACRO != PLAYER)
-async def test_player_sequence(dut):
-    player_setup(dut)
-    await pb.check_sequence(dut)
-    player_done(dut)
+@cocotb.test(skip=TALL_MACRO != TTLC)
+async def test_ttlc_run_pin(dut):
+    await ttlc_run(dut, tb.check_run_pin)
 
 
-@cocotb.test(skip=TALL_MACRO != PLAYER)
-async def test_player_buttons(dut):
-    player_setup(dut)
-    await pb.check_buttons(dut)
-    player_done(dut)
+@cocotb.test(skip=TALL_MACRO != TTLC)
+async def test_ttlc_flash_transactions(dut):
+    await ttlc_run(dut, tb.check_flash_transactions)
 
 
-@cocotb.test(skip=TALL_MACRO != PLAYER)
-async def test_player_pause(dut):
-    player_setup(dut)
-    await pb.check_pause(dut)
-    player_done(dut)
-
-
-@cocotb.test(skip=TALL_MACRO != PLAYER)
-async def test_player_bad_magic(dut):
-    player_setup(dut)
-    await pb.check_bad_magic(dut)
-    player_done(dut)
-
-
-@cocotb.test(skip=TALL_MACRO != PLAYER)
-async def test_player_host(dut):
-    player_setup(dut)
-    await pb.check_host(dut)
-    player_done(dut)
-
-
-# ---- the Micro ADPCM (select 0): its bench's protocol, shortened ---------------------------
+# ---- the Micro ADPCM (select 0, the 7T port standing in for the third 7T design) ----------
 
 ADPCM_CLK = 32  # ns, 31.25 MHz: 32 clocks a PWM period
 
 
 @cocotb.test()
 async def test_adpcm(dut):
-    no_clock(dut)
+    bench_idle(dut)
     select(dut, ADPCM)
     clock(dut, ADPCM_CLK)
-    dut.ui_in.value = 0
+    dut.ui_drive.value = 0
     dut.rst_n.value = 0
     for _ in range(20):
         await FallingEdge(dut.clk)
@@ -211,7 +208,7 @@ async def test_adpcm(dut):
     busy_seen = False
     for j, code in enumerate(codes):
         for ph in range(period):
-            dut.ui_in.value = code | (0x10 if 3 <= ph < 3 + period // 2 else 0)
+            dut.ui_drive.value = code | (0x10 if 3 <= ph < 3 + period // 2 else 0)
             await FallingEdge(dut.clk)
             busy_seen |= bool(int(dut.uo_out.value) & 0x20)
         assert int(dut.uo_out.value) & 0x20 == 0, "sample %d still busy at the end of its period" % j
@@ -235,10 +232,10 @@ HALF = 10  # ns
 
 
 async def cpu_reset(dut):
-    no_clock(dut)
+    bench_idle(dut)
     select(dut, CPU)
     dut.clk.value = 0
-    dut.ui_in.value = 0
+    dut.ui_drive.value = 0
     dut.rst_n.value = 0
     await Timer(HALF, unit="ns")
     dut.rst_n.value = 1
@@ -257,7 +254,7 @@ async def word(dut, m, w, what, check=True):
     r32 = [(old[k] & 0xE) | (m.r[k] & 1) if k in wr else old[k] for k in (2, 3)]
     r32 = (r32[1] << 4) | r32[0]
     for ph in range(4):
-        dut.ui_in.value = ((w >> (3 * ph)) & 7) if operand else w
+        dut.ui_drive.value = ((w >> (3 * ph)) & 7) if operand else w
         await Timer(HALF, unit="ns")
         if ph == 3:
             v = int(dut.uo_out.value) if check else int(str(dut.uo_out.value)[-4:], 2) | (m.a << 4)
@@ -303,23 +300,25 @@ async def test_microcpu_random_words(dut):
 
 @cocotb.test()
 async def test_selection(dut):
-    """the same pins read differently by select: the tall tile loops uio_in back (the test
-    design) or holds CS high (the player), the ADPCM shows mid-scale, the MicroCPU its PC,
-    the empty code 0; uio is the tall tile's only"""
-    no_clock(dut)
+    """the same pins read differently by select, each tile after a few clocks in reset: the
+    tall tile loops uio_in back (the test design) or holds CS high (the TTLC-lite), the ADPCM
+    shows mid-scale, the MicroCPU its PC, the empty code 0; uio is the tall tile's only"""
+    bench_idle(dut)
     dut.rst_n.value = 0
-    dut.ui_in.value = 0x80          # the tall test design would drive uio
+    dut.ui_drive.value = 0x80          # the tall test design would drive uio
     select(dut, TALL, 0x2A)
-    await Timer(20, unit="ns")
+    clock(dut)
+    await in_reset(dut)
     if TALL_MACRO == TALL_TEST:
         assert int(dut.uo_out.value) == 0xAA, "tall: 0x%02x" % int(dut.uo_out.value)
         assert int(dut.uio_oe.value) == 0x3F and int(dut.uio_out.value) == 0, "tall: oe 0x%02x out 0x%02x" % (int(dut.uio_oe.value), int(dut.uio_out.value))
-    else:
-        assert low6(dut) == "000000", "player uo_out[5:0] in reset: %s" % low6(dut)
-        assert int(dut.uio_oe.value) == 0 and int(dut.uio_out.value) == 0x01, "player: oe 0x%02x out 0x%02x (inputs in reset, CS high after it)" % (int(dut.uio_oe.value), int(dut.uio_out.value))
+    elif TALL_MACRO == TTLC:
+        # the chain's latch idles high (uo[2]), the direct outputs and the chain's data and clock low
+        assert int(dut.uo_out.value) == 0x04, "TTLC-lite uo_out in reset: 0x%02x" % int(dut.uo_out.value)
+        assert int(dut.uio_oe.value) == 0 and int(dut.uio_out.value) == 0x01, "TTLC-lite: oe 0x%02x out 0x%02x (inputs in reset, CS high after it)" % (int(dut.uio_oe.value), int(dut.uio_out.value))
     for slot, expect, what in ((ADPCM, "010000", "ADPCM uo_out[5:0] in reset"), (CPU, "00000000", "MicroCPU PC in reset"), (NONE, "00000000", "no tile")):
         select(dut, slot, 0x2A)
-        await Timer(20, unit="ns")
+        await in_reset(dut)
         got = low6(dut) if slot == ADPCM else str(dut.uo_out.value)
         assert got == expect, "%s: %s" % (what, got)
         check_uio_quiet(dut)

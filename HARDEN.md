@@ -2,8 +2,10 @@
 
 The 1x1 tile `tt_um_pettit_7t_projects` is the shuttle's micro tile container with its
 left column made one slot two micro tiles high, holding Ken's designs on Michael Bell's
-sg13cmos5l7t library: the 1x2 micro tile on the left, the Micro ADPCM and the MicroCPU
-ports on the right. The characterization tile (ttihp27a-um-pettit-7t-char-quad) is the
+sg13cmos5l7t library: the TTLC-lite on the 1x2 micro tile on the left, the MicroCPU's port
+and a third 7T design (the Micro ADPCM's port until then) on the right. Its sister,
+ttihp27a-um-pettit-micro-audio (split from this repository on 2026-12-30), is the same
+container holding the uADPCM player and the Micro ADPCM in both libraries. The characterization tile (ttihp27a-um-pettit-7t-char-quad) is the
 shuttle's container unchanged; this one is the next step, a container of our own.
 
 ## The geometry (2026-12-29)
@@ -197,7 +199,7 @@ design of the second 7T projects tile. Its run directories (l1 to l7, s16) and t
 moved with it on 2026-12-30, from this checkout's `tall/harden/` to that repository's
 `harden/` (gitignored there too).
 
-## What is left to Ken
+## What was left to Ken at the split (2026-12-30 morning)
 
 Decided 2026-12-30: two tiles of this container go to the shuttle. This repository is the
 ADPCM tile: the uADPCM player (ttihp27a-um-pettit-adpcm-player-7t) in the 1x2 slot, the
@@ -213,3 +215,49 @@ repositories on GitHub are Ken's to create. Decided 2026-12-29: the tile's left 
 margins stay as they are, consistent with the shuttle's tile margins (the 1x1 tile's own
 edges); the extra 10.08 um of width stays (the spine is 16.8 um; its Metal2 ran at 70% in
 c7, nothing failed).
+
+## The projects tile: the TTLC-lite in the slot (2026-12-30)
+
+- **The split**: ttihp27a-um-pettit-micro-audio is a clone of this repository (its history
+  up to here) with the top module renamed `tt_um_pettit_micro_audio`, the player in the
+  tall slot and the Micro ADPCM in both micro slots; its container run c1 is c7's recipe
+  under the new name and gave the identical result. This repository keeps the name and
+  the tall_test design (`tall/`, its views in `macros/` as the slot's fallback) and takes
+  the TTLC-lite.
+- **l8** (ttihp27a-um-pettit-ttlc-7t, `make -C harden harden TAG=l8 OVERLAY=density86.json`,
+  14 minutes): l7's recipe under `tt_um_pettit_ttlc_7t`, and l7's result to the
+  micrometre: 1891 instances, 77.9%, 25902 um of wire, the same 38-iteration router trail
+  (1399 2194 2064 ... 4 0), hold +0.108 ns, setup +4.16 ns at 20 ns, the one typical-corner
+  cap note l7 had, every signoff count 0. Check OK, gate level 3/3 from seeds 1 and 2,
+  promoted to its `local_build/` and copied here (`macros/`, `macros/rtl/` its five
+  sources).
+- **The bench** (`test/`): the TTLC-lite's checks come from its repository's
+  `ttlc_bench.py` (its `test.py` split the way the player's was), with its flash model (the
+  CS-before-SCK check) and the 74HC595 / 74HC165 pair in `tb.v`, selected by `chain_en`;
+  the ui pins are driven on `ui_drive` now (ui[0] is the chain's while the TTLC-lite is
+  under test). Both initializers (`init_flops` of the player's and the TTLC-lite's bench)
+  now walk into sub-instances: in the assembled tile the flops are one level down, in the
+  tiles' instances, and the flat walk had found none there.
+- **The chain on c7 with l8** (`harden/chain-c7-ttlc.log`; no new container run, the
+  placeholders do not depend on the tile): `check` OK for the three slots, `assemble`
+  (the TTLC-lite l8, the ADPCM t1, the MicroCPU t4), LVS "Circuits match uniquely", the
+  precheck passed, the gate-level bench 6/6 from two power-up seeds (the TTLC-lite's three
+  checks through the container with the flash and the chain models, the ADPCM, the MicroCPU's
+  400 random words, the selection; the test design's two checks skipped). PROMOTED to
+  `local_build/` 2026-12-30 (Ken's word: "use the ttihp27a-um-pettit-7t-projects container
+  for ttlc-7t, microcpu-7t"); `docs/layout.png` is the assembled tile.
+- **The bench's deposit, fixed on the way**: the first gate-level run of this assembly failed
+  four tests at once. The TTLC-lite's bench deposits power-up values into every flop at the
+  start of each test, and its initializer, made to walk into sub-instances, reached the two
+  micro tiles too, held in reset without a clock - where the 7T library's behavioural flop
+  (`always @(posedge CLK or negedge RESET_B)`) keeps a deposited value until an edge: the
+  MicroCPU started its words from random registers. The deposit into the TTLC-lite itself
+  moved its CS and SCK pins at once inside the reset, and the flash model's tSLCH check
+  counted "SCK rose as CS fell" (the standalone runs had passed by the luck of the values);
+  that failure left the chain model enabled, which replaced ui[0] for the ADPCM's codes and
+  the MicroCPU's words. And the selection test read the TTLC-lite's reset state without a
+  clock: its 155 flops are plain ones (the reset is synchronous), so a tile held in reset
+  without a clock keeps its state, on the chip too. Fixed: the deposit goes into the tile
+  under test alone (`FLOP_ROOT` in `ttlc_bench.py`), every test starts from the bench's idle
+  state and a failed check cannot leave the models on, the flash model sees SCK only while
+  the tile is out of reset, and a tile's reset state is read after four clocks in reset.

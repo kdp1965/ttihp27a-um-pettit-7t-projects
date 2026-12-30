@@ -23,12 +23,12 @@ drives `uo_out`; the others get no clock and are held in reset.
 
 | Select | Slot | Tile | What it is |
 | :----- | :---------- | :---------------------- | :------------------------------------------------ |
-| 3 | left, 1x2 | `tt_um_pettit_tall_test` | the first design in the 1x2 tile: a loopback and a counter on all its pins, to prove the integration (the design the slot is for is to come) |
-| 0 | lower right | `tt_um_pettit_adpcm_7t` | the Micro ADPCM decoder: 4-bit codes in, a 1 MHz PWM out ([ttihp27a-um-pettit-adpcm-7t](https://github.com/kdp1965/ttihp27a-um-pettit-adpcm-7t)) |
+| 3 | left, 1x2 | `tt_um_pettit_ttlc_7t` | the TTLC-lite: an MC14500B one-bit controller fetching its program from the QSPI Pmod's flash on `uio[5:0]`, one 74HC595 / 74HC165 chain (16 outputs, 16 inputs) on `uo[2:0]` / `ui[0]`, the ui pins as direct inputs, five direct output flops on `uo[7:3]`, 32 storage bits ([ttihp27a-um-pettit-ttlc-7t](https://github.com/kdp1965/ttihp27a-um-pettit-ttlc-7t)) |
+| 0 | lower right | `tt_um_pettit_adpcm_7t` | the Micro ADPCM decoder: 4-bit codes in, a 1 MHz PWM out ([ttihp27a-um-pettit-adpcm-7t](https://github.com/kdp1965/ttihp27a-um-pettit-adpcm-7t)), standing in for a third 7T design still to be hardened |
 | 1 | upper right | `tt_um_pettit_microcpu_7t` | the 4-bit MicroCPU, its program fed by the host a word at a time ([ttihp27a-um-pettit-microcpu-7t](https://github.com/kdp1965/ttihp27a-um-pettit-microcpu-7t)) |
 | 2 | (none) | | `uo_out` reads 0 |
 
-![the assembled tile: the 1x2 tile on the left, the Micro ADPCM lower right, the MicroCPU upper right, the container's mux in the strip above and the spine between](layout.png)
+![the assembled tile: the TTLC-lite on the 1x2 tile on the left, the Micro ADPCM lower right, the MicroCPU upper right, the container's mux in the strip above and the spine between](layout.png)
 
 `uio[5:0]` belong to the 1x2 tile: its `uio_in`, `uio_out` and `uio_oe`, inputs while
 another tile is selected. The select value 3 also holds the QSPI Pmod's two PSRAM chip
@@ -46,14 +46,19 @@ container's logic lives.
 Select a tile with `uio_in[7:6]` and drive it through `ui_in` and `uo_out` as if it were
 alone; the demo board's RP2 drives both. Each tile's own repository has its host side:
 
-- the 1x2 test design: with `ui_in[6]` low, `uo_out` reads `{ui_in[7:6], uio_in[5:0]}` and
-  `uio_out[5:0]` reads `ui_in[5:0]`, driven when `ui_in[7]` is high; with `ui_in[6]` high,
-  `uo_out` is the low byte of a counter running on `clk`, `uio_out[5:0]` its bits 23 to 18
+- the TTLC-lite (select 3): program the QSPI Pmod's flash with a TTLC program (the
+  TTLC-lite repository's `tools/ttlc_asm.py` assembles one, `tools/board_flash.py` writes it
+  from the demo board), wire a 74HC595 / 74HC165 chain to `uo[0]` (data out), `uo[1]`
+  (shift clock), `uo[2]` (latch) and `ui[0]` (data in), raise `ui[7]` (run) and release the
+  reset: the program runs from address 0, scanning the chain on every `nopo`. `ui[7:0]` are
+  also the direct inputs (addresses 0x40 to 0x47) and `uo[7:3]` the direct output flops
+  (0x60 to 0x64). The 24 MHz bitstream test of the breakout has the PIO emulate the chain.
 - the Micro ADPCM: a code on `ui_in[3:0]` and a strobe on `ui_in[4]` once a sample; the PWM
   on `uo_out[7]`, its complement on `uo_out[6]`; a 32 MHz clock for a 1 MHz PWM period
 - the MicroCPU: the program's words on `ui_in`, four clocks a word, the state on `uo_out`
 
 ## External hardware
 
-None for the right tiles (an RC filter or a speaker on `uo_out[7:6]` plays the ADPCM). The
-1x2 tile's uio pins are placed for the QSPI Pmod.
+The Tiny Tapeout QSPI Pmod on uio for the TTLC-lite's program and a 74HC595 / 74HC165
+chain (or the demo board's PIO standing in for it) on its chain pins. None for the right
+tiles (an RC filter or a speaker on `uo_out[7:6]` plays the ADPCM).

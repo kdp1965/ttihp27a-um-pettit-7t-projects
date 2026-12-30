@@ -7,8 +7,9 @@
 #   make prepare             build/: the container's configuration with the two placeholders (wipes build/)
 #   make check               the three tiles of ../macros against their slots (pins, straps, power labels)
 #                            (TALL=<macro> names the 1x2 tile's design for check, assemble and lvs:
-#                            tt_um_pettit_tall_test by default, tt_um_pettit_adpcm_player the player's p10;
-#                            the designs' own repositories publish the views, see macros/SOURCES.md)
+#                            tt_um_pettit_ttlc_7t, the TTLC-lite, by default, tt_um_pettit_tall_test the
+#                            slot's test design; the designs' own repositories publish the views, see
+#                            macros/SOURCES.md)
 #   make container TAG=c1    LibreLane on the container (three placeholder slots), the PDK's cells
 #   make collect             the run checked, build/ihp-sg13cmos5l/views/ written
 #   make assemble            out/: the container with the three tiles of ../macros in the slots
@@ -27,7 +28,7 @@ PDK = ihp-sg13cmos5l
 SCL = sg13cmos5l_stdcell
 OVERLAY_PDK = $(abspath ../pdk)
 TOP = tt_um_pettit_7t_projects
-TALL ?= tt_um_pettit_tall_test
+TALL ?= tt_um_pettit_ttlc_7t
 PYTHON ?= python3
 TAG ?= $(shell date +%Y%m%d-%H%M%S)
 TO ?=

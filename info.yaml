@@ -1,11 +1,11 @@
 # Tiny Tapeout project information
 project:
-  title:        "Three sg13cmos5l7t tiles in a custom micro tile container"
+  title:        "The 7T projects tile: the TTLC-lite, the MicroCPU and a third design in a 7T library, in a custom micro tile container"
   author:       "Ken Pettit"
   discord:      "busy_courgette_50064"
-  description:  "The shuttle's micro tile container with its left column made one 1x2 tile; the right column holds the Micro ADPCM and MicroCPU 7T ports."
+  description:  "The shuttle's micro tile container with its left column made one 1x2 tile holding the TTLC-lite (an MC14500B controller fetching from the QSPI Pmod's flash); the right column holds the MicroCPU's 7T port and a third 7T design, all in Michael Bell's sg13cmos5l7t library."
   language:     "Verilog"
-  clock_hz:     20000000            # the tiles were hardened at 20 MHz (the ADPCM at 32), the container at 50
+  clock_hz:     50000000            # the TTLC-lite and the container were hardened at 50 MHz, the micro tiles at 20 (the ADPCM wants 32)
 
   # How many tiles your design occupies? A single tile is about 167x108 uM.
   tiles: "1x1"

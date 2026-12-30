@@ -14,7 +14,7 @@
   },
   "slots": {
     "tall": {
-      "macro": "tt_um_pettit_tall_test",
+      "macro": "tt_um_pettit_ttlc_7t",
       "select": 3
     },
     "proj2": {
