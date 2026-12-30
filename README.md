@@ -19,7 +19,7 @@ the MicroCPU's 7T port and a third 7T experiment.
 
 | select (`uio_in[7:6]`) | slot | tile | repository |
 |---|---|---|---|
-| 3 | tall (left, 96.48 x 138.18 um) | `tt_pettit_adpcm_player_7t`: a uADPCM audio player from the QSPI Pmod's flash on the audio Pmod, hardened and proven in the container as `player/` of this repository before it got its own (`macros/` still holds that run, p10, under the old name; the slot is `tt_um_pettit_tall_test`, `tall/`, a loopback and a counter on all 36 pins that proved the integration, until the player is re-hardened under its new name) | [ttihp27a-um-pettit-adpcm-player-7t](https://github.com/kdp1965/ttihp27a-um-pettit-adpcm-player-7t); `tall/` here |
+| 3 | tall (left, 96.48 x 138.18 um) | `tt_um_pettit_adpcm_player_7t`: a uADPCM audio player from the QSPI Pmod's flash on the audio Pmod, hardened and proven in the container as `player/` of this repository before it got its own (`macros/` still holds that run, p10, under the old name; the slot is `tt_um_pettit_tall_test`, `tall/`, a loopback and a counter on all 36 pins that proved the integration, until the player is re-hardened under its new name) | [ttihp27a-um-pettit-adpcm-player-7t](https://github.com/kdp1965/ttihp27a-um-pettit-adpcm-player-7t); `tall/` here |
 | 0 | proj2 (lower right) | `tt_um_pettit_adpcm_7t`: the Micro ADPCM decoder with a 1 MHz PWM output, 7T cells | ttihp27a-um-pettit-adpcm-7t |
 | 1 | proj4 (upper right) | `tt_um_pettit_adpcm`: the same decoder in the PDK's cells (planned; `macros/` holds `tt_um_pettit_microcpu_7t`, the 4-bit MicroCPU, there now) | ttihp27a-um-pettit-adpcm |
 | 2 | (none) | `uo_out` reads 0 | |
