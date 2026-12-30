@@ -255,6 +255,23 @@ in the slot: `TALL_MACRO`, else `local_build/BUILD.json`).
   +8.92) and the placement is tidier, with no strip of cells stranded beyond the right
   pair; p10 is the better draw of the two and the one to put in `macros/` in p9's place
   when Ken says.
+- **IR drop with the stripes at the edge** (Ken's question; the flow's static analysis,
+  OpenROAD.IRDropReport at the typical corner, `net-VPWR.csv` / `net-VGND.csv` in step 56
+  give every instance's rail voltage). The rails are fed only at their two ends, by the
+  Metal2 stripe pairs (the Metal3 straps run parallel to the rails and reach them through
+  the stripes), so a rail between feeds is 89.76 um now against 86.88 (3% more). The
+  player burns 650 uW at 50 MHz, two thirds of it the clock tree (435 uW: 49 buf_4 and
+  the flops' clock pins). Worst / average drop: p9 250 / 98 uV on VPWR and 295 on VGND,
+  p10 329 / 102 and 294, p11 481 / 112 and 342; the tall test design 63 (t4) and 51 uV
+  (t5). The worst node is always in the middle of a rail that holds four or five clock
+  buffers (p9 y 82, p10 y 41, p11 y 35: a profile of 100-190 uV at the ends next to the
+  stripes rising to the peak between x 35 and 60), so the spread is where the clock
+  buffers land, the draw: p10 and p11 have the same stripes and differ by 150 uV, p9 and
+  p10 by 80. For scale, the micro tiles' template pairs gave 54-70 uV at 90-130 uW: the
+  same drop per microwatt. Half a millivolt against the 1.08 V slow corner; a hot rail
+  carries about 100 uA against the 440 uA electromigration limit of 0.44 um of Metal1.
+  Nothing to do about the stripes; if the drop ever mattered the lever would be the
+  clock tree (fewer, better placed buffers), not the grid.
 
 ## Multi-bit flops (2026-12-29): on the branch dfxtp2
 
