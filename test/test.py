@@ -15,10 +15,10 @@ each tile's own bench (the library models have no delay):
                       uio_in[6:0] back on uo_out and ui_in[5:0] (their parity on uio[6])
                       out on uio_out with uio_oe following ui_in[7]; ui_in[6] = 1 shows a
                       counter
-  select 0  proj2     Micro ADPCM (the 7T port, standing in for the third 7T design):
-                      mid-scale in reset, a 50% PWM after it, eight codes of +7 raise the
-                      predictor by 7650 (the reference decoder, uadpcm.py): the duty bits
-                      and the PWM's high time over 1024 clocks say so
+  select 0  proj2     Micro Maze (the 7T port): pixel (0, 0) in reset, then every clock of
+                      uo_out against its model (maze.py) for a frame and more in five
+                      colour / size / maze settings, and the VGA timing (a line 800 clocks,
+                      a frame 525 lines)
   select 1  proj4     MicroCPU: reset, the init words, then random words checked against
                       the model (microcpu.py), word by word
   select 2  (none)    uo_out reads 0
@@ -37,14 +37,14 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 TTLC_REPO = os.environ.get("TTLC_REPO") or os.path.join(os.path.dirname(ROOT), "ttihp27a-um-pettit-ttlc-7t")
 sys.path.insert(0, os.path.join(TTLC_REPO, "test"))
-import uadpcm  # noqa: E402
+import maze  # noqa: E402
 from microcpu import Model, assemble  # noqa: E402
 import ttlc_bench as tb  # noqa: E402
 
 tb.FLOP_ROOT = lambda dut: dut.user_project.tall   # the gate-level deposit goes into the tile under test: the
                                                    # others are held in reset without a clock and would keep it
 
-ADPCM, CPU, TALL_TOO, TALL = 0, 1, 2, 3   # uio_in[7:6]; 2 is the tall tile as well
+MAZE, CPU, TALL_TOO, TALL = 0, 1, 2, 3    # uio_in[7:6]; 2 is the tall tile as well
 CLK = 20  # ns
 
 TALL_TEST, TTLC = "tt_um_pettit_tall_test", "tt_um_pettit_ttlc_7t"
@@ -98,9 +98,14 @@ async def settle():
     await Timer(2, unit="ns")
 
 
-def low6(dut):
-    """uo_out[5:0] as a string: uo_out[7:6] may be X (the ADPCM's PWM flop in reset)"""
-    return str(dut.uo_out.value)[2:]
+async def init_slot(dut, root):
+    """gate level: the power-up deposit (ttlc_bench.init_flops) into one of the right slots"""
+    tall = tb.FLOP_ROOT
+    tb.FLOP_ROOT = lambda dut: getattr(dut.user_project, root)
+    try:
+        await tb.init_flops(dut)
+    finally:
+        tb.FLOP_ROOT = tall
 
 
 def check_uio_quiet(dut):
@@ -182,56 +187,56 @@ async def test_ttlc_flash_transactions(dut):
     await ttlc_run(dut, tb.check_flash_transactions)
 
 
-# ---- the Micro ADPCM (select 0, the 7T port standing in for the third 7T design) ----------
+# ---- the Micro Maze (select 0): its bench's check against the model, a frame and more ----
 
-ADPCM_CLK = 32  # ns, 31.25 MHz: 32 clocks a PWM period
+MAZE_CLK = 40  # ns, 25 MHz (the Pmod's 25.175)
+FRAME = 800 * 525
 
 
 @cocotb.test()
-async def test_adpcm(dut):
+async def test_maze(dut):
     bench_idle(dut)
-    select(dut, ADPCM)
-    clock(dut, ADPCM_CLK)
+    select(dut, MAZE)
     dut.ui_drive.value = 0
     dut.rst_n.value = 0
-    for _ in range(20):
-        await FallingEdge(dut.clk)
-    # the PWM flop has no reset: uo[7:6] are X until the first clock after it (the tile's bench)
-    assert low6(dut) == "010000", "uo_out[5:0] in reset: %s" % low6(dut)
+    await init_slot(dut, "proj2")
+    clock(dut, MAZE_CLK)
+    await ClockCycles(dut.clk, 5)
+    await FallingEdge(dut.clk)
+    m = maze.Model()
+    first = m.step(0)                  # pixel (0, 0): what the tile shows in reset
+    m.reset()
+    assert int(dut.uo_out.value) == first, "in reset: uo_out 0x%02x, pixel (0, 0) is 0x%02x" % (int(dut.uo_out.value), first)
     check_uio_quiet(dut)
     dut.rst_n.value = 1
-    # no code: a 50% PWM of 32 clocks, uo[6] its complement, the duty bits mid-scale
-    high = 0
-    for n in range(64):
-        await FallingEdge(dut.clk)
-        v = int(dut.uo_out.value)
-        assert v & 0x3F == 0b010000, "clock %d after reset: uo_out 0x%02x" % (n, v)
-        assert (v >> 7) != ((v >> 6) & 1), "uo[6] is not the complement of uo[7]: 0x%02x" % v
-        high += v >> 7
-    assert high == 32, "PWM high %d of 64 clocks at mid-scale" % high
-    # eight codes of +7 (step 16, 32, ... 2048: the predictor up by 7650), a strobe a code
-    codes = [0x7] * 8
-    ref = uadpcm.decode(codes)
-    period = 128
-    busy_seen = False
-    for j, code in enumerate(codes):
-        for ph in range(period):
-            dut.ui_drive.value = code | (0x10 if 3 <= ph < 3 + period // 2 else 0)
+    # the maze bench's loop, shortened: a frame and more with the defaults, a few thousand
+    # clocks in other colours, big cells, held, the other mazes, then a frame (two VSYNCs)
+    bad = n = lit = 0
+    hs, vs = [], []
+    last = first
+    for ui, clocks in ((0, FRAME + 5000), (0x25, 5000), (0x1B, 5000), (0x4E, 5000), (0x86, FRAME)):
+        dut.ui_drive.value = ui
+        for _ in range(clocks):
             await FallingEdge(dut.clk)
-            busy_seen |= bool(int(dut.uo_out.value) & 0x20)
-        assert int(dut.uo_out.value) & 0x20 == 0, "sample %d still busy at the end of its period" % j
-    assert busy_seen, "uo[5] (busy) never rose"
-    assert int(dut.uo_out.value) & 0x1F == ref[-1] >> 11, "duty %d after the codes, the reference predictor %d says %d" % (int(dut.uo_out.value) & 0x1F, ref[-1], ref[-1] >> 11)
-    # the PWM's high time over 1024 clocks is the predictor's top 10 bits (the sigma-delta)
-    for _ in range(3072):
-        await FallingEdge(dut.clk)
-    high = 0
-    for _ in range(1024):
-        await FallingEdge(dut.clk)
-        high += int(dut.uo_out.value) >> 7
-    assert abs(high - (ref[-1] >> 6)) <= 1, "PWM high %d of 1024 clocks, predictor %d wants %d" % (high, ref[-1], ref[-1] >> 6)
+            want = m.step(ui)
+            got = int(dut.uo_out.value)
+            if got != want:
+                bad += 1
+                if bad <= 10:
+                    dut._log.error("clock %d: uo_out %02x, model %02x" % (n, got, want))
+            if last & 0x80 and not got & 0x80:
+                hs.append(n)
+            if last & 0x08 and not got & 0x08:
+                vs.append(n)
+            lit += 1 if got & 0x77 else 0
+            last = got
+            n += 1
+    dut._log.info("maze: %d clocks checked, %d mismatches; %d pixels not black" % (n, bad, lit))
+    assert bad == 0
+    assert len(hs) > 1000 and all(b - a == 800 for a, b in zip(hs, hs[1:])), "HSYNC period"
+    assert len(vs) >= 2 and all(b - a == FRAME for a, b in zip(vs, vs[1:])), "VSYNC period"
+    assert lit > 100000
     check_uio_quiet(dut)
-    dut._log.info("ADPCM: predictor %d after eight +7 codes, duty %d, PWM high %d/1024", ref[-1], ref[-1] >> 11, high)
 
 
 # ---- the MicroCPU (select 1): its bench's word protocol, the clock driven by hand ----------
@@ -309,8 +314,8 @@ async def test_microcpu_random_words(dut):
 @cocotb.test()
 async def test_selection(dut):
     """the same pins read differently by select, each tile after a few clocks in reset: the
-    tall tile loops uio_in back (the test design) or holds CS high (the TTLC-lite), the ADPCM
-    shows mid-scale, the MicroCPU its PC, the empty code 0; uio is the tall tile's only"""
+    tall tile loops uio_in back (the test design) or holds CS high (the TTLC-lite), the maze
+    shows its first pixel, the MicroCPU its PC; uio is the tall tile's only"""
     bench_idle(dut)
     dut.rst_n.value = 0
     dut.ui_drive.value = 0x80          # the tall test design would drive uio
@@ -325,11 +330,15 @@ async def test_selection(dut):
         # the chain's latch idles high (uo[2]), the direct outputs and the chain's data and clock low
         assert int(dut.uo_out.value) == 0x04, "TTLC-lite uo_out in reset: 0x%02x" % int(dut.uo_out.value)
         assert int(dut.uio_oe.value) == 0x40 and int(dut.uio_out.value) == 0x41, "TTLC-lite: oe 0x%02x out 0x%02x (the flash's pins inputs in reset, its CS high after it; the PSRAM's select high)" % (int(dut.uio_oe.value), int(dut.uio_out.value))
-    for slot, expect, what in ((ADPCM, "010000", "ADPCM uo_out[5:0] in reset"), (CPU, "00000000", "MicroCPU PC in reset")):
+    # the maze's counters stand at (0, 0) in reset and its output flops show that pixel, in
+    # the colours ui_in selects (0x80 here: light blue on blue, the third maze); the CPU's PC is 0
+    for slot, expect, what in ((MAZE, maze.Model().step(0x80), "Micro Maze pixel (0, 0) in reset"), (CPU, 0, "MicroCPU PC in reset")):
         select(dut, slot, 0x2A)
+        if slot == MAZE:
+            await init_slot(dut, "proj2")
         await in_reset(dut)
-        got = low6(dut) if slot == ADPCM else str(dut.uo_out.value)
-        assert got == expect, "%s: %s" % (what, got)
+        got = int(dut.uo_out.value)
+        assert got == expect, "%s: 0x%02x, expected 0x%02x" % (what, got, expect)
         check_uio_quiet(dut)
     select(dut, TALL_TOO, 0x2A)        # uio_in[7] alone selects the tall tile: 2 reads as 3 did
     await in_reset(dut)

@@ -349,3 +349,29 @@ container's run and both designs re-hardened on it. NOT promoted: `main` keeps t
   (`harden/chain-c8-ttlc-l10.log`): check OK x3, assemble, LVS match, precheck passed, gate
   level 6/6 (158 flops initialized). `macros/` holds l10's views and `macros/rtl/` its
   sources on this branch; not promoted.
+
+## The third 7T design: the Micro Maze (2026-12-30, branch tall-v2)
+
+Ken's choice for the lower right slot, over a port of the MicroPWM Wokwi design: the
+Wokwi export has seven flops with both an asynchronous set and reset (`dffsr_cell`), which
+the 7T library has no cell for and Yosys refuses to legalize (`dffs with async set and reset
+are not supported`); the maze is synchronous. The port is
+ttihp27a-um-pettit-micro-maze-7t (local), the ttgf26e Micro Maze repository cloned with the
+MicroCPU port's 7T flow laid over it (`harden/`, `lib/`, `tools/pdk_overlay.py`, the test
+Makefile's library models, the gate-level power-up deposit in its bench), the module renamed
+`tt_um_pettit_micro_maze_7t` in a source file of the old name, the recipe the ADPCM port's
+(AREA 0, density 80, 20 ns, hold uncertainty 0.05, no delay cells, one-cluster clock tree,
+no clock NDR, slew margin 35%). RTL bench 2,533,000 clocks against the model, 0 mismatches.
+
+- **t1**: 287 cells, 2506 um2 after buffers (50.3% of the core; 2223 at synthesis), 38
+  flops, router 94 83 60 0, hold +0.119 (fast), setup +11.4 (slow) at 20 ns, every signoff
+  count 0. `make gate` (the container's `check_micro_tile`) OK, precheck passed, gate-level
+  bench from seeds 1 and 2 passed (the full 2.5 M clocks). Installed here as `macros/`
+  proj2 in place of the Micro ADPCM's port; the bench's slot test is the maze bench
+  shortened to 860,000 clocks (a frame and more in five settings: two VSYNCs); the
+  selection test reads pixel (0, 0) in reset, in the colours `ui_in` selects (my first
+  expectation used the uio value as `ui_in`: the chip showed the right pixel, 0x8c for
+  0x80). The chain on c8 (`harden/chain-c8-maze.log`): the three slots' checks OK, assembled,
+  LVS match, precheck passed, gate-level bench 6/6 from seeds 1 and 2 (the maze's 860,000
+  clocks 0 mismatches). `docs/layout.png` redrawn from the assembly. Not promoted:
+  `local_build/` is still c7 with l8 and the Micro ADPCM's port.

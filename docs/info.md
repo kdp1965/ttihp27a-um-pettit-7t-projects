@@ -25,10 +25,10 @@ clock and are held in reset.
 | Select | Slot | Tile | What it is |
 | :----- | :---------- | :---------------------- | :------------------------------------------------ |
 | 1x | left, 1x2 | `tt_um_pettit_ttlc_7t` | the TTLC-lite: an MC14500B one-bit controller fetching its program from the QSPI Pmod's flash on `uio[5:0]`, one 74HC595 / 74HC165 chain (16 outputs, 16 inputs) on `uo[2:0]` / `ui[0]`, the ui pins as direct inputs, eight direct flops (five of them on `uo[7:3]`), 32 storage bits ([ttihp27a-um-pettit-ttlc-7t](https://github.com/kdp1965/ttihp27a-um-pettit-ttlc-7t)) |
-| 00 | lower right | `tt_um_pettit_adpcm_7t` | the Micro ADPCM decoder: 4-bit codes in, a 1 MHz PWM out ([ttihp27a-um-pettit-adpcm-7t](https://github.com/kdp1965/ttihp27a-um-pettit-adpcm-7t)), standing in for a third 7T design still to be hardened |
+| 00 | lower right | `tt_um_pettit_micro_maze_7t` | the Micro Maze: an endless 10 PRINT maze scrolling across a 640 x 480 VGA display, the Tiny VGA Pmod's pinout on `uo` ([ttihp27a-um-pettit-micro-maze-7t](https://github.com/kdp1965/ttihp27a-um-pettit-micro-maze-7t), the ttgf26e design in the 7T cells) |
 | 01 | upper right | `tt_um_pettit_microcpu_7t` | the 4-bit MicroCPU, its program fed by the host a word at a time ([ttihp27a-um-pettit-microcpu-7t](https://github.com/kdp1965/ttihp27a-um-pettit-microcpu-7t)) |
 
-![the assembled tile: the TTLC-lite on the 1x2 tile on the left, the Micro ADPCM lower right, the MicroCPU upper right, the container's mux in the strip above and the spine between](layout.png)
+![the assembled tile: the TTLC-lite on the 1x2 tile on the left, the Micro Maze lower right, the MicroCPU upper right, the container's mux in the strip above and the spine between](layout.png)
 
 `uio[6:0]` belong to the 1x2 tile: its `uio_in`, `uio_out` and `uio_oe`, inputs while
 another tile is selected (`uio[6]` is then the micro tiles' select). With the QSPI Pmod
@@ -54,12 +54,13 @@ alone; the demo board's RP2 drives both. Each tile's own repository has its host
   reset: the program runs from address 0, scanning the chain on every `nopo`. `ui[7:0]` are
   also the direct inputs (addresses 0x40 to 0x47) and `uo[7:3]` the direct output flops
   (0x60 to 0x64; 0x65 to 0x67 are three more storage flops with no pin). The 24 MHz bitstream test of the breakout has the PIO emulate the chain.
-- the Micro ADPCM: a code on `ui_in[3:0]` and a strobe on `ui_in[4]` once a sample; the PWM
-  on `uo_out[7]`, its complement on `uo_out[6]`; a 32 MHz clock for a 1 MHz PWM period
+- the Micro Maze: a Tiny VGA Pmod on `uo` and a monitor, the clock at 25.175 MHz (25 works
+  on most monitors); `ui_in[1:0]` the maze's colour, `[3:2]` the background's, `[4]` holds
+  the picture, `[5]` big cells, `[7:6]` one of four mazes
 - the MicroCPU: the program's words on `ui_in`, four clocks a word, the state on `uo_out`
 
 ## External hardware
 
 The Tiny Tapeout QSPI Pmod on uio for the TTLC-lite's program and a 74HC595 / 74HC165
-chain (or the demo board's PIO standing in for it) on its chain pins. None for the right
-tiles (an RC filter or a speaker on `uo_out[7:6]` plays the ADPCM).
+chain (or the demo board's PIO standing in for it) on its chain pins. A Tiny VGA Pmod on uo
+and a monitor for the maze. None for the MicroCPU.
