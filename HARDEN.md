@@ -456,6 +456,7 @@ more per cell). l1 was most likely converging too when it was killed at 28 minut
 | l3 | 1-deep, aliases, CS fix | 8263 | 75.3% | 87.4% / 8 | 15 iterations | 22713 | 0 | CLEAN, check OK |
 | s16 | l3 with STORAGE=16, to GRT | 7557 | 71.6% | 80.4% / 0 | | | | a sizing draw |
 | l4 | l2 + the CS fix (= the design) | 8639 | 77.7% | 76.1% total / 64 | 64 iterations, 6 left | 25328 | 0 | FAILED: 6 route DRC, 10 LVS |
+| l4 resumed | the same placement, `DRT_OPT_ITERS` 120 | 8639 | 77.7% | same | 4 -> 0 at the end (~108 in all) | 25434 | 0 | CLEAN, check OK, GL 3/3 |
 | l5 | l4 at density 81 | 8639 | 82.6% (GPL) | 76.1% / 64 | killed: the placement identical to l4's | | | the density lever is dead here |
 | l6 | l4 with Metal2's GRT adjustment 0.4 -> 0.3 | | | | | | | running |
 | l7 | l4 at density 86 (above the placer's own figure) | 8639 | 77.9% | 96.2% / 54 | 38 iterations | 25902 | 0 | CLEAN, check OK, GL 3/3 |
@@ -509,6 +510,14 @@ skill describes, at this tile's limit. l6 (Metal2 reserve 0.3) and l4's 120-iter
 resume were still routing at 03:35; their rows follow. NOT promoted: the tall slot's
 macro is still the player's p10 and local_build c7; the choice between the two designs
 is Ken's.
+
+**l4's resume closed too** (03:54): with 120 iterations allowed, the router sat at 6 then
+4 for twenty-odd more iterations and cleared the last four in one (route/magic/LVS/antenna
+0, no slew violation, hold +0.120, setup +4.19, wire 25434 um; check-tall OK; gate-level
+3/3). So the five-flop design closes on two placements of three given enough iterations:
+the recipe should carry `DRT_OPT_ITERS` 120 for this design (the late iterations cost
+12 minutes each, the run two hours). l7 (38 iterations, 64 allowed) stays the reference
+run. `runs/l4/final` now holds the resumed, clean views.
 
 **Gate level, l3** (`make gl RUN=runs/l3 DESIGN=../../ttlc DIRECT=0`): 3/3 from three
 power-up states (GL_INIT_SEED 1, 2 and 0 = all zeros). It failed first, every test, with
