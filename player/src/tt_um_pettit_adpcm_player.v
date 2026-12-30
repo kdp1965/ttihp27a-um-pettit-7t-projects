@@ -31,7 +31,10 @@
  *   ui[0]  play / pause (a rising edge toggles; paused, the stream waits and the output
  *          is mid-scale)
  *   ui[1]  next track      ui[2]  previous track      (rising edges; they also resume)
- *   ui[3]  repeat the track     ui[5:4]  volume: 0 full, 1 -6 dB, 2 -12 dB, 3 -18 dB
+ *   ui[3]  repeat the track     ui[6:5]  volume: 0 full, 1 -6 dB, 2 -12 dB, 3 -18 dB
+ *   ui[7]  host mode: the codes come in on ui[3:0] (ui[3] the sign) with a strobe on ui[4]
+ *          (a rising edge takes the code, which the host holds until the next one: the
+ *          Micro ADPCM's contract), the flash is left alone, the buttons are off
  *   uo[7]  PWM (the audio Pmod's pin)      uo[6]  its complement
  *   uo[5]  playing      uo[4]  bad flash image (no "PLAY" at 0: nothing more is read)
  *   uo[3:0]  the track
@@ -65,10 +68,16 @@ module tt_um_pettit_adpcm_player #(
   assign uio_oe  = {2'b00, rst_n, 1'b0, sd0_oe, rst_n};
 
   // ------------------------------------------------------------ the buttons
-  reg  [2:0] s1, s2, s3;            // ui[2:0] synchronized; a press is a rising edge
-  wire [2:0] press = s2 & ~s3;
+  // ui[7] high is the host mode: the codes come from the host on ui[3:0] with a strobe on
+  // ui[4] (the Micro ADPCM's contract), the flash is left alone and the buttons are off
+  wire       host = ui_in[7];
+  reg        host_q;                // the mode a clock ago: its rising edge restarts the codec
+  reg  [3:0] s1, s2, s3;            // ui[4], ui[2:0] synchronized; a press (a strobe) is a rising edge
+  wire [3:0] rise  = s2 & ~s3;
+  wire [2:0] press = host ? 3'b000 : rise[2:0];
+  wire       hstrobe = host & rise[3];
   wire       repeat_one = ui_in[3];
-  wire [1:0] vol        = ui_in[5:4];
+  wire [1:0] vol        = ui_in[6:5];
 
   // ---------------------------------------------------------------- state
   localparam [2:0] S_START = 3'd0,  // the delay after reset, then 11 steps shifting zeros into the address
@@ -91,7 +100,7 @@ module tt_um_pettit_adpcm_player #(
 
   wire active   = (state == S_CMD) || (state == S_RD);
   wire slow     = (state == S_RD) && (what == DAT);   // SCK at the sample rate
-  wire hold     = slow && paused;
+  wire hold     = (slow && paused) || host;             // the host mode leaves the flash alone
   wire tick     = (pace == 16'd0) && !hold;            // the end of a half period, or a step
   wire fall     = tick && sck;                         // SCK about to fall: the bit is done
   wire sample   = (state == S_RD) && fall;
@@ -162,9 +171,11 @@ module tt_um_pettit_adpcm_player #(
       restart <= 1'b0;
       cs_n   <= 1'b1;
       sck    <= 1'b0;
-      {s1, s2, s3} <= 9'd0;
+      {s1, s2, s3} <= 12'd0;
+      host_q <= 1'b0;
     end else begin
-      {s1, s2, s3} <= {ui_in[2:0], s1, s2};
+      {s1, s2, s3} <= {ui_in[4], ui_in[2:0], s1, s2};
+      host_q <= host;
       strobe  <= 1'b0;
       restart <= 1'b0;
 
@@ -244,9 +255,9 @@ module tt_um_pettit_adpcm_player #(
   uadpcm_dec dec (
       .clk    (clk),
       .rst_n  (rst_n),
-      .code   (code),
-      .strobe (strobe),
-      .restart(restart),
+      .code   (host ? ui_in[3:0] : code),
+      .strobe (host ? hstrobe : strobe),
+      .restart(restart | (host & ~host_q)),
       .vol    (vol),
       .mute   (paused),
       .pwm    (pwm),
@@ -256,6 +267,6 @@ module tt_um_pettit_adpcm_player #(
   wire playing = slow && !paused;
   assign uo_out = {pwm, rst_n & ~pwm, playing, bad, track};   // both PWM pins low in reset
 
-  wire _unused = &{ui_in[7:6], uio_in[3], uio_in[0], busy, 1'b0};
+  wire _unused = &{uio_in[3], uio_in[0], busy, 1'b0};
 
 endmodule

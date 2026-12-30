@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""pwm_check.py [--vol N] [--track N] [--near SECONDS] [--variant swap|shift1|bitsPQRS] digital.csv IMAGE.bin [PLOT.png]
+"""pwm_check.py [--vol N] [--track N] [--near SECONDS] [--variant swap|shift1|bitsPQRS] digital.csv IMAGE.bin|FILE.ua [PLOT.png]
 
 The player's PWM pin, captured by a Saleae (Logic 2's CSV export of one digital channel, one
-row per transition), against the song decoded from the flash image: the capture's duty is
+row per transition), against the song decoded from the flash image (or, for the host mode, from the .ua file fed in): the capture's duty is
 averaged over each 1024-clock sample window (the PWM period and so the clock are measured
 from the capture, any clock), the song is decoded from the image's track (scaled as the
 design does for --vol), the capture is placed in the song by a normalized cross-correlation
@@ -56,17 +56,22 @@ def duties(phi):
     return (H(s + Ts) - H(s)) / Ts
 
 # --- the song from the image
-img = open(img_path, "rb").read()
-start = int.from_bytes(img[0x10 + 16 * track:0x13 + 16 * track], "big")
-print("track %d at 0x%06x" % (track, start))
-codes = []
-p = start
-while img[p] != 0x88:
+if img_path.endswith(".ua"):                              # the host mode: the file's codes as they are
+    _, codes = uadpcm.read_ua(img_path)
     if variant == "swap":
-        codes.append(img[p] & 15); codes.append(img[p] >> 4)
-    else:
-        codes.append(img[p] >> 4); codes.append(img[p] & 15)
-    p += 1
+        codes = [c for i in range(0, len(codes) - 1, 2) for c in (codes[i + 1], codes[i])]
+else:
+    img = open(img_path, "rb").read()
+    start = int.from_bytes(img[0x10 + 16 * track:0x13 + 16 * track], "big")
+    print("track %d at 0x%06x" % (track, start))
+    codes = []
+    p = start
+    while img[p] != 0x88:
+        if variant == "swap":
+            codes.append(img[p] & 15); codes.append(img[p] >> 4)
+        else:
+            codes.append(img[p] >> 4); codes.append(img[p] & 15)
+        p += 1
 if variant == "shift1":
     codes = codes[1:]
 if variant.startswith("bits"):                              # bit permutation of every code, e.g. bits0123 = identity, bits3210 = reversed

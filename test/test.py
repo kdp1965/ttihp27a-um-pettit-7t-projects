@@ -168,6 +168,13 @@ async def test_player_bad_magic(dut):
     player_done(dut)
 
 
+@cocotb.test(skip=TALL_MACRO != PLAYER)
+async def test_player_host(dut):
+    player_setup(dut)
+    await pb.check_host(dut)
+    player_done(dut)
+
+
 # ---- the Micro ADPCM (select 0): its bench's protocol, shortened ---------------------------
 
 ADPCM_CLK = 32  # ns, 31.25 MHz: 32 clocks a PWM period

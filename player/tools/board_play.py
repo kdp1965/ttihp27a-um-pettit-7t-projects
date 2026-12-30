@@ -7,7 +7,7 @@ The player on the Tiny Tapeout FPGA breakout: loads /bitstreams/tt_um_pettit_adp
 the same clock, flash_image.py --clock), releases the reset and reports what uo_out says
 (track, playing, bad image, the PWM's high fraction) once a second for --seconds (10).
 --press pulses a button (ui[0] play/pause, ui[1] next, ui[2] previous) after the first
-report; --repeat holds ui[3], --vol sets ui[5:4].  The design keeps playing when the
+report; --repeat holds ui[3], --vol sets ui[6:5].  The design keeps playing when the
 script ends (the board is left as it is).
 
 Needs mpremote.  PORT defaults to the first /dev/cu.usbmodem*.
@@ -69,7 +69,7 @@ def main():
     while "--press" in args:
         i = args.index("--press"); presses.append({"play": 0, "next": 1, "prev": 2}[args[i + 1]]); del args[i:i + 2]
     port = args[0] if args else (glob.glob("/dev/cu.usbmodem*") or ["auto"])[0]
-    ui = (vol & 3) << 4 | (8 if repeat else 0)
+    ui = (vol & 3) << 5 | (8 if repeat else 0)
     code = BOARD % {"clock": clock, "seconds": seconds, "presses": presses, "ui": ui}
     r = subprocess.run(["mpremote", "connect", port, "exec", code], capture_output=True, text=True)
     out = "\n".join(l for l in (r.stdout + r.stderr).splitlines() if not l.startswith("BOOT"))

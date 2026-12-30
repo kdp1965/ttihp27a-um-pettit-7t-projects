@@ -246,7 +246,7 @@ async def check_pause(dut):
 
 async def check_volume(dut):
     await reset(dut)
-    dut.ui_in.value = 0x20                                          # -12 dB
+    dut.ui_in.value = 0x40                                          # -12 dB on ui[6:5]
     await transaction(dut, 3, "track 0")
     await until(dut, lambda: int(dut.uo_out.value) & 0x20, 2000, "playing")
     n = await play(dut, TRACKS[0][0], vol=2)
@@ -265,3 +265,73 @@ async def check_bad_magic(dut):
     assert int(dut.uio_out.value) & 1 == 1, "CS low after a bad header"
     assert int(dut.uo_out.value) & 0x3F == 0x10, "uo_out[5:0] 0x%02x after a bad header" % (int(dut.uo_out.value) & 0x3F)
     dut._log.info("bad magic: uo[4] set, one transaction, CS high")
+
+
+async def host_feed(dut, codes, ui=0x80, vol=0, period=2 * PERIOD, cs_high=True):
+    """The host mode: the codes in on ui[3:0] with a strobe on ui[4] in the middle of each
+    period (the code must stay 112 clocks after the strobe: the decoder reads the pins during
+    its passes), the PWM level of every window against the decoded samples, and at RTL the
+    predictor.  ui: the static bits (the mode, the volume; a value just written cannot be
+    read back).  cs_high: the flash is idle (not after a switch in the middle of a track,
+    which freezes the transaction with CS low)."""
+    base = ui & 0xE0
+    ref = uadpcm.decode(codes)
+    lv = [level(p, vol) for p in ref]
+    rtl = hasattr(dut.user_project, "dec")
+    windows, loads = [], []
+    half = period // 2
+    for k, c in enumerate(codes):
+        dut.ui_in.value = base | c                                      # the code, strobe low
+        high = 0
+        for _ in range(half):
+            await FallingEdge(dut.clk)
+            high += int(dut.uo_out.value) >> 7
+            assert not cs_high or int(dut.uio_out.value) & 1, "CS low in the host mode"
+        dut.ui_in.value = base | 0x10 | c                               # the strobe
+        for _ in range(period - half):
+            await FallingEdge(dut.clk)
+            high += int(dut.uo_out.value) >> 7
+            if rtl and int(dut.user_project.dec.ramp.value) & 0xF == 0 and int(dut.user_project.dec.phase.value) == 0 \
+                    and int(dut.user_project.dec.init.value) == 0:
+                loads.append(int(dut.user_project.dec.pred.value))
+        windows.append(high)
+    dut.ui_in.value = base
+    # window k (code k's strobe comes in its middle) shows sample k-1 and, late in it, sample k
+    for k in range(2, len(codes)):
+        m = windows[k] / period
+        a, b = lv[k - 1], lv[k]
+        assert min(a, b) - 0.06 <= m <= max(a, b) + 0.06, "window %d: PWM level %.3f, samples %.3f / %.3f" % (k, m, a, b)
+    if rtl:
+        seq = [0x8000] + ref
+        j = 0
+        for v in loads:
+            if v == seq[j]:
+                continue
+            if j + 1 < len(seq) and v == seq[j + 1]:
+                j += 1
+                continue
+            raise AssertionError("predictor %d loaded after sample %d of %s" % (v, j, seq[max(0, j - 2):j + 3]))
+        assert j >= len(seq) - 2, "the predictor got to sample %d of %d" % (j, len(seq) - 1)
+
+
+async def check_host(dut):
+    """ui[7] high from the reset: the flash is never touched, the codes from the pins decode
+    as in the Micro ADPCM; ui[7] low wakes the streamer (the header read comes); ui[7] high
+    again in the middle of a track freezes the stream, restarts the codec and takes codes
+    from the pins once more."""
+    await reset(dut)
+    dut.ui_in.value = 0x80                                              # the host mode, before the first tick
+    await host_feed(dut, TRACKS[0][0], ui=0x80)
+    assert int(dut.flash.ncmd.value) == 0, "%d flash transactions in the host mode" % int(dut.flash.ncmd.value)
+    assert int(dut.uo_out.value) & 0x3F == 0, "uo_out[5:0] 0x%02x in the host mode" % (int(dut.uo_out.value) & 0x3F)
+    dut.ui_in.value = 0x40                                              # the player, -12 dB
+    await transaction(dut, 1, "header")
+    await transaction(dut, 2, "entry 0")
+    assert await transaction(dut, 3, "track 0") == (0x6B, DATA0)
+    await ClockCycles(dut.clk, 5 * PERIOD)
+    ncmd = int(dut.flash.ncmd.value)
+    dut.ui_in.value = 0xC0                                              # the host again: the codec restarts
+    await ClockCycles(dut.clk, 40)
+    await host_feed(dut, TRACKS[1][0], ui=0xC0, vol=2, cs_high=False)
+    assert int(dut.flash.ncmd.value) == ncmd, "the flash was read in the host mode"
+    assert int(dut.uio_out.value) & 1 == 0, "the frozen transaction let CS go"

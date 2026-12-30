@@ -33,3 +33,8 @@ async def test_volume(dut):
 @cocotb.test()
 async def test_bad_magic(dut):
     await pb.check_bad_magic(dut)
+
+
+@cocotb.test()
+async def test_host(dut):
+    await pb.check_host(dut)

@@ -48,7 +48,8 @@ nibble a step.
 | `ui[0]` | play / pause: a rising edge toggles; paused, the stream waits (CS low, SCK still) and the output is mid-scale |
 | `ui[1]`, `ui[2]` | next, previous track (rising edges; they also resume); previous from track 0 is the last |
 | `ui[3]` | repeat the track |
-| `ui[5:4]` | volume: 0 full, 1 -6 dB, 2 -12 dB, 3 -18 dB |
+| `ui[6:5]` | volume: 0 full, 1 -6 dB, 2 -12 dB, 3 -18 dB |
+| `ui[7]` | host mode (below): `ui[3:0]` the code, `ui[4]` its strobe; the buttons are off, the flash is left alone |
 | `uo[7]`, `uo[6]` | the PWM (32 clocks a period, 1.56 MHz at 50 MHz, a sigma-delta below its 5 bits) and its complement; both low while in reset, whatever the clock does then |
 | `uo[5]` | playing |
 | `uo[4]` | bad image |
@@ -60,6 +61,20 @@ nibble a step.
 The sample rate is any the half period allows: 50 MHz / rate between 96 and 131070
 clocks, even (3 Hz steps at 8 kHz, 40 Hz steps at 44.1 kHz; 8 kHz is 6250 clocks). The
 decoder takes 80 clocks a sample, so rates up to about 500 kHz work.
+
+## The host mode
+
+With `ui[7]` high the player is the Micro ADPCM: the codes come from a host on `ui[3:0]`
+(`ui[3]` the sign, `ui[2:0]` the magnitude) and a rising edge on `ui[4]` takes each one,
+under the Micro ADPCM's rules (the host holds the code until the next one, since the decoder
+reads the pins during its five passes; the strobe is synchronized by three flops and must be
+low for 100 ns or more between codes; any rate up to about 250 kHz). The flash is left
+alone: the streamer's timing is held, so after a reset in the host mode CS stays high, and a
+mode switch in the middle of a track freezes the transaction where it is and resumes it when
+`ui[7]` drops. The rising edge of `ui[7]` restarts the codec from its reset values, so the
+host can switch without a reset; `ui[2:0]` are code bits then, so play/pause, next and
+previous are off, and the volume stays on `ui[6:5]`. It costs 176 um2 of the tile (a
+fourth synchronizer, the muxes in front of the codec, the mode flop).
 
 ## The tools
 
@@ -92,6 +107,7 @@ make -C fpga upload PORT=/dev/cu.usbmodemXXXX  # to the board's /bitstreams (mpr
 python3 tools/flash_image.py --clock 32e6 songs/spacelove_32.bin .../SpaceLove.ua
 python3 tools/board_flash.py songs/spacelove_32.bin [PORT]     # into the Pmod's flash, through the board
 python3 tools/board_play.py [PORT] --clock 32e6 [--seconds N] [--press play|next|prev] [--repeat] [--vol 0-3]
+python3 tools/board_feed.py SONG.ua [PORT] [--vol 0-3]        # the host mode: the codes in on ui[4:0] from a PIO state machine
 ```
 
 `board_flash.py` loads the player's bitstream, holds it in reset (its uio are inputs then)
@@ -101,7 +117,10 @@ version of the design toggled its PWM flop every clock while in reset (a mid-sca
 drives the Pmod as plain SPI from two PIO state machines on the RP2 (sets the QE bit if
 needed, erases ahead, programs pages, reads every block back; 3.4 MB in 50 s) and lets the
 pins go; `board_play.py` releases the reset at the given clock and reports `uo_out` (track,
-playing, bad image) once a second, pressing buttons on request.
+playing, bad image) once a second, pressing buttons on request; `board_feed.py` holds `ui[7]`
+high and streams a `.ua` file's codes in on `ui[3:0]` with the strobe on `ui[4]` from a PIO
+state machine fed by two chained DMA channels (the Micro ADPCM's `stream_ua.py`, the file
+in 16 KiB blocks over the board's USB serial port).
 
 SpaceLove (217 s at 31,250 Hz) plays through; a Saleae capture of uo[7] at 125 MS/s, its
 duty averaged over each 1024-clock sample window, against the song decoded from the image:
@@ -110,6 +129,8 @@ measured clock 32.003 MHz (`docs/player_fpga_pwm.png`; `tools/pwm_check.py` does
 comparison). The volumes measure 1.000, 0.500, 0.250 and 0.125 of the song, the next
 button moves to the next track within a second, and a track's end goes on to the next
 (SpaceLove to Playme at 215 s); at 16 and 8 MHz the design plays the image at half and a
-quarter speed, as it should.
+quarter speed, as it should. The host mode, a 30 s clip of the song fed by `board_feed.py`
+(the PIO state machine at the file's 31,250 Hz): correlation 0.9988, gain 0.999 against the
+clip's own decode.
 
 ![The PWM on the breakout against the decoded song](../docs/player_fpga_pwm.png)
