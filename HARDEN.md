@@ -458,7 +458,7 @@ more per cell). l1 was most likely converging too when it was killed at 28 minut
 | l4 | l2 + the CS fix (= the design) | 8639 | 77.7% | 76.1% total / 64 | 64 iterations, 6 left | 25328 | 0 | FAILED: 6 route DRC, 10 LVS |
 | l5 | l4 at density 81 | 8639 | 82.6% (GPL) | 76.1% / 64 | killed: the placement identical to l4's | | | the density lever is dead here |
 | l6 | l4 with Metal2's GRT adjustment 0.4 -> 0.3 | | | | | | | running |
-| l7 | l4 at density 86 (above the placer's own figure) | | | | | | | running |
+| l7 | l4 at density 86 (above the placer's own figure) | 8639 | 77.9% | 96.2% / 54 | 38 iterations | 25902 | 0 | CLEAN, check OK, GL 3/3 |
 
 l3 (started 01:12, before 02:00, since it did not touch l2) is the fallback Ken asked
 for plus the CS fix below: it routed in 15 iterations with no slew violation, hold
@@ -494,6 +494,21 @@ global-routing reserve (`GRT_LAYER_ADJUSTMENTS` has Metal2 at 0.4, the rest 0.3:
 it at 0.3, `grt_m2_30.json`: the global router may use 17% more Metal2 and lay the guides
 differently) and a density target above the placer's figure (l7, 86, `density86.json`:
 the placer then has a real target and clusters more).
+
+**l7 is the design's clean run** (03:31): the five output flops with readback, the 1-deep
+stack, the CS clock, on a placement the density-86 target changed for real (Metal2 96% and
+54 overflow at global routing, worse than l4's on paper); the router 1296 2194 2064 1211
+964 778 659 534 497 432 320 228 166 119 86 85 35 35 30 30 23 23 7 7 5 (x8) 4 4 4 4 4 0 in
+38 iterations; route/magic/LVS/antenna 0, no slew violation at any corner, hold +0.108,
+setup +4.16 at 20 ns, 9856 um2 = 77.9%, wire 25902 um; check-tall OK; the gate-level
+bench 3/3 from two power-up states (`make gl RUN=runs/l7 DESIGN=../../ttlc`, seeds 1 and
+2). The FPGA bitstream on the demo board is this RTL (`ttlc/fpga/build`, sha256 a105b167,
+24 MHz) and passes the board test with the D0/D1 program in the Pmod's flash. Three draws
+of one netlist, then: l4 six shorts at 64, l5 = l4, l7 clean in 38 - the dice roll the
+skill describes, at this tile's limit. l6 (Metal2 reserve 0.3) and l4's 120-iteration
+resume were still routing at 03:35; their rows follow. NOT promoted: the tall slot's
+macro is still the player's p10 and local_build c7; the choice between the two designs
+is Ken's.
 
 **Gate level, l3** (`make gl RUN=runs/l3 DESIGN=../../ttlc DIRECT=0`): 3/3 from three
 power-up states (GL_INIT_SEED 1, 2 and 0 = all zeros). It failed first, every test, with
