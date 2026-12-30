@@ -360,6 +360,40 @@ question, and the decision to stop there are all on the branch `dfxtp2` of this 
   gate-level bench 5/5. PROMOTED to `local_build/` 2026-12-29; `docs/layout.png` is the
   assembled tile.
 
+## Sizing a TTLC for the 1x2 tile (2026-12-29 night, Ken's idea)
+
+Ken: keep the Micro ADPCM in its slot and put "a version of TTLC from my LISA project" (the
+MC14500B-based PLC of ttsky26d-um-lisa-ttlc) on the tall tile, with "a simplified QSPI
+interface for opcode fetch and a small internal storage". Measured by Yosys with the 7T
+library (plain `synth` + `abc -liberty`, which puts the player at 8531 um2 against the
+recipe's 8066: these numbers run about 6% heavy), module by module from the LISA repo's
+`src/` and from sizing models in the scratchpad (`ttlc_io_small2.v`: a compact bit-addressed
+I/O space; `shift_reg_io_1lane.v`: the chain scanner cut to one 74HC595/165 pair):
+
+| block | 7T cells | flops |
+|---|---|---|
+| `mc14500b` (the ICU core) | 782 um2 | 14 |
+| `ttlc_fetch` as is, the WS2812 DMA tied off (two 48-bit groups, 4-entry stack) | 11081 | 198 |
+| `ttlc_io` as is (128 storage bits, the LISA byte view, the PLC bits) | 16346 | 176 |
+| `ttlc_io` with 32 storage bits, no LISA view, no PLC bits, the 256-entry map kept | 5672 | 80 |
+| a compact map: 16 outputs, 16 inputs, 32 storage bits, 8 direct inputs, RR, 0, 1 | 3312 | 48 |
+| the same with 48 outputs and 48 inputs | 5875 | 80 |
+| `shift_reg_io` as is (three lanes, 48 + 48) | 3453 | 64 |
+| `shift_reg_io` one lane (16 + 16) | 1840 | 32 |
+| `lisa_plc` (six timers, four counters) / `lisa_hsc` | 31032 / 5213 | |
+| the player's streamer side for comparison (the player less `uadpcm_dec`) | 5800 | 100 |
+
+A streaming fetch like the player's (the flash read once per jump, return or nopf, 16-bit
+words straight into the instruction register, the PC the address, a two-entry stack) is
+new RTL, estimated at 3900-4400 um2 (about 90 flops) with the player's 5800 as the ceiling.
+So on the 12658 um2 core at the player's 75%: the ICU, that fetch, ONE chain (16 outputs,
+16 inputs), 32 storage bits and the direct pins come to about 9300 um2 after the ABC
+script's 6%, 73%, the regime p10 routed in; three chains (48 + 48) are 13200, 104%, and
+the existing two-group fetch or any of the timers and counters are out of the question.
+Without the chain (direct pins only, 64 storage bits) about 64%. The deciding number is
+the fetch's; the next step if Ken wants it is a sizing RTL of that fetch through the same
+synthesis.
+
 ## What is left to Ken
 
 The tall tile's real design (the test design holds the slot; the uADPCM player is built,
