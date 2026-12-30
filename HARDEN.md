@@ -383,16 +383,38 @@ I/O space; `shift_reg_io_1lane.v`: the chain scanner cut to one 74HC595/165 pair
 | `lisa_plc` (six timers, four counters) / `lisa_hsc` | 31032 / 5213 | |
 | the player's streamer side for comparison (the player less `uadpcm_dec`) | 5800 | 100 |
 
-A streaming fetch like the player's (the flash read once per jump, return or nopf, 16-bit
-words straight into the instruction register, the PC the address, a two-entry stack) is
-new RTL, estimated at 3900-4400 um2 (about 90 flops) with the player's 5800 as the ceiling.
-So on the 12658 um2 core at the player's 75%: the ICU, that fetch, ONE chain (16 outputs,
-16 inputs), 32 storage bits and the direct pins come to about 9300 um2 after the ABC
-script's 6%, 73%, the regime p10 routed in; three chains (48 + 48) are 13200, 104%, and
-the existing two-group fetch or any of the timers and counters are out of the question.
-Without the chain (direct pins only, 64 storage bits) about 64%. The deciding number is
-the fetch's; the next step if Ken wants it is a sizing RTL of that fetch through the same
-synthesis.
+Ken (the same night): "ICU, streaming fetch plus about 16 in/out and possibly 32 storage
+is what I was thinking. Write the sizing RTL for the streaming fetch and synth it." So
+`ttlc/sizing/` holds it (NOT tested, written to be synthesized; `synth.sh` runs the Yosys
+sizing in the nix shell): `ttlc_sfetch.v`, a streaming fetch - Fast Read Quad Output 0x6B as
+the player's, 16-bit words one instruction each ({spare, address[7:0], opcode[3:0]}, a jmp's
+target in the word after it), the PC the word address, SCK running only while a word is
+being assembled (the clock stops with CS low while the core holds), CS raised and the
+command re-issued at a jump, a return or nopf, ttlc_fetch's ISSUE / EXEC contract with the
+core, a skipped jmp's target word consumed by the fetch; `ttlc_io_lite.v` (the compact map:
+outputs 0x00-0x0F, inputs 0x10-0x1F, 32 storage bits 0x20-0x3F, the 8 direct inputs, RR, 0,
+1); `ttlc_scan1.v` (shift_reg_io cut to one lane); `tt_um_pettit_ttlc_lite.v` (the top: the
+flash on uio[5:0] as the player's, the chain on uo[2:0] / ui[0], ui[7] run, five storage
+bits on uo[7:3]). The first fetch came out at 5227 um2 with 94 flops: a separate restart-PC
+register and an inst register copying the word were waste (the word stands still while the
+core holds it) - trimmed to:
+
+| sizing RTL | 7T cells | flops |
+|---|---|---|
+| `ttlc_sfetch`, 2-deep stack, 14-bit PC | 4287 um2 | 70 |
+| ... 1-deep stack | 3741 | 56 |
+| ... 12-bit PC (4K instructions), 2-deep | 4044 | 64 |
+| ... 1-deep, 12-bit | 3432 | 52 |
+| ... 4-deep, 14-bit (the LISA TTLC's depth) | 5703 | 98 |
+| `tt_um_pettit_ttlc_lite` whole (2-deep, 14-bit; ICU, fetch, 16 + 16 + 32, one chain) | 9950 | 164 |
+
+So the TTLC-lite is 9950 um2 by this synthesis, about 9400 with the tall tile's recipe
+(the ABC script's 6%): 74% of the 12658 um2 core, p10's utilization to the point, the
+regime that routed in 7 iterations; a 1-deep stack makes it 70%. Three chains (48 + 48)
+would add 3600 (the scanner's two lanes and the wider map): 104%, out; so are the
+two-group fetch (11081 alone) and the timers and counters. The RTL is sizing-grade: no
+bench, no assembler support for the 16-bit word format, the flash protocol's edges
+unchecked; it is the number that is reliable, not the design.
 
 ## What is left to Ken
 

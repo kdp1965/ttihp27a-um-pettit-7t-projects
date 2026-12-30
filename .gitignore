@@ -41,3 +41,5 @@ player/fpga/build/
 player/songs/*.bin
 *.swp
 tall/harden/mbff/
+ttlc/sizing/*.log
+ttlc/sizing/*.stat
