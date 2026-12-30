@@ -106,6 +106,10 @@ playing, bad image) once a second, pressing buttons on request.
 SpaceLove (217 s at 31,250 Hz) plays through; a Saleae capture of uo[7] at 125 MS/s, its
 duty averaged over each 1024-clock sample window, against the song decoded from the image:
 correlation 0.99986, RMS error 138 of 65,536 (0.21 %, the sigma-delta's own noise), the
-measured clock 32.003 MHz (`docs/player_fpga_pwm.png`).
+measured clock 32.003 MHz (`docs/player_fpga_pwm.png`; `tools/pwm_check.py` does the
+comparison). The volumes measure 1.000, 0.500, 0.250 and 0.125 of the song, the next
+button moves to the next track within a second, and a track's end goes on to the next
+(SpaceLove to Playme at 215 s); at 16 and 8 MHz the design plays the image at half and a
+quarter speed, as it should.
 
 ![The PWM on the breakout against the decoded song](../docs/player_fpga_pwm.png)

@@ -149,6 +149,14 @@ in the slot: `TALL_MACRO`, else `local_build/BUILD.json`).
   of setup margin on the path and the shuttle's checks do not look at slews; the fix, if
   one is wanted, is the cell: an `o21ai_1` in its place (the library's weakest drives, 422
   of the 982 cells, come from synthesis; the resizer only upsizes what it sees as failing).
+- **p5** (the RTL with the PWM pins low in reset, p1's recipe, no overlay): clean in every
+  metric, slews included (a different netlist, a different draw). 980 cells, 74.7%, hold
+  +0.041 fast / +0.093 typical / +0.110 slow, setup +10.89 ns at 20 ns, 22254 um of wire,
+  global routing Metal2 86.5% / Metal3 60.7% (one overflowed g-cell), the router 928 → 0
+  in 14 iterations. `check-tall` OK, the gate-level bench 6/6; its views are the ones in
+  `macros/` now, and the chain with it on the c7 container: `check` OK for the three tiles,
+  `assemble`, LVS "Circuits match uniquely", the precheck passed, the assembled tile's
+  gate-level bench 8/8 (2 skipped). `docs/player_layout.png` is p5. Still NOT promoted.
 
 ## The container
 
