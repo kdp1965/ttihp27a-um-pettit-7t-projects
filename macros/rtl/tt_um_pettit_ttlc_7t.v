@@ -4,11 +4,13 @@ tt_um_pettit_ttlc_7t.v:  The sizing top of a TTLC for the 1x2 micro tile
 (2026-12-29): the MC14500B (the LISA repo's mc14500b.v), the streaming fetch
 from the QSPI Pmod's flash on uio[5:0], one 74HC595 / 74HC165 chain (16
 outputs, 16 inputs) on uo[2:0] / ui[0], 32 storage bits, the ui pins as
-direct inputs and five direct output flops (read back) on uo[7:3].
+direct inputs and eight direct flops (read back): five on uo[7:3], three
+more storage bits.
    ui[0]    chain data in           uo[0]  chain data out
    ui[7]    run (the TTLC halts low) uo[1]  shift clock
    ui[7:0]  the direct inputs        uo[2]  latch
    uio[0] CS0  uio[1] SD0  uio[2] SD1  uio[3] SCK  uio[4] SD2  uio[5] SD3
+   uio[6]   the Pmod's first PSRAM's select, held high
 ==============================================================================
 */
 module tt_um_pettit_ttlc_7t
@@ -17,9 +19,9 @@ module tt_um_pettit_ttlc_7t
 (
    input  wire [7:0] ui_in,
    output wire [7:0] uo_out,
-   input  wire [5:0] uio_in,          // the tall tile's uio pins: 0-5
-   output wire [5:0] uio_out,
-   output wire [5:0] uio_oe,
+   input  wire [6:0] uio_in,          // the tall tile's uio pins: 0-6
+   output wire [6:0] uio_out,
+   output wire [6:0] uio_oe,
    input  wire       clk,
    input  wire       rst_n
 );
@@ -33,7 +35,7 @@ module tt_um_pettit_ttlc_7t
    wire [13:0] pc;
    wire        cs_n, sck, sd0_out, sd0_oe;
 
-   // PLC style I/O control signals.  port_out give 5 direct outputs, output_pins
+   // PLC style I/O control signals.  port_out gives the 5 direct outputs, output_pins
    // and input_pins provide 16 in/16 out via a 74HC595 / 74HC165 shift-register chain
    wire [15:0] output_pins, input_pins;
    wire [4:0]  port_out;
@@ -158,6 +160,8 @@ module tt_um_pettit_ttlc_7t
    );
 
    assign uo_out  = {port_out, scan_latch, scan_clk, scan_out};
-   assign uio_out = {2'b00, sck, 1'b0, sd0_out, cs_n};
-   assign uio_oe  = {2'b00, rst_n, 1'b0, sd0_oe & rst_n, rst_n};   // all inputs in reset
+   // uio[6] is the QSPI Pmod's first PSRAM's select, driven high at all times (in reset too)
+   // so the PSRAM never answers the flash's traffic (Ken, 2026-12-30)
+   assign uio_out = {1'b1, 2'b00, sck, 1'b0, sd0_out, cs_n};
+   assign uio_oe  = {1'b1, 2'b00, rst_n, 1'b0, sd0_oe & rst_n, rst_n};   // the flash's pins inputs in reset
 endmodule

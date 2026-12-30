@@ -339,3 +339,13 @@ container's run and both designs re-hardened on it. NOT promoted: `main` keeps t
   7), 1758 instances, 73.0%, 19390 um of wire (p12 20218), hold +0.044 ns, setup +9.08 ns,
   Metal2 70.1% (p12 82.9%), Metal3 43.2% (51.4%), Metal4 8.0%; 185 Metal4 segments, none in
   a lane; check OK. The micro audio tile's chain on its c2: see its HARDEN.md.
+- **l10, eight direct flops** (the TTLC-lite, same day; Ken: "expand the 5 output flops to
+  8 to round out the decoding there and give us the 3 extra storage flops"): the direct
+  flops are D0-7 at 0x60-0x67, D0-4 the pins uo[7:3], D5-7 storage only; its bench stores
+  through D7 and D5 and reads them back on the chain. l9's recipe: clean in 5 router
+  iterations (533 481 499 1 0), 1931 instances, 76.9%, 21470 um of wire, hold +0.120 ns,
+  setup +4.60 ns, 158 flops, Metal2 72.5% / Metal4 14.6% at global routing, no Metal4 in a
+  lane; check OK, gate level 3/3 from two seeds. The chain on c8 with l10
+  (`harden/chain-c8-ttlc-l10.log`): check OK x3, assemble, LVS match, precheck passed, gate
+  level 6/6 (158 flops initialized). `macros/` holds l10's views and `macros/rtl/` its
+  sources on this branch; not promoted.
