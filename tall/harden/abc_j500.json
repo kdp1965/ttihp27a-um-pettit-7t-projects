@@ -1,0 +1,4 @@
+{
+  "//": "reproducibility trial: the ABC area script bounded by 500 deepsyn steps without improvement instead of 60 s",
+  "SYNTH_ABC_STRATEGY_SCRIPT": "/Users/Ken2/projects/tiny_tapeout/ttihp27a/ttihp27a-um-pettit-7t-projects/tall/harden/abc_j500.abc"
+}

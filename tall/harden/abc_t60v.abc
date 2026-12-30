@@ -1,0 +1,7 @@
+strash
+&get -n
+&deepsyn -T 60 -v
+&put
+dch
+amap -m -Q 0 -F 20 -A 20 -C 5000
+mfsmap -a -e -R 10

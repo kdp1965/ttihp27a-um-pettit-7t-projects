@@ -199,12 +199,29 @@ in the slot: `TALL_MACRO`, else `local_build/BUILD.json`).
   mode's area and then some: p9 is lighter on the tile than p5 without it. `check-tall`
   OK, the gate-level bench 7/7; its views are the ones in `macros/` now, and the script is
   the player's recipe (`player/src/abc_area.abc`, `SYNTH_ABC_STRATEGY_SCRIPT`; p9 ran it
-  as the identical overlay). Caveat: `&deepsyn -T 60` is bounded by wall-clock time, so a
-  re-run on another machine may map a slightly different netlist; the views are what they
-  are. The chain with it on the c7 container: `check` OK for the three tiles, `assemble`,
+  as the identical overlay). Caveat at the time: `&deepsyn -T 60` is bounded by wall-clock
+  time, so a re-run on another machine might map a slightly different netlist; the recipe was then changed to a step bound that reproduces p9's netlist exactly,
+  see "The ABC script's reproducibility" below. The chain with it on the c7 container: `check` OK for the three tiles, `assemble`,
   LVS "Circuits match uniquely", the precheck passed, the assembled tile's gate-level bench
   9/11 (2 skipped; `test_player_host` among the passes). `docs/player_layout.png` is p9.
   Still NOT promoted.
+
+- **The ABC script's reproducibility** (the same evening; Ken's other session had warned
+  that a wall-clock bound gives different netlists on different machines and suggested an
+  iteration count). Synthesis of p9's RTL, each run alone on the machine: `-T 60` twice
+  (p9 and `s_t60b`) = the SAME netlist byte for byte, 8066 um2; `-T 180` (`s_t180`) = a
+  different netlist, 8089 um2 and 17 more cells (more time, a slightly worse mapping: the
+  deep synthesis minimizes AIG nodes, not mapped area). `&deepsyn -v` shows the loop: one
+  random script per step, the best AIG kept, improvements at steps 0..461 (the last at
+  30 s, 851 nodes), then nothing more before the 60 s timeout; 180 s found a later one.
+  `-I <num>` is NOT the step counter: one `-I` iteration is the whole inner loop, which
+  without a timeout runs until `-J <steps without improvement>` (default a billion), so
+  `-I 500 -T 0` ran for over ten minutes and was killed. The deterministic bound is `-J`:
+  `-J 500 -T 0` stops 500 steps after the last improvement: `s_j500` = the same 26
+  improving steps, the last at step 461, stopped at 65 s, and a netlist IDENTICAL to p9's
+  byte for byte (8066 um2). The random sequence is seeded (`-S 0`), so with a step bound
+  the result no longer depends on the machine; a slower one only takes longer. The recipe
+  (`player/src/abc_area.abc`) is `-J 500 -T 0` now; p9's views are that netlist.
 
 ## Multi-bit flops: OpenROAD's cluster_flops with stub cells (2026-12-29)
 
