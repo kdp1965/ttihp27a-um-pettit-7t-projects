@@ -455,7 +455,8 @@ more per cell). l1 was most likely converging too when it was killed at 28 minut
 | l2 | 1-deep, five flops 0x60 | 8505 | 76.7% | 96.4% / 108 | 57 iterations | 26293 | 18 slow | CLEAN, check OK |
 | l3 | 1-deep, aliases, CS fix | 8263 | 75.3% | 87.4% / 8 | 15 iterations | 22713 | 0 | CLEAN, check OK |
 | s16 | l3 with STORAGE=16, to GRT | 7557 | 71.6% | 80.4% / 0 | | | | a sizing draw |
-| l4 | l2 + the CS fix (= the design) | | | | | | | running |
+| l4 | l2 + the CS fix (= the design) | 8639 | 77.7% | 76.1% total / 64 | 64 iterations, 6 left | 25328 | 0 | FAILED: 6 route DRC, 10 LVS |
+| l5 | l4 at density 81 (a new draw) | | | | | | | running |
 
 l3 (started 01:12, before 02:00, since it did not touch l2) is the fallback Ken asked
 for plus the CS fix below: it routed in 15 iterations with no slew violation, hold
@@ -464,6 +465,17 @@ routing and 40 router iterations; the 16-storage draw shows the map's size is th
 lever (80% Metal2, the player's regime). The design stays the five-flop one (Ken's
 choice, l2's route proves it closes); `DIRECT_FLOPS=0` and `STORAGE=16` remain as
 parameters for sizing (SYNTH_PARAMETERS in an overlay, `make DIRECT=0` in the bench).
+
+**l4 did not close** (03:01): the same logic as l2 plus the CS gate, a different
+placement (ABC's &deepsyn gave 8639 um2 against l2's 8505; the placer 82.6% against
+81.6%), the router 1262 1874 2149 1164 923 779 703 682 477 469 392 284 251 251 251 171
+160 407 204 159 126 111 100 100 79 165 88 88 43 43 43 43 24 (x10) 23 23 23 17 13 (x6)
+9 (x6) 6 6 6 and out of iterations at 64 (the late ones 12 minutes each): 6 routing
+DRC errors, 10 LVS errors, the flow quit; hold +0.120, setup +4.19, no slew violation
+otherwise. l2's draw closed at 57 with the same kind of tail (8 8 8 8 8 8 2 1 1 0): the
+five-flop design sits at the routability limit of this tile, where the placement draw
+decides. l5 = l4 with `PL_TARGET_DENSITY_PCT` 81 (p11's overlay), the skill's
+"another draw", launched 03:05.
 
 **Gate level, l3** (`make gl RUN=runs/l3 DESIGN=../../ttlc DIRECT=0`): 3/3 from three
 power-up states (GL_INIT_SEED 1, 2 and 0 = all zeros). It failed first, every test, with
