@@ -17,11 +17,12 @@ inputs the flash does not drive.
 """
 import math
 import os
+import random
 import sys
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles, FallingEdge
+from cocotb.triggers import ClockCycles, FallingEdge, Timer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "test"))   # uadpcm.py
@@ -59,12 +60,40 @@ def load_flash(dut, img):
     dut.flash.last_addr.value = 0
 
 
+async def init_flops(dut):
+    """Gate level: every flop's Q set to a pseudo-random value (GL_INIT_SEED, default 1; 0 = all
+    zeros) in place of the X the netlist powers up with.  A synchronous reset that ABC folds
+    into a flop's own cone (D = q & !q under reset) never clears X in four-state simulation,
+    although every real power-up value does: the TTLC-lite's cnt[3] stayed X forever
+    (HARDEN.md), and this bench passed only by the luck of its logic's shape.  A real flop
+    powers up 0 or 1, so a random start is the honest model; two seeds show the reset works
+    from different states.  At RTL the sub-blocks have no Q pin: nothing happens."""
+    seed = int(os.environ.get("GL_INIT_SEED", "1"))
+    rnd = random.Random(seed)
+    n = 0
+    for h in dut.user_project:
+        try:
+            q = h.Q
+        except AttributeError:
+            continue
+        try:
+            q.value = rnd.getrandbits(1) if seed else 0
+            n += 1
+        except Exception:
+            pass
+    if n:
+        await Timer(1, unit="ns")       # the values settle through the logic before the first clock edge
+        dut._log.info("gate level: %d flops initialized (seed %d)", n, seed)
+
+
 async def reset(dut, img=IMAGE):
     load_flash(dut, img)
-    cocotb.start_soon(Clock(dut.clk, CLK, unit="ns").start())
-    dut.ui_in.value = 0
-    dut.uio_drive.value = 0
+    dut.ui_in.value = 0                 # the inputs first, then the flops, then a moment to settle:
+    dut.uio_drive.value = 0             # a clock edge in the same timestep as new values samples X
     dut.rst_n.value = 0
+    await init_flops(dut)
+    await Timer(1, unit="ns")
+    cocotb.start_soon(Clock(dut.clk, CLK, unit="ns").start())
     await ClockCycles(dut.clk, 10)
     await FallingEdge(dut.clk)
     dut.rst_n.value = 1

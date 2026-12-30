@@ -550,7 +550,9 @@ Verilog's conditional operator merges equal legs and the bit would have cleared.
 remedy belongs in every gate-level bench (random power-up values, what Verilator's
 `--x-initial unique` does), not in the library; an asynchronous reset would route rst_n
 to the flop's own pin and clear X by construction (dfrtp_1 is 7.1 um2 more than dfxtp_1,
-about the reset gate it removes).
+about the reset gate it removes). The player's bench has the same `init_flops` since
+2026-12-30 (`player_bench.py`, before the clock starts): p10's netlist 7/7 from seeds 1,
+2 and 0 (`GL_INIT_SEED=N make gl RUN=runs/p10 DESIGN=../../player`), RTL 7/7.
 
 ### The TTLC-lite on the FPGA breakout (2026-12-30, 01:10)
 
