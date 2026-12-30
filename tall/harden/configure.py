@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """configure.py [--design=DIR] [--overlay=FILE] - the LibreLane configuration for a harden
 of a design on the 1x2 micro tile (DIR: its info.yaml, src/config.json and src/*.v; the
-test design in .. by default, ../../player for the player), built the way tt-support-tools'
+test design in .. by default; the real designs' repositories carry a copy), built the way tt-support-tools'
 librelane_user_config does it for a micro tile:
 DIR/src/config.json, then the tile's die, floorplan template and power grid (tech.py's
 IHPCmos5lTech micro configuration, copied below, with the stripe pitch and offset for this

@@ -3,7 +3,7 @@
 
 /* The assembled tile with the full Tiny Tapeout interface; test.py drives it: the select
  * on sel (uio_in[7:6]), the tall tile's uio inputs on uio_drive, and, with flash_en, a
- * flash (../player/test/flash_model.v) on the QSPI Pmod's pins for the player. */
+ * flash (the player repository's test/flash_model.v) on the QSPI Pmod's pins for the player. */
 module tb ();
 
   initial begin

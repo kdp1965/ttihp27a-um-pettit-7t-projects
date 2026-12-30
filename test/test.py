@@ -9,8 +9,9 @@ each tile's own bench (the library models have no delay):
                       tt_um_pettit_tall_test: ui_in[6] = 0 loops uio_in back on uo_out and
                       ui_in[5:0] out on uio_out with uio_oe following ui_in[7]; ui_in[6] = 1
                       shows a counter
-                      tt_um_pettit_adpcm_player: its bench's checks (../player/test/
-                      player_bench.py) with the flash model on the QSPI pins
+                      tt_um_pettit_adpcm_player: its bench's checks (player_bench.py of
+                      ttihp27a-um-pettit-adpcm-player-7t, the repository beside this one or
+                      PLAYER_REPO) with the flash model on the QSPI pins
   select 0  proj2     Micro ADPCM: mid-scale in reset, a 50% PWM after it, eight codes of +7
                       raise the predictor by 7650 (the reference decoder, uadpcm.py): the
                       duty bits and the PWM's high time over 1024 clocks say so
@@ -30,7 +31,8 @@ from cocotb.triggers import FallingEdge, RisingEdge, Timer
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(ROOT, "player", "test"))
+PLAYER_REPO = os.environ.get("PLAYER_REPO") or os.path.join(os.path.dirname(ROOT), "ttihp27a-um-pettit-adpcm-player-7t")
+sys.path.insert(0, os.path.join(PLAYER_REPO, "test"))
 import uadpcm  # noqa: E402
 from microcpu import Model, assemble  # noqa: E402
 import player_bench as pb  # noqa: E402

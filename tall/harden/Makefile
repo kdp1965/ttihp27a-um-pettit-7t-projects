@@ -1,10 +1,11 @@
 # Harden a design for the 1x2 micro tile on IHP sg13cmos5l with Michael Bell's seven-track
 # standard cell library (sg13cmos5l7t, ../../lib) in place of the PDK's cells, on this
 # machine with LibreLane.  DESIGN is the design's directory (info.yaml, src/, test/): the
-# test design (..) by default, ../../player for the player.
+# test design (..) by default; the slot's real designs (the player, the TTLC-lite) carry a copy
+# of this Makefile, the template and configure in their own repositories.
 #
 #   make pdk                    ../../pdk: the ciel PDK by symlinks + the 7T library from ../../lib (tools/pdk_overlay.py)
-#   make harden TAG=t1 [DESIGN=../../player] [OVERLAY=trial.json] [TO=OpenROAD.GlobalRouting]    (log: harden-<TAG>.log here)
+#   make harden TAG=t1 [DESIGN=dir] [OVERLAY=trial.json] [TO=OpenROAD.GlobalRouting]    (log: harden-<TAG>.log here)
 #   make synth  TAG=s1          synthesis only: runs/s1/*-yosys-synthesis/reports/stat.rpt
 #   make status RUN=runs/t1 ; make clean
 #   make check RUN=runs/t1      the container's check of the run: pins and power straps where tall_container.py expects them
