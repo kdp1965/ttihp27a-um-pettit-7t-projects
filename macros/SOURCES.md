@@ -10,7 +10,7 @@ the tile's core after the flow.
 |---|---|---|---|---|---|---|
 | tall (the 1x2 micro tile, left) | 1x | `tt_um_pettit_ttlc_7t` | ttihp27a-um-pettit-ttlc-7t, `harden/runs/l10` (2026-12-30: l8's recipe on the 141.12 tile with Metal4, uio[6] held high, eight direct flops; NOT its `local_build/` yet, which is l8 on the 138.18 tile) | 9950 um2 | 76.9% | +0.120 ns |
 | tall, the slot's test design (not in a slot) | 1x | `tt_um_pettit_tall_test` | this repository, `tall/harden/runs/t6` (2026-12-30): a loopback and a counter on all 39 pins, the design that proved the integration and each change of the slot (`make -C harden ... TALL=tt_um_pettit_tall_test` puts it back) | 1804 um2 | 13.9% | +0.138 ns |
-| proj2 (lower right) | 00 | `tt_um_pettit_micro_maze_7t` | ttihp27a-um-pettit-micro-maze-7t, `harden/runs/t1` (2026-12-30: the ttgf26e Micro Maze in the 7T cells, AREA 0, density 80, 20 ns; 287 cells, router 94 83 60 0, setup +11.4 ns; the micro tile check OK, precheck passed, gate level from two seeds) | 2506 um2 | 50.3% | +0.119 ns |
+| proj2 (lower right) | 00 | `tt_um_pettit_micro_maze_7t` | ttihp27a-um-pettit-micro-maze-7t, `harden/runs/t2` (2026-12-30: the ttgf26e Micro Maze in the 7T cells with a 16-bit block LFSR and a second mixing round, AREA 0, density 80, 20 ns; 417 cells, router 111 94 68 0, setup +10.6 ns; the micro tile check OK, precheck passed, gate level from two seeds; t1 was the gf180 design as it was, 287 cells, 50.3%) | 3750 um2 | 75.3% | +0.133 ns |
 | proj4 (upper right) | 01 | `tt_um_pettit_microcpu_7t` | ttihp27a-um-pettit-microcpu-7t ea881fb, `harden/runs/t4` | 3316 um2 | 66.6% | +0.042 ns |
 
 `rtl/` holds the tiles' RTL as copied from their repositories at those commits, for

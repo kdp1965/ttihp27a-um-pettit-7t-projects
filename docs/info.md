@@ -25,7 +25,7 @@ clock and are held in reset.
 | Select | Slot | Tile | What it is |
 | :----- | :---------- | :---------------------- | :------------------------------------------------ |
 | 1x | left, 1x2 | `tt_um_pettit_ttlc_7t` | the TTLC-lite: an MC14500B one-bit controller fetching its program from the QSPI Pmod's flash on `uio[5:0]`, one 74HC595 / 74HC165 chain (16 outputs, 16 inputs) on `uo[2:0]` / `ui[0]`, the ui pins as direct inputs, eight direct flops (five of them on `uo[7:3]`), 32 storage bits ([ttihp27a-um-pettit-ttlc-7t](https://github.com/kdp1965/ttihp27a-um-pettit-ttlc-7t)) |
-| 00 | lower right | `tt_um_pettit_micro_maze_7t` | the Micro Maze: an endless 10 PRINT maze scrolling across a 640 x 480 VGA display, the Tiny VGA Pmod's pinout on `uo` ([ttihp27a-um-pettit-micro-maze-7t](https://github.com/kdp1965/ttihp27a-um-pettit-micro-maze-7t), the ttgf26e design in the 7T cells) |
+| 00 | lower right | `tt_um_pettit_micro_maze_7t` | the Micro Maze: an endless 10 PRINT maze scrolling across a 640 x 480 VGA display, the Tiny VGA Pmod's pinout on `uo`, each 800-pixel block of the strip named by a 16-bit LFSR so it repeats after ten days ([ttihp27a-um-pettit-micro-maze-7t](https://github.com/kdp1965/ttihp27a-um-pettit-micro-maze-7t), the ttgf26e design in the 7T cells, mixed harder) |
 | 01 | upper right | `tt_um_pettit_microcpu_7t` | the 4-bit MicroCPU, its program fed by the host a word at a time ([ttihp27a-um-pettit-microcpu-7t](https://github.com/kdp1965/ttihp27a-um-pettit-microcpu-7t)) |
 
 ![the assembled tile: the TTLC-lite on the 1x2 tile on the left, the Micro Maze lower right, the MicroCPU upper right, the container's mux in the strip above and the spine between](layout.png)

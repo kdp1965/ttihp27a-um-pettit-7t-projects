@@ -23,7 +23,7 @@ the 1x2 slot and the Micro ADPCM decoder in both micro slots, in the PDK's cells
 | select (`uio_in[7:6]`) | slot | tile | repository |
 |---|---|---|---|
 | 1x | tall (left, 96.48 x 141.12 um) | `tt_um_pettit_ttlc_7t`: the TTLC-lite, an MC14500B controller fetching its program from the QSPI Pmod's flash on `uio[5:0]`, a 74HC595 / 74HC165 chain on `uo[2:0]` / `ui[0]`, direct inputs on `ui`, direct outputs on `uo[7:3]` | [ttihp27a-um-pettit-ttlc-7t](https://github.com/kdp1965/ttihp27a-um-pettit-ttlc-7t); `tall/` here is the slot's test design |
-| 00 | proj2 (lower right) | `tt_um_pettit_micro_maze_7t`: the Micro Maze, an endless 10 PRINT maze scrolling across a 640 x 480 VGA display (the Tiny VGA Pmod's pinout on `uo`, 25.175 MHz) | ttihp27a-um-pettit-micro-maze-7t |
+| 00 | proj2 (lower right) | `tt_um_pettit_micro_maze_7t`: the Micro Maze, an endless 10 PRINT maze scrolling across a 640 x 480 VGA display (the Tiny VGA Pmod's pinout on `uo`, 25.175 MHz), a 16-bit LFSR naming each 800-pixel block of it | ttihp27a-um-pettit-micro-maze-7t |
 | 01 | proj4 (upper right) | `tt_um_pettit_microcpu_7t`: the 4-bit MicroCPU, its program fed by the host a word at a time | ttihp27a-um-pettit-microcpu-7t |
 
 The uADPCM player, the other 1x2 design

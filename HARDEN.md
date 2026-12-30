@@ -375,3 +375,16 @@ no clock NDR, slew margin 35%). RTL bench 2,533,000 clocks against the model, 0 
   LVS match, precheck passed, gate-level bench 6/6 from seeds 1 and 2 (the maze's 860,000
   clocks 0 mismatches). `docs/layout.png` redrawn from the assembly. Not promoted:
   `local_build/` is still c7 with l8 and the Micro ADPCM's port.
+
+- **The maze's t2** (2026-12-30, Ken: "a longer lfsr for more randomness"): a 16-bit block
+  LFSR (the 800-pixel picture scrolls through every 799 frames; the next block grows in from
+  the right with the LFSR's next state, no seam; the strip repeats after ten days) and a
+  second mixing round in the hash (the gf180 hash was quadratic in the place: cells four
+  rows apart agreed 70% of the time). 417 cells, 3750 um2, 75.3% of the core (t1: 287,
+  50.3%), router 111 94 68 0, hold +0.133, every signoff count 0; the micro tile check OK,
+  precheck passed, gate level from two seeds; the maze repository's HARDEN.md has the
+  search. Installed here in place of t1; `test/maze.py` is the new model (the slot test
+  passes unchanged: the block step is 336 million clocks away, tested at RTL in the maze's
+  own bench). The chain on c8 (`harden/chain-c8-maze-t2.log`): the three checks OK,
+  assembled, LVS match, precheck passed, gate level 6/6 from seeds 1 and 2 (the maze's
+  860,000 clocks 0 mismatches); `docs/layout.png` redrawn. Not promoted.
