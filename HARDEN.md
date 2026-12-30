@@ -95,8 +95,10 @@ Moved on 2026-12-30 to its own repository,
 host mode, the ABC area script and its reproducibility, the stripes-at-the-edge verdict, the
 IR drop, p10 = the macro). The design was `player/` here, the module
 `tt_um_pettit_adpcm_player`; it is `tt_um_pettit_adpcm_player_7t` there and will be re-hardened under that name for
-`macros/`. The run directories p1 to p11 stay in this checkout's `tall/harden/runs/`
-(gitignored). Ken's decision of 2026-12-30: this tile holds the player in the 1x2 slot and
+`macros/`. Its run directories (ps1, ps2, p1 to p11, the `s_` synthesis trials) and their
+logs moved with it on 2026-12-30, from this checkout's `tall/harden/` to that repository's
+`harden/` (gitignored there too); `tall/harden/runs/` keeps t1 to t5. Ken's decision of
+2026-12-30: this tile holds the player in the 1x2 slot and
 the Micro ADPCM in both micro slots, in the PDK's cells (ttihp27a-um-pettit-adpcm) and in the
 7T library (ttihp27a-um-pettit-adpcm-7t); a second tile of the same container holds the
 TTLC-lite, the MicroCPU's 7T port and a third 7T experiment.
@@ -191,8 +193,9 @@ HARDEN.md holds the section verbatim: the sizing of a TTLC for this tile, the ru
 and l4's resume, the buffered-router-log lesson, the gate-level X lesson and `init_flops`,
 the FPGA breakout with the PIO chain emulator and the CS-before-SCK finding). The design was
 `ttlc/` here, the module `tt_um_pettit_ttlc_lite`; it is `tt_um_pettit_ttlc_7t` there, the 1x2
-design of the second 7T projects tile. The run directories l1 to l7 and s16 stay in this
-checkout's `tall/harden/runs/` (gitignored).
+design of the second 7T projects tile. Its run directories (l1 to l7, s16) and their logs
+moved with it on 2026-12-30, from this checkout's `tall/harden/` to that repository's
+`harden/` (gitignored there too).
 
 ## What is left to Ken
 
