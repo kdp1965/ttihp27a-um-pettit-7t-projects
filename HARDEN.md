@@ -436,10 +436,49 @@ one core at 99%). The player routed at 82-85% Metal2 with 74-75% of the core pla
 TTLC-lite asks 96% at 77%: it wires more per cell. The likely reasons are the bit-addressed
 I/O map (seven address bits fanning out to some 50 write enables and a 90-leg read mux),
 the two 16-bit buses between the map and the scanner, and the tall tile's shape (pins on
-the top and the right, rows 195 sites wide). Levers not yet pulled: storage 32 -> 16,
-a 12-bit PC, a two-level decode of the map, density draws. Ken's instruction for the
-night: if l2 has not converged by 02:00, kill it, drop the five output flops (back to
-uo[7:3] = sto[4:0]), harden that.
+the top and the right, rows 195 sites wide). Ken's instruction for the night: if l2 has
+not converged by 02:00, kill it, drop the five output flops (back to uo[7:3] = sto[4:0]),
+harden that.
+
+**l2 converged** (01:21): the empty log was OpenROAD's block-buffered output, not a
+stalled router; the trail came out whole when the step ended: 1352 2411 2329 1431 1255
+1158 994 943 910 709 585 544 436 407 369 307 283 803 350 229 193 141 105 105 95 221 191
+130 88 86 86 83 72 176 131 99 65 65 58 56 56 56 56 19 19 15 15 8 8 8 8 8 8 2 1 1 0, 57
+iterations in an hour (p10's took 7). Clean: route/magic/LVS/antenna 0, hold +0.114,
+setup +4.13 at 20 ns, 18 slew pins at the slow corner (worst 0.89 ns on a 0.8 limit),
+check-tall OK; 9706 um2 = 76.7%, wire 26293 um (p10: 20218 at 74.6%: the TTLC wires 30%
+more per cell). l1 was most likely converging too when it was killed at 28 minutes.
+
+| run | RTL | synth | placed | GRT Metal2 / overflow | router | wire | slews | result |
+|---|---|---|---|---|---|---|---|---|
+| l1 | 2-deep, aliases | 8871 | 79.7% | 96.0% / 75 | killed at 28 min (buffered log) | | | |
+| l2 | 1-deep, five flops 0x60 | 8505 | 76.7% | 96.4% / 108 | 57 iterations | 26293 | 18 slow | CLEAN, check OK |
+| l3 | 1-deep, aliases, CS fix | 8263 | 75.3% | 87.4% / 8 | 15 iterations | 22713 | 0 | CLEAN, check OK |
+| s16 | l3 with STORAGE=16, to GRT | 7557 | 71.6% | 80.4% / 0 | | | | a sizing draw |
+| l4 | l2 + the CS fix (= the design) | | | | | | | running |
+
+l3 (started 01:12, before 02:00, since it did not touch l2) is the fallback Ken asked
+for plus the CS fix below: it routed in 15 iterations with no slew violation, hold
++0.114, setup +4.35. The five output flops cost 9 percentage points of Metal2 at global
+routing and 40 router iterations; the 16-storage draw shows the map's size is the other
+lever (80% Metal2, the player's regime). The design stays the five-flop one (Ken's
+choice, l2's route proves it closes); `DIRECT_FLOPS=0` and `STORAGE=16` remain as
+parameters for sizing (SYNTH_PARAMETERS in an overlay, `make DIRECT=0` in the bench).
+
+**Gate level, l3** (`make gl RUN=runs/l3 DESIGN=../../ttlc DIRECT=0`): 3/3 from three
+power-up states (GL_INIT_SEED 1, 2 and 0 = all zeros). It failed first, every test, with
+the flash seeing X on SD0: `ttlc/test/census.py` (the first-X census: every net of the
+flattened netlist still X after reset, by name) showed `i_fetch.cnt[3]` X two cycles after
+the reset although the RTL resets it. The netlist computes that bit's next state as
+`cnt3 ? !B : A` with A = 0 and B = 1 under reset - zero for either real value of cnt3,
+X forever for the X a simulated flop powers up with, and the X spread through the
+counter into the command bits. The bench now deposits a pseudo-random value into every
+flop of the netlist at time 0 (`init_flops` in test.py, through the 7T models' `reg Q`),
+lets the inputs and the values settle a nanosecond before the first clock edge (an edge
+in the same timestep as the first input values samples X too), and the flash model
+ignores the power-up instant in its CS-setup check. The player's GL run passed without
+any of this by the luck of its logic's shape; the pattern is the 7T library's for any
+design with a counter.
 
 ### The TTLC-lite on the FPGA breakout (2026-12-30, 01:10)
 
@@ -460,10 +499,16 @@ CS fell at the same clock edge as the first SCK rose; the W25Q128 wants CS low 5
 before it (tSLCH) and missed the command. Fixed in `ttlc_sfetch.v` (S_CMD toggles SCK
 only once CS is low: one clock more a transaction), and the flash model now counts SCK
 edges that coincide with CS falling (`nsetup`, asserted 0 by the bench): the l1/l2 RTL
-has the fault; l3 will not. With the fix: 11 patterns, the run pin, PASS at 16 and at
-24 MHz; 2000 scans in 58 ms at 24 MHz = 29 us a pass of the 36-word program (three
-flash transactions and one 16-bit scan a pass). The Pmod's flash holds `io_test.bin`
-now (the player's `songs/playme_32.bin` is restorable with `board_flash.py`).
+has the fault; l3 and l4 do not. With the fix: 11 patterns, the run pin, PASS at 16 and
+at 24 MHz; 2000 scans in 58 ms at 24 MHz = 29 us a pass of the 36-word program (three
+flash transactions and one 16-bit scan a pass). The l3 variant (`DIRECT_FLOPS=0`, its own
+program `io_test_alias.asm`) passed the same test on the board at 24 MHz, then the
+five-flop design again (l4's RTL). The Pmod's flash holds `io_test.bin` now (the
+player's `songs/playme_32.bin` is restorable with `board_flash.py`); the demo board's
+2 MB filesystem was full - a copy that fails for space leaves a truncated bitstream, so
+the player's bitstream was removed from `/bitstreams` (identical to
+`player/fpga/build/tt_um_pettit_adpcm_player.bin`, sha256 checked; `make -C player/fpga
+upload` puts it back) and every upload is hash-checked since.
 
 ## What is left to Ken
 
