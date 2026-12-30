@@ -180,6 +180,70 @@ in the slot: `TALL_MACRO`, else `local_build/BUILD.json`).
   `SYNTH_ABC_STRATEGY_SCRIPT` in place of the generated AREA 0 script: 7944 um2, 5.6%
   less than AREA 0 on the same RTL and below p5's netlist. The deep synthesis runs for its
   60 s budget. Overlay `tall/harden/abc_trial.json`.
+- **p8** (p7's RTL, p1's recipe + the ABC script overlay): clean in every metric. 976
+  cells, 9291 um2 = 73.4% (below p5's 74.7% with the host mode in), hold +0.047 fast /
+  +0.102 typical / +0.121 slow, setup +5.39 ns at 20 ns (p5 +10.89: the area script's
+  netlist is slower, with room to spare), 22533 um of wire, global routing Metal2 86.1%
+  with 18 overflowed g-cells, the router 868 → 0 in 36 iterations. `check-tall` OK. The
+  gate-level bench 6/7: `test_host` timed out waiting for the header after the host mode,
+  a START artifact (the bench shortens the start-up delay to 255 clocks at RTL only; at
+  gate level the exit from the host mode counted the frozen remainder of the pace counter
+  and then the full 65536-clock delay, twice the budget). The RTL now clears the pace
+  counter at the exit so the start-over is exactly a reset's; p9 is that.
+- **p9** (the pace counter cleared at the host-mode exit, p8's recipe = p1's + the ABC
+  script overlay): clean in every metric. 961 cells, 9428 um2 = 74.5%, hold +0.051 fast /
+  +0.106 typical / +0.129 slow, setup +8.92 ns at 20 ns, 20343 um of wire (p5: 22254),
+  global routing Metal2 82.5% with no overflowed g-cell (p5: 86.5%, one), the router
+  594 → 0 in 9 iterations (p5: 14). Synthesized 8066 um2 (a different netlist from p8's
+  7944: the clear on 16 flops). The ABC script's smaller netlist bought back the host
+  mode's area and then some: p9 is lighter on the tile than p5 without it. `check-tall`
+  OK, the gate-level bench 7/7; its views are the ones in `macros/` now, and the script is
+  the player's recipe (`player/src/abc_area.abc`, `SYNTH_ABC_STRATEGY_SCRIPT`; p9 ran it
+  as the identical overlay). Caveat: `&deepsyn -T 60` is bounded by wall-clock time, so a
+  re-run on another machine may map a slightly different netlist; the views are what they
+  are. The chain with it on the c7 container: `check` OK for the three tiles, `assemble`,
+  LVS "Circuits match uniquely", the precheck passed, the assembled tile's gate-level bench
+  9/11 (2 skipped; `test_player_host` among the passes). `docs/player_layout.png` is p9.
+  Still NOT promoted.
+
+## Multi-bit flops: OpenROAD's cluster_flops with stub cells (2026-12-29)
+
+Ken asked whether the flow could use 2-bit and 4-bit flops if Michael added them to the 7T
+library (a library-wide saving, not the player's). Yosys maps flops one bit at a time, but
+the OpenROAD in the shell (lln-26.4.post5) has `cluster_flops` (gpl's MBFF: capacitated
+k-means + min-cost flow over the placed flops, an ILP picking the tray sizes), and
+LibreLane 3.1 has no step for it, so it would be one custom OpenROAD step between global
+and detailed placement. Tried before any cell exists, with STUBS: `tall/harden/mbff/`
+(`mbff_stub.py` writes `sg13cmos5l7t_dfxtp2_1/4_1` and `dfrtp2_1/4_1` into a copy of the
+typ liberty and a LEF; `odb2def.tcl` + `mbff_try.tcl` run the clustering on a LibreLane
+run's global-placement DEF, legalize, estimate timing and route globally).
+
+What `mbff.cpp` wants of a tray cell (read from the 26.4 source in the Nix store, since
+GitHub's tree has moved): a sequential cell with N `D` pins and N `Q` (or `QN`) pins in
+`bundle (D) { members (D0, D1); }` / `bundle (Q) { members (Q0, Q1); function : "IQ"; }`,
+one clock, the single-bit cell's clear/preset pins if it has them, and `ff_bank (IQ, IQN,
+N) { clocked_on; next_state; clear; }` matching the single-bit cell's `ff` group in
+structure (the match is on the function expression's shape and pin kinds, not names);
+N a power of two, 2 to 64; nothing else on the cell. The clustering prices a tray against
+the single-bit cell by POWER (leakage + internal energy x activity): the 7T liberty has no
+`leakage_power` groups, and with a zero single-bit power the cost of every tray is infinite
+and nothing banks (the first try). The stubs give the two single-bit flops a nominal 1 nW and
+the trays N x the area factor.
+
+On p8's placement (156 flops: 78 `dfxtp_1`, 78 `dfrtp_1`), stub areas 2 x 87.5% and
+4 x 80% of the single-bit cell, whole sites:
+
+| | banked | trays | design area | setup / hold slack (placement estimate) |
+|---|---|---|---|---|
+| no clustering | 0 | | 8282 um2 | 9.42 / -0.12 ns |
+| `cluster_flops` defaults (tray weight 32) | 106 | 25 x 4-bit, 3 x 2-bit | 7747 um2 (-535, -6.5%) | 9.00 / -0.02 |
+| `-clock_power_weight 2` | 150 | 39 x 4-bit, 1 x 2-bit | 7650 um2 (-632, -7.6%) | 8.91 / +0.05 |
+
+The flops' area went 4073 → 3538 → 3441 um2 (-13% / -16%); the legalizer moved cells up
+to 43 um; a plain global route saw no congestion change (Metal2 36-37% in that setup, not
+LibreLane's numbers). The saving scales with the real cells' widths: at the stubs' factors a
+4-bit tray saves 20% of four flops. Beyond the player this is the same for every 7T design:
+the cells once, the step once, the saving on every flop-heavy block. Not in any recipe.
 
 ## The container
 

@@ -74,8 +74,12 @@ while the design plays what it is fed. The rising edge of `ui[7]` restarts the c
 reset values, so the host can switch without a reset; `ui[2:0]` are code bits then, so
 play/pause, next and previous are off, and the volume stays on `ui[6:5]`. When `ui[7]` drops
 the player starts over as after a reset: the image's header, then track 0 (the image may be
-a new one, and a transaction cut short by the switch is not resumable). It costs about
-200 um2 of the tile (a fourth synchronizer, the muxes in front of the codec, two mode flops).
+a new one, and a transaction cut short by the switch is not resumable). It cost 360 um2 of
+cells with the default synthesis strategy (8054 to 8415 um2: a fourth synchronizer, the
+muxes in front of the codec, the mode flops and the start-over), which tipped the tile's
+Metal2 budget; Ken's ABC area script (`src/abc_area.abc`, now the recipe) brought the whole
+design back to 8066 um2 synthesized and 74.5% of the tile after layout, lighter than before
+the host mode.
 
 ## The tools
 

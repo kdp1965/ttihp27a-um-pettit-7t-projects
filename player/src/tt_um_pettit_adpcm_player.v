@@ -258,6 +258,7 @@ module tt_um_pettit_adpcm_player #(
         state  <= S_START;
         what   <= HDR;
         cnt    <= 6'd0;
+        pace   <= 16'd0;                                              // the start-up delay from zero, not after the frozen remainder
         track  <= 4'd0;
         bad    <= 1'b0;
         paused <= 1'b0;

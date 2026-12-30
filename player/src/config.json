@@ -18,6 +18,8 @@
 
   "//": "AREA 0 as on the micro tile ports.",
   "SYNTH_STRATEGY": "AREA 0",
+  "SYNTH_ABC_STRATEGY_SCRIPT": "dir::abc_area.abc",
+  "//abc": "Ken's ABC area script (strash, &deepsyn 60 s, dch, amap, mfsmap) in place of the generated AREA 0 script: 5.6% less cell area on this design, p9 (SYNTH_STRATEGY has no effect while it is set). &deepsyn is time-bounded, so the netlist is not bit-reproducible across machines",
 
   "//": "CLOCK_PERIOD - Increase this in case you are getting setup time violations.",
   "//": "The value is in nanoseconds, so 20ns == 50MHz.",
