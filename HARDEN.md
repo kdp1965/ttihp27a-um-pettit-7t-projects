@@ -456,7 +456,9 @@ more per cell). l1 was most likely converging too when it was killed at 28 minut
 | l3 | 1-deep, aliases, CS fix | 8263 | 75.3% | 87.4% / 8 | 15 iterations | 22713 | 0 | CLEAN, check OK |
 | s16 | l3 with STORAGE=16, to GRT | 7557 | 71.6% | 80.4% / 0 | | | | a sizing draw |
 | l4 | l2 + the CS fix (= the design) | 8639 | 77.7% | 76.1% total / 64 | 64 iterations, 6 left | 25328 | 0 | FAILED: 6 route DRC, 10 LVS |
-| l5 | l4 at density 81 (a new draw) | | | | | | | running |
+| l5 | l4 at density 81 | 8639 | 82.6% (GPL) | 76.1% / 64 | killed: the placement identical to l4's | | | the density lever is dead here |
+| l6 | l4 with Metal2's GRT adjustment 0.4 -> 0.3 | | | | | | | running |
+| l7 | l4 at density 86 (above the placer's own figure) | | | | | | | running |
 
 l3 (started 01:12, before 02:00, since it did not touch l2) is the fallback Ken asked
 for plus the CS fix below: it routed in 15 iterations with no slew violation, hold
@@ -483,6 +485,15 @@ In parallel, l4's routing was resumed on its own pre-routing state with
 OpenROAD.DetailedRouting`, log `harden-l4-resume.log`): the router restarts from
 iteration 0 with the same placement, so its first 64 iterations repeat l4's and the
 question is whether 56 more close the last six.
+
+l5 was no draw at all: with the placer's own figure (GPL "Utilization" 82.6%) above the
+target, 80 and 81 give the same placement to the last digit (synthesis, placement and
+global routing identical to l4's), the lesson of the full tile's forty runs repeated;
+killed at its router. The levers that do change something on the same netlist: Metal2's
+global-routing reserve (`GRT_LAYER_ADJUSTMENTS` has Metal2 at 0.4, the rest 0.3: l6 puts
+it at 0.3, `grt_m2_30.json`: the global router may use 17% more Metal2 and lay the guides
+differently) and a density target above the placer's figure (l7, 86, `density86.json`:
+the placer then has a real target and clusters more).
 
 **Gate level, l3** (`make gl RUN=runs/l3 DESIGN=../../ttlc DIRECT=0`): 3/3 from three
 power-up states (GL_INIT_SEED 1, 2 and 0 = all zeros). It failed first, every test, with
