@@ -458,7 +458,7 @@ more per cell). l1 was most likely converging too when it was killed at 28 minut
 | l4 | l2 + the CS fix (= the design) | 8639 | 77.7% | 76.1% total / 64 | 64 iterations, 6 left | 25328 | 0 | FAILED: 6 route DRC, 10 LVS |
 | l4 resumed | the same placement, `DRT_OPT_ITERS` 120 | 8639 | 77.7% | same | 4 -> 0 at the end (~108 in all) | 25434 | 0 | CLEAN, check OK, GL 3/3 |
 | l5 | l4 at density 81 | 8639 | 82.6% (GPL) | 76.1% / 64 | killed: the placement identical to l4's | | | the density lever is dead here |
-| l6 | l4 with Metal2's GRT adjustment 0.4 -> 0.3 | | | | | | | running |
+| l6 | l4 with Metal2's GRT adjustment 0.4 -> 0.3 | 8639 | 77.8% | 69.8% total / 0 (Metal2 84.9% of a 19% larger capacity) | 54 iterations | 25948 | 0 | CLEAN, check OK, GL 3/3 |
 | l7 | l4 at density 86 (above the placer's own figure) | 8639 | 77.9% | 96.2% / 54 | 38 iterations | 25902 | 0 | CLEAN, check OK, GL 3/3 |
 
 l3 (started 01:12, before 02:00, since it did not touch l2) is the fallback Ken asked
@@ -518,6 +518,15 @@ is Ken's.
 the recipe should carry `DRT_OPT_ITERS` 120 for this design (the late iterations cost
 12 minutes each, the run two hours). l7 (38 iterations, 64 allowed) stays the reference
 run. `runs/l4/final` now holds the resumed, clean views.
+
+**l6 closed as well** (04:10): Metal2's reserve at 0.3 gave the global router 0 overflow
+on l4's placement and the detailed router a 54-iteration trail (1612 ... 5 4 4 4 4 4 2
+(x16) 1 1 0): clean, no slew violation, hold +0.108, setup +4.24, check-tall OK,
+gate-level 3/3. So the five-flop TTLC-lite is clean on three runs (l7 in 38 iterations,
+l6 in 54, l4 resumed in ~108) plus l2 without the CS gate; the open question of the night
+is answered: it is the tile's routability limit and the router's iteration budget, not a
+design that cannot route. l7 is the reference; the recipe for this design should carry
+`DRT_OPT_ITERS` 120 and may carry Metal2 at 0.3.
 
 **Gate level, l3** (`make gl RUN=runs/l3 DESIGN=../../ttlc DIRECT=0`): 3/3 from three
 power-up states (GL_INIT_SEED 1, 2 and 0 = all zeros). It failed first, every test, with
