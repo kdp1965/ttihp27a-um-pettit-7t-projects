@@ -49,6 +49,6 @@ ttlc/test/results.xml
 ttlc/test/*.fst
 ttlc/test/*.vcd
 ttlc/test/gate_level_netlist.v
-ttlc/test/io_test.bin
-ttlc/test/io_test.lst
+ttlc/test/io_test*.bin
+ttlc/test/io_test*.lst
 ttlc/fpga/build/
