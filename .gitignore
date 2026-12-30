@@ -11,12 +11,18 @@ tall/harden/config_merged.json
 tall/harden/tt_block_tall_pgvdd_7t.def
 tall/harden/chk/
 tall/harden/*.log
+tall/harden/*.out
 tall/harden/*.done
 tall/test/sim_build/
 tall/test/results.xml
 tall/test/*.fst
 tall/test/*.vcd
 tall/test/gate_level_netlist.v
+player/test/sim_build/
+player/test/results.xml
+player/test/*.fst
+player/test/*.vcd
+player/test/gate_level_netlist.v
 # the PDK overlay (make -C harden pdk)
 pdk/
 # the bench

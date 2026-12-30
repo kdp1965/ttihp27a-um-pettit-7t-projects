@@ -15,7 +15,7 @@ working designs on the library, not comparisons (the comparison tile is
 
 | select (`uio_in[7:6]`) | slot | tile | repository |
 |---|---|---|---|
-| 3 | tall (left, 96.48 x 138.18 um) | `tt_um_pettit_tall_test`: a loopback and a counter on all 36 pins, there to prove the integration; the real design is to come | `tall/` here |
+| 3 | tall (left, 96.48 x 138.18 um) | `tt_um_pettit_tall_test`: a loopback and a counter on all 36 pins, there to prove the integration; the candidates for the slot are being built, the first (`player/`, a uADPCM audio player from the QSPI Pmod's flash) hardened and proven in the container | `tall/`, `player/` here |
 | 0 | proj2 (lower right) | `tt_um_pettit_adpcm_7t`: the Micro ADPCM decoder with a 1 MHz PWM output | ttihp27a-um-pettit-adpcm-7t |
 | 1 | proj4 (upper right) | `tt_um_pettit_microcpu_7t`: the 4-bit MicroCPU | ttihp27a-um-pettit-microcpu-7t |
 | 2 | (none) | `uo_out` reads 0 | |
@@ -74,15 +74,19 @@ synthesizes (the mux), and the tiles take the black boxes' place in the assembly
 
 - `src/` the container's RTL and its LibreLane configuration (the shuttle's); `info.yaml`,
   `docs/info.md` the datasheet
-- `tall/` the 1x2 micro tile: `src/` (the design, its configuration and SDC), `harden/`
-  (the template, configure, Makefile, `runs/` gitignored), `test/` (its bench, RTL and
+- `tall/` the 1x2 micro tile: `src/` (the test design, its configuration and SDC),
+  `harden/` (the template, configure, the Makefile that hardens any design directory on
+  the tile: `DESIGN=`; `runs/` gitignored), `test/` (the test design's bench, RTL and
   gate level)
+- `player/` the first candidate design for the 1x2 tile, a uADPCM audio player from the
+  QSPI Pmod's flash: `src/`, `test/` (its bench and the flash model), `tools/` (the flash
+  image), its README
 - `macros/` the three tiles' views and their provenance; `macros/rtl/` the two micro
   tiles' RTL for reference
 - `harden/` `flow.py` (LibreLane's flow with the cut-rows step replaced by `odb_cut_rows.py`,
   which cuts by overlap alone, and the tap step dropped), `tall_container.py` (the container), `build.py` (prepare, check, collect,
-  assemble, lvs, promote), the Makefile, `build/` (gitignored: the container's runs and
-  views), `out/` (the assembled tile)
+  assemble, lvs, promote; `TALL=` names the design in the 1x2 slot), the Makefile, `build/`
+  (gitignored: the container's runs and views), `out/` (the assembled tile)
 - `local_build/` the published tile: `gds/`, `lef/`, `nl/` (the netlist the gds workflow
   submits and the gate-level test compiles), `pnl/` (the powered one, for LVS)
 - `test/` the gate-level bench of the assembled tile

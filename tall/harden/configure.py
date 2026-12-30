@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""configure.py [--overlay=FILE] - the LibreLane configuration for a harden of the 1x2
-micro tile, built the way tt-support-tools' librelane_user_config does it for a micro tile:
-../src/config.json, then the tile's die, floorplan template and power grid (tech.py's
+"""configure.py [--design=DIR] [--overlay=FILE] - the LibreLane configuration for a harden
+of a design on the 1x2 micro tile (DIR: its info.yaml, src/config.json and src/*.v; the
+test design in .. by default, ../../player for the player), built the way tt-support-tools'
+librelane_user_config does it for a micro tile:
+DIR/src/config.json, then the tile's die, floorplan template and power grid (tech.py's
 IHPCmos5lTech micro configuration, copied below, with the stripe pitch and offset for this
 tile's size and rows), then recipe.json (this project's own variables, each with a "//"
 saying why) if there is one, then the overlay (one trial's change), last wins.  Writes
@@ -60,15 +62,18 @@ def load_json(path):
 
 
 def main():
-    info = yaml.safe_load(open(os.path.join(ROOT, "info.yaml")))["project"]
+    design = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--design=")), ROOT)
+    design = design if os.path.isabs(design) else os.path.abspath(os.path.join(HERE, design))
+    src = os.path.join(design, "src")
+    info = yaml.safe_load(open(os.path.join(design, "info.yaml")))["project"]
     tiles = info["tiles"]
-    cfg = load_json(os.path.join(ROOT, "src", "config.json"))
+    cfg = load_json(os.path.join(src, "config.json"))
     for k, v in cfg.items():
         if isinstance(v, str) and v.startswith("dir::"):
-            cfg[k] = "dir::../src/" + v[5:]
+            cfg[k] = os.path.join(src, v[5:])
     cfg.update({
         "DESIGN_NAME": info["top_module"],
-        "VERILOG_FILES": ["dir::../src/" + s for s in info["source_files"]],
+        "VERILOG_FILES": [os.path.join(src, s) for s in info["source_files"]],
         "DIE_AREA": TILE_SIZES[tiles],
         "FP_DEF_TEMPLATE": "dir::tt_block_%s_pgvdd_7t.def" % tiles,
         "VDD_PIN": "VPWR",
@@ -93,8 +98,8 @@ def main():
     out = os.path.join(HERE, "config_merged.json")
     with open(out, "w", encoding="utf8") as f:
         json.dump(cfg, f, indent=2)
-    print("%s: %s tile %s (%d rows of %d CoreSite7T sites)%s" % (
-        out, info["top_module"], tiles, rows, sites, ", overlay %s" % overlay if overlay else ""))
+    print("%s: %s of %s, tile %s (%d rows of %d CoreSite7T sites)%s" % (
+        out, info["top_module"], design, tiles, rows, sites, ", overlay %s" % overlay if overlay else ""))
 
 
 if __name__ == "__main__":

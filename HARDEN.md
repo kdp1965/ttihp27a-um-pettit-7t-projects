@@ -82,6 +82,47 @@ Metal2 pairs at 3.84/5.76 and 90.72/92.64 (2.72 to 138.40: the top rail is centr
 tile's top edge); the slot's gate and the bench pass. Its views are
 `macros/tt_um_pettit_tall_test.*`.
 
+## The second design for the 1x2 micro tile: the uADPCM player, run p1 (2026-12-29)
+
+`player/` (its README): uADPCM tracks from the QSPI Pmod's flash, read with Fast Read Quad
+Output at the sample rate so that every SCK brings one code straight to the Micro ADPCM's
+decoder (`uadpcm_dec.v`, the codec as a module with a restart, a volume and a mute); a
+header, a table of 16 entries and the tracks ended by a reserved byte (0x88, which the
+tool's encoder never writes); play/pause, next, previous, repeat, four volumes; the PWM on
+`uo[7]`. The first of the candidate designs (Ken: "I will likely build 2 or 3 different
+ones and then decide"); `make -C tall/harden harden DESIGN=../../player` hardens it,
+`make -C harden check assemble lvs precheck gl TALL=tt_um_pettit_adpcm_player` puts it in
+the container (the Makefiles and `build.py` took the design and the tall macro as
+parameters for this, the assembled tile's bench skips the tests of the design that is not
+in the slot: `TALL_MACRO`, else `local_build/BUILD.json`).
+
+- **ps1** (synthesis only, the first streamer): 12238 um2, 97% of the 12658 um2 core: 190
+  flops with reset at 29.6 um2 each (the 7T `dfrtp_1`; `dfxtp_1` is 22.6) and 950 gates,
+  most of them the load muxes of a 32-bit command/address shift register loaded a nibble
+  at a time, a 25-bit code counter and a 16-bit comparator for SCK's half period.
+- **ps2** (synthesis only, the streamer restructured): 8054 um2, 64%, 151 flops (73 with
+  reset, 78 without: the address, the half period, the code and the codec's shift
+  registers, all loaded before use), 597 gates. One 16-bit down-counter for every delay
+  (the start-up wrap from 0, the clk/4 command bits, the SCK halves loaded straight from
+  the entry's "half period less one", the 2-clock gap steps); one 6-bit counter for the
+  command's bit, the read's nibble and the gap's step; the address register shifts the
+  command out by one bit and the next transaction's address in by one nibble (the entry's
+  from the flash, the entry's own address as constants during the CS gap, zeros during the
+  start-up); the track's end is the byte 0x88 in the data instead of a length counter.
+- **p1** (the harden of ps2's RTL, the tile's recipe as t4): clean. 988 cells, 75.0% of
+  the core after buffers and the clock tree (45 buf_1, 14 buf_2, 64 buf_4, 4 buf_8), every
+  signoff metric 0, hold +0.043 ns fast / +0.094 typical / +0.111 slow, setup +12.19 ns at
+  20 ns (slow), 22266 um of wire, global routing Metal2 85.8% / Metal3 56.8% with no
+  overflow; the detailed router 912 → 0 in 27 iterations. `check-tall` OK (the pins and the
+  nine straps where the container expects them), the gate-level bench 6/6 with the
+  library's models (65536 start-up clocks a test). `docs/player_layout.png` is the tile.
+  The views are in `macros/`; the chain with it in the slot on the c7 container: `check`
+  OK for all three tiles, `assemble`, LVS "Circuits match uniquely", the precheck passed,
+  the assembled tile's gate-level bench 8/8 (the five player tests, the ADPCM, the
+  MicroCPU, the selection; the two tall test-design tests skipped). NOT promoted:
+  `local_build/` stays the c7 assembly with the test design until Ken chooses the slot's
+  design.
+
 ## The container
 
 - **c1**: the shuttle's container configuration with the three slots. Every step through
@@ -157,8 +198,9 @@ tile's top edge); the slot's gate and the bench pass. Its views are
 
 ## What is left to Ken
 
-The tall tile's real design (the test design holds the slot: a QSPI-flash ADPCM player, the
-MicroCPU with its program in flash, or both are the candidates), the repository on GitHub,
+The tall tile's real design (the test design holds the slot; the uADPCM player is built,
+hardened and proven in the container, above; the MicroCPU with its program in flash and
+others are still to be built, then the choice), the repository on GitHub,
 whether the extra 10.08 um of width stays (the spine is 16.8 um; its Metal2 ran at 70% in
 c7, nothing failed), and whether the tile's left and bottom margins go too (the 1x1 tile's
 own edges: the shuttle's template keeps them; about 675 um2 more).

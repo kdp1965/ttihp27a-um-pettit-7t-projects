@@ -34,9 +34,10 @@ mc = tc.mc
 
 PDK = tc.PDK
 TOP = tc.container_name()
-# The tiles by slot: macros/<macro>.{gds,lef,nl.v,pnl.v}
+# The tiles by slot: macros/<macro>.{gds,lef,nl.v,pnl.v}; the tall slot's is TALL_MACRO in
+# the environment (the Makefile's TALL=), a candidate design for the 1x2 micro tile
 SLOTS = {
-    "tall": "tt_um_pettit_tall_test",      # uio_in[7:6] = 3, the 1x2 micro tile
+    "tall": os.environ.get("TALL_MACRO", "tt_um_pettit_tall_test"),   # uio_in[7:6] = 3, the 1x2 micro tile
     "proj2": "tt_um_pettit_adpcm_7t",      # 0, lower right
     "proj4": "tt_um_pettit_microcpu_7t",   # 1, upper right
 }

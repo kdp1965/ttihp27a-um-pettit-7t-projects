@@ -1,0 +1,14 @@
+# The player's project description, read by tall/harden/configure.py --design=../player
+# (the tile size "tall" is this repository's 1x2 micro tile; the tile is submitted inside
+# the container, ../info.yaml)
+project:
+  title:        "uADPCM audio player from the QSPI Pmod's flash"
+  author:       "Ken Pettit"
+  description:  "Plays uADPCM tracks from the flash of the Tiny Tapeout QSPI Pmod on the audio Pmod, a code per SCK"
+  language:     "Verilog"
+  clock_hz:     50000000
+  tiles: "tall"
+  top_module:  "tt_um_pettit_adpcm_player"
+  source_files:
+    - "tt_um_pettit_adpcm_player.v"
+    - "uadpcm_dec.v"

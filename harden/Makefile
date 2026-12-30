@@ -6,6 +6,8 @@
 #                            7T cells' SPICE and Verilog models: LVS and the gate-level bench)
 #   make prepare             build/: the container's configuration with the two placeholders (wipes build/)
 #   make check               the three tiles of ../macros against their slots (pins, straps, power labels)
+#                            (TALL=<macro> names the 1x2 tile's design for check, assemble and lvs:
+#                            tt_um_pettit_tall_test by default, tt_um_pettit_adpcm_player the player)
 #   make container TAG=c1    LibreLane on the container (three placeholder slots), the PDK's cells
 #   make collect             the run checked, build/ihp-sg13cmos5l/views/ written
 #   make assemble            out/: the container with the three tiles of ../macros in the slots
@@ -24,6 +26,7 @@ PDK = ihp-sg13cmos5l
 SCL = sg13cmos5l_stdcell
 OVERLAY_PDK = $(abspath ../pdk)
 TOP = tt_um_pettit_7t_projects
+TALL ?= tt_um_pettit_tall_test
 PYTHON ?= python3
 TAG ?= $(shell date +%Y%m%d-%H%M%S)
 TO ?=
@@ -38,7 +41,7 @@ endif
 
 TT_VENV ?= $(HOME)/projects/tiny_tapeout/ttihp27a/ttihp27a-um-pettit-flying-prisms/.venv-tt
 TT_PDK_ROOT = $(or $(shell ls -d $(PDK_ROOT)/ciel/ihp-sg13/versions/*/ 2>/dev/null | head -1),$(PDK_ROOT))
-TT_ENV = export PDK_ROOT=$(TT_PDK_ROOT) PDK=$(PDK) PATH=\$$PATH:$(TT_VENV)/bin GIT_PYTHON_REFRESH=quiet;
+TT_ENV = export PDK_ROOT=$(TT_PDK_ROOT) PDK=$(PDK) PATH=\$$PATH:$(TT_VENV)/bin GIT_PYTHON_REFRESH=quiet TALL_MACRO=$(TALL);
 # the tools import gitpython, which needs a git the x86 venv can run: the nix shell's (NIX_RUN)
 build = $(NIX_RUN) "$(TT_ENV) $(TT_VENV)/bin/python build.py $(1)"
 
@@ -94,8 +97,10 @@ precheck:
 
 # The gate-level bench on the assembled netlist, with both libraries' Verilog models (the overlay)
 COCOTB ?= $(HOME)/venvs/cocotb/bin
+# (the tall slot's design is the assembled one, out/BUILD.json's)
+TALL_ASSEMBLED = $(shell $(PYTHON) -c "import json; print(json.load(open('out/BUILD.json'))['slots']['tall']['macro'])" 2>/dev/null)
 gl: $(OVERLAY_OK)
 	cp out/$(TOP).nl.v ../test/gate_level_netlist.v
-	cd ../test && PATH=$(COCOTB):$$PATH PDK_ROOT=$(OVERLAY_PDK) PDK=$(PDK) GATES=yes $(MAKE) -B
+	cd ../test && PATH=$(COCOTB):$$PATH PDK_ROOT=$(OVERLAY_PDK) PDK=$(PDK) GATES=yes TALL_MACRO=$(TALL_ASSEMBLED) $(MAKE) -B
 
 .PHONY: precheck gl

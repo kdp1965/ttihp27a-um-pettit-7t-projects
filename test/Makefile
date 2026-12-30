@@ -3,7 +3,8 @@
 # the published one), on the Verilog models of both cell libraries: the PDK's
 # sg13cmos5l_stdcell and sg13cmos5l7t from the pdk/ overlay (make -C ../harden pdk).
 # There is no RTL run: the tile is an assembly of hardened layouts, and the tiles'
-# sources live in their own repositories (the tall tile's in ../tall).
+# sources live in their own repositories (the tall tile's in ../tall or ../player: TALL_MACRO,
+# else local_build/BUILD.json, says which is in the slot).
 SIM ?= icarus
 FST ?= -fst
 TOPLEVEL_LANG ?= verilog
@@ -23,6 +24,7 @@ VERILOG_SOURCES += $(wildcard $(PDK_LIBS_REF)/sg13cmos5l_stdcell/verilog/*_udp.v
 VERILOG_SOURCES += $(PDK_LIBS_REF)/sg13cmos5l_stdcell/verilog/sg13cmos5l_stdcell.v
 VERILOG_SOURCES += $(PDK_LIBS_REF)/sg13cmos5l7t/verilog/sg13cmos5l7t.v
 VERILOG_SOURCES += $(PWD)/gate_level_netlist.v
+VERILOG_SOURCES += $(PWD)/../player/test/flash_model.v
 VERILOG_SOURCES += $(PWD)/tb.v
 TOPLEVEL = tb
 COCOTB_TEST_MODULES = test

@@ -1,13 +1,14 @@
-# Harden the 1x2 micro tile's design (tt_um_pettit_tall_test for now) on IHP sg13cmos5l with
-# Michael Bell's seven-track standard cell library (sg13cmos5l7t, ../../lib) in place of
-# the PDK's cells, on this machine with LibreLane.
+# Harden a design for the 1x2 micro tile on IHP sg13cmos5l with Michael Bell's seven-track
+# standard cell library (sg13cmos5l7t, ../../lib) in place of the PDK's cells, on this
+# machine with LibreLane.  DESIGN is the design's directory (info.yaml, src/, test/): the
+# test design (..) by default, ../../player for the player.
 #
 #   make pdk                    ../../pdk: the ciel PDK by symlinks + the 7T library from ../../lib (tools/pdk_overlay.py)
-#   make harden TAG=t1 [OVERLAY=trial.json] [TO=OpenROAD.GlobalRouting]    (log: harden-<TAG>.log here)
+#   make harden TAG=t1 [DESIGN=../../player] [OVERLAY=trial.json] [TO=OpenROAD.GlobalRouting]    (log: harden-<TAG>.log here)
 #   make synth  TAG=s1          synthesis only: runs/s1/*-yosys-synthesis/reports/stat.rpt
 #   make status RUN=runs/t1 ; make clean
 #   make check RUN=runs/t1      the container's check of the run: pins and power straps where tall_container.py expects them
-#   make gl RUN=runs/t1         the gate-level bench (../test) on the run's netlist, with the library's models
+#   make gl RUN=runs/t1         the gate-level bench (DESIGN/test) on the run's netlist, with the library's models
 #
 # LibreLane and the tools come from the dev shell of a LibreLane checkout (LIBRELANE,
 # 3.1.0rc1, the version the library was verified against).  The PDK is the one ciel
@@ -20,12 +21,13 @@ export PDK_ROOT ?= $(HOME)/projects/fossi
 PDK = ihp-sg13cmos5l
 SCL = sg13cmos5l7t
 OVERLAY_PDK = $(abspath ../../pdk)
-TOP = tt_um_pettit_tall_test
+DESIGN ?= ..
+TOP = $(shell sed -n 's/^ *top_module: *"\{0,1\}\([^"]*\)"\{0,1\}.*/\1/p' $(DESIGN)/info.yaml)
 PYTHON ?= python3
 TAG ?= $(shell date +%Y%m%d-%H%M%S)
 TO ?=
 OVERLAY ?=
-CONF = $(if $(OVERLAY),--overlay=$(OVERLAY),)
+CONF = --design=$(abspath $(DESIGN)) $(if $(OVERLAY),--overlay=$(OVERLAY),)
 FLOW = librelane --manual-pdk --pdk-root $(OVERLAY_PDK) --pdk $(PDK) --scl $(SCL) --hide-progress-bar --run-tag $(TAG)
 
 ifeq ($(IN_NIX_SHELL),)
@@ -62,8 +64,8 @@ clean:
 # library's Verilog models (the overlay's PDK_ROOT)
 COCOTB ?= $(HOME)/venvs/cocotb/bin
 gl:
-	cp $(RUN)/final/nl/$(TOP).nl.v ../test/gate_level_netlist.v
-	cd ../test && PATH=$(COCOTB):$$PATH PDK_ROOT=$(OVERLAY_PDK) PDK=$(PDK) SCL=$(SCL) GATES=yes $(MAKE) -B
+	cp $(RUN)/final/nl/$(TOP).nl.v $(DESIGN)/test/gate_level_netlist.v
+	cd $(DESIGN)/test && PATH=$(COCOTB):$$PATH PDK_ROOT=$(OVERLAY_PDK) PDK=$(PDK) SCL=$(SCL) GATES=yes $(MAKE) -B
 
 # The container's check of a run: the pins and the power straps where harden/tall_container.py
 # expects them (the way the shuttle's check_micro_tile checks a micro tile); in the nix
