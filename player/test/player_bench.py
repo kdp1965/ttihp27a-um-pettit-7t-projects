@@ -267,13 +267,12 @@ async def check_bad_magic(dut):
     dut._log.info("bad magic: uo[4] set, one transaction, CS high")
 
 
-async def host_feed(dut, codes, ui=0x80, vol=0, period=2 * PERIOD, cs_high=True):
+async def host_feed(dut, codes, ui=0x80, vol=0, period=2 * PERIOD):
     """The host mode: the codes in on ui[3:0] with a strobe on ui[4] in the middle of each
     period (the code must stay 112 clocks after the strobe: the decoder reads the pins during
     its passes), the PWM level of every window against the decoded samples, and at RTL the
     predictor.  ui: the static bits (the mode, the volume; a value just written cannot be
-    read back).  cs_high: the flash is idle (not after a switch in the middle of a track,
-    which freezes the transaction with CS low)."""
+    read back).  Every uio pin is an input meanwhile."""
     base = ui & 0xE0
     ref = uadpcm.decode(codes)
     lv = [level(p, vol) for p in ref]
@@ -286,7 +285,7 @@ async def host_feed(dut, codes, ui=0x80, vol=0, period=2 * PERIOD, cs_high=True)
         for _ in range(half):
             await FallingEdge(dut.clk)
             high += int(dut.uo_out.value) >> 7
-            assert not cs_high or int(dut.uio_out.value) & 1, "CS low in the host mode"
+            assert int(dut.uio_oe.value) == 0, "uio_oe 0x%02x in the host mode" % int(dut.uio_oe.value)
         dut.ui_in.value = base | 0x10 | c                               # the strobe
         for _ in range(period - half):
             await FallingEdge(dut.clk)
@@ -315,10 +314,11 @@ async def host_feed(dut, codes, ui=0x80, vol=0, period=2 * PERIOD, cs_high=True)
 
 
 async def check_host(dut):
-    """ui[7] high from the reset: the flash is never touched, the codes from the pins decode
-    as in the Micro ADPCM; ui[7] low wakes the streamer (the header read comes); ui[7] high
-    again in the middle of a track freezes the stream, restarts the codec and takes codes
-    from the pins once more."""
+    """ui[7] high from the reset: the flash is never touched, every uio pin is an input, the
+    codes from the pins decode as in the Micro ADPCM; ui[7] low wakes the streamer (the
+    header read comes); ui[7] high again in the middle of a track lets the bus go, restarts
+    the codec and takes codes from the pins once more; ui[7] low again starts over from
+    the header: track 0 plays from its first code."""
     await reset(dut)
     dut.ui_in.value = 0x80                                              # the host mode, before the first tick
     await host_feed(dut, TRACKS[0][0], ui=0x80)
@@ -332,6 +332,12 @@ async def check_host(dut):
     ncmd = int(dut.flash.ncmd.value)
     dut.ui_in.value = 0xC0                                              # the host again: the codec restarts
     await ClockCycles(dut.clk, 40)
-    await host_feed(dut, TRACKS[1][0], ui=0xC0, vol=2, cs_high=False)
+    await host_feed(dut, TRACKS[1][0], ui=0xC0, vol=2)
     assert int(dut.flash.ncmd.value) == ncmd, "the flash was read in the host mode"
-    assert int(dut.uio_out.value) & 1 == 0, "the frozen transaction let CS go"
+    assert int(dut.uo_out.value) & 0x20 == 0, "playing shown in the host mode"
+    dut.ui_in.value = 0                                                 # the player once more: from the header
+    assert await transaction(dut, ncmd + 1, "header again") == (0x6B, 0)
+    assert await transaction(dut, ncmd + 2, "entry 0 again") == (0x6B, 0x10)
+    assert await transaction(dut, ncmd + 3, "track 0 again") == (0x6B, DATA0)
+    assert await play(dut, TRACKS[0][0], n_codes=12) == 12
+    assert int(dut.uo_out.value) & 0x3F == 0x20, "uo_out[5:0] 0x%02x: track 0 playing expected" % (int(dut.uo_out.value) & 0x3F)

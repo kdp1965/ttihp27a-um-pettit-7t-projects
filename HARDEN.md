@@ -157,6 +157,29 @@ in the slot: `TALL_MACRO`, else `local_build/BUILD.json`).
   `macros/` now, and the chain with it on the c7 container: `check` OK for the three tiles,
   `assemble`, LVS "Circuits match uniquely", the precheck passed, the assembled tile's
   gate-level bench 8/8 (2 skipped). `docs/player_layout.png` is p5. Still NOT promoted.
+- **The host mode** (the same day, Ken's idea): `ui[7]` high makes the player the Micro
+  ADPCM, the codes from `ui[3:0]` with a strobe on `ui[4]` and the volume on `ui[6:5]`
+  (`player/README.md`, "The host mode"). A first version left the streamer frozen with the
+  bus held; Ken then asked that the uio pins be inputs in the host mode so that the host
+  can program the flash while the design plays what it is fed, and the player starts over
+  from the header when the mode drops (a transaction cut short is not resumable, and the
+  image may be new). Synthesized: 8054 → 8230 um2 for the first version.
+- **p6** (the first version of the host mode, p1's recipe): killed after 30 minutes in the
+  detailed router with no iteration reported. Global routing had Metal2 at 89.1% with 51
+  overflowed g-cells (p5: 86.5%, one); the router sat at 98% CPU with its log untouched
+  since it started. Its netlist was superseded by the tri-state version, so nothing was
+  lost but the lesson: the player is at the edge of this tile's Metal2 budget, and a few
+  more cells can tip a draw.
+- **p7** (the tri-state host mode, p1's recipe): synthesized 8415 um2 (p5: 8054; the
+  uio gating, the start-over logic, a second mode flop), global routing Metal2 96.0% with
+  93 overflowed g-cells, the router silent again: killed after a few minutes on the
+  strength of those numbers.
+- **s_abc** (synthesis only, the tri-state host mode): Ken's ABC area script from his
+  research, `tall/harden/abc_ken.abc` (`strash; &get -n; &deepsyn -T 60; &put; dch; amap
+  -m -Q 0 -F 20 -A 20 -C 5000; mfsmap -a -e -R 10`) through LibreLane 3.1's
+  `SYNTH_ABC_STRATEGY_SCRIPT` in place of the generated AREA 0 script: 7944 um2, 5.6%
+  less than AREA 0 on the same RTL and below p5's netlist. The deep synthesis runs for its
+  60 s budget. Overlay `tall/harden/abc_trial.json`.
 
 ## The container
 

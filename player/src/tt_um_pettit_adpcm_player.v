@@ -34,7 +34,8 @@
  *   ui[3]  repeat the track     ui[6:5]  volume: 0 full, 1 -6 dB, 2 -12 dB, 3 -18 dB
  *   ui[7]  host mode: the codes come in on ui[3:0] (ui[3] the sign) with a strobe on ui[4]
  *          (a rising edge takes the code, which the host holds until the next one: the
- *          Micro ADPCM's contract), the flash is left alone, the buttons are off
+ *          Micro ADPCM's contract), the uio pins are inputs (the host may program the
+ *          flash meanwhile), the buttons are off; when it drops the player starts over
  *   uo[7]  PWM (the audio Pmod's pin)      uo[6]  its complement
  *   uo[5]  playing      uo[4]  bad flash image (no "PLAY" at 0: nothing more is read)
  *   uo[3:0]  the track
@@ -59,22 +60,26 @@ module tt_um_pettit_adpcm_player #(
 );
 
   // ---------------------------------------------------------- the QSPI pins
-  // (all inputs while in reset: the demo board's RP2 programs the flash through the same
-  // pins with the project held in reset)
+  // (all inputs while in reset and in the host mode, ui[7]: the demo board's RP2 programs the
+  // flash through the same pins with the project held in reset, or while it plays what it is fed)
+  wire       host = ui_in[7];
   reg        cs_n, sck;
   wire       sd0_out, sd0_oe;
   wire [3:0] sd_in = {uio_in[5], uio_in[4], uio_in[2], uio_in[1]};
   assign uio_out = {2'b00, sck, 1'b0, sd0_out, cs_n};
-  assign uio_oe  = {2'b00, rst_n, 1'b0, sd0_oe, rst_n};
+  assign uio_oe  = {2'b00, rst_n & ~host, 1'b0, sd0_oe & ~host, rst_n & ~host};   // all inputs in reset and in the host mode
 
   // ------------------------------------------------------------ the buttons
   // ui[7] high is the host mode: the codes come from the host on ui[3:0] with a strobe on
-  // ui[4] (the Micro ADPCM's contract), the flash is left alone and the buttons are off
-  wire       host = ui_in[7];
-  reg        host_q;                // the mode a clock ago: its rising edge restarts the codec
+  // ui[4] (the Micro ADPCM's contract), the buttons are off, and every uio pin is an input
+  // so that the host can use the flash meanwhile; when ui[7] drops the player starts over
+  // from the image's header (the image may be new, and a transaction cut short is lost)
+  reg        host_q, host_qq;       // the mode one and two clocks ago: its edges restart the codec / the streamer
+  wire       host_rise = host & ~host_q;
+  wire       host_fall = ~host & host_q;
   reg  [3:0] s1, s2, s3;            // ui[4], ui[2:0] synchronized; a press (a strobe) is a rising edge
   wire [3:0] rise  = s2 & ~s3;
-  wire [2:0] press = host ? 3'b000 : rise[2:0];
+  wire [2:0] press = (host | host_q | host_qq) ? 3'b000 : rise[2:0];   // code bits still in the synchronizer at the exit are not presses
   wire       hstrobe = host & rise[3];
   wire       repeat_one = ui_in[3];
   wire [1:0] vol        = ui_in[6:5];
@@ -172,10 +177,10 @@ module tt_um_pettit_adpcm_player #(
       cs_n   <= 1'b1;
       sck    <= 1'b0;
       {s1, s2, s3} <= 12'd0;
-      host_q <= 1'b0;
+      {host_qq, host_q} <= 2'b00;
     end else begin
       {s1, s2, s3} <= {ui_in[4], ui_in[2:0], s1, s2};
-      host_q <= host;
+      {host_qq, host_q} <= {host_q, host};
       strobe  <= 1'b0;
       restart <= 1'b0;
 
@@ -247,6 +252,18 @@ module tt_um_pettit_adpcm_player #(
           state  <= S_GAP;
         end
       end
+
+      // the host let go of the flash: start over from the header, as after a reset
+      if (host_fall) begin
+        state  <= S_START;
+        what   <= HDR;
+        cnt    <= 6'd0;
+        track  <= 4'd0;
+        bad    <= 1'b0;
+        paused <= 1'b0;
+        cs_n   <= 1'b1;
+        sck    <= 1'b0;
+      end
     end
   end
 
@@ -257,14 +274,14 @@ module tt_um_pettit_adpcm_player #(
       .rst_n  (rst_n),
       .code   (host ? ui_in[3:0] : code),
       .strobe (host ? hstrobe : strobe),
-      .restart(restart | (host & ~host_q)),
+      .restart(restart | host_rise),
       .vol    (vol),
       .mute   (paused),
       .pwm    (pwm),
       .busy   (busy)
   );
 
-  wire playing = slow && !paused;
+  wire playing = slow && !paused && !host;
   assign uo_out = {pwm, rst_n & ~pwm, playing, bad, track};   // both PWM pins low in reset
 
   wire _unused = &{uio_in[3], uio_in[0], busy, 1'b0};
