@@ -242,8 +242,8 @@ in the slot: `TALL_MACRO`, else `local_build/BUILD.json`).
   none beyond the pair and 14 cells at x >= 90. `check-tall` OK (the container reads the
   Metal3 straps and the pins, not the Metal2 stripes), the gate-level bench 7/7. The tall
   test design re-hardened the same way as **t5**: identical to t4 but for 4% less wire
-  (2804 um), clean, `check-tall` OK, bench 2/2. NOT the macro (p9 stays in `macros/`
-  until Ken says).
+  (2804 um), clean, `check-tall` OK, bench 2/2. p10 is the macro since the same night,
+  see below.
 - **p11** (p10's recipe at density 81, overlay `tall/harden/density81.json`: a second
   draw with the stripes at the edge): clean in every metric, no slew violation at any
   corner, so p10's two were its draw. 959 cells, 9407 um2 = 74.3%, hold +0.049 fast /
@@ -253,8 +253,7 @@ in the slot: `TALL_MACRO`, else `local_build/BUILD.json`).
   stripes at the edge cost nothing (two draws, p10 and p11, bracket p9 on every number:
   wire -0.6% / +2.4%, router 7 / 11 iterations against 9, setup +9.09 / +8.46 against
   +8.92) and the placement is tidier, with no strip of cells stranded beyond the right
-  pair; p10 is the better draw of the two and the one to put in `macros/` in p9's place
-  when Ken says.
+  pair; p10 is the better draw of the two and the one to put in `macros/` in p9's place.
 - **IR drop with the stripes at the edge** (Ken's question; the flow's static analysis,
   OpenROAD.IRDropReport at the typical corner, `net-VPWR.csv` / `net-VGND.csv` in step 56
   give every instance's rail voltage). The rails are fed only at their two ends, by the
@@ -272,6 +271,12 @@ in the slot: `TALL_MACRO`, else `local_build/BUILD.json`).
   carries about 100 uA against the 440 uA electromigration limit of 0.44 um of Metal1.
   Nothing to do about the stripes; if the drop ever mattered the lever would be the
   clock tree (fewer, better placed buffers), not the grid.
+- **p10 = the macro** (Ken, the same night: "Let's take p10, I like it tidy"). Its views
+  replaced p9's in `macros/` (`SOURCES.md` updated; `docs/player_layout.png` is p10 now)
+  and the chain on the c7 container ran with it (`harden/chain-p10.log`): `check` OK for
+  the three tiles, `assemble`, LVS "Circuits match uniquely", the precheck passed, the
+  assembled tile's gate-level bench 9/11 (2 skipped), as p9's. `local_build/` is still c7
+  with the test design in the slot: which design takes the slot is still Ken's call.
 
 ## Multi-bit flops (2026-12-29): on the branch dfxtp2
 

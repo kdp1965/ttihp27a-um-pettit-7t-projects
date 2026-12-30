@@ -831,237 +831,229 @@ module tt_um_pettit_adpcm_player (clk,
  wire net53;
 
  sg13cmos5l7t_decap_6 FILLER_0_1 ();
- sg13cmos5l7t_fill_2 FILLER_0_126 ();
- sg13cmos5l7t_fill_2 FILLER_0_162 ();
- sg13cmos5l7t_decap_9 FILLER_0_182 ();
- sg13cmos5l7t_decap_3 FILLER_0_191 ();
+ sg13cmos5l7t_fill_2 FILLER_0_134 ();
+ sg13cmos5l7t_fill_2 FILLER_0_178 ();
+ sg13cmos5l7t_decap_6 FILLER_0_186 ();
+ sg13cmos5l7t_fill_2 FILLER_0_192 ();
  sg13cmos5l7t_fill_1 FILLER_0_7 ();
- sg13cmos5l7t_fill_1 FILLER_0_82 ();
  sg13cmos5l7t_decap_6 FILLER_10_1 ();
- sg13cmos5l7t_decap_3 FILLER_10_133 ();
- sg13cmos5l7t_decap_6 FILLER_10_177 ();
- sg13cmos5l7t_fill_2 FILLER_10_183 ();
- sg13cmos5l7t_fill_2 FILLER_10_187 ();
- sg13cmos5l7t_fill_1 FILLER_10_19 ();
+ sg13cmos5l7t_fill_2 FILLER_10_109 ();
+ sg13cmos5l7t_decap_3 FILLER_10_121 ();
+ sg13cmos5l7t_fill_1 FILLER_10_124 ();
+ sg13cmos5l7t_fill_1 FILLER_10_129 ();
+ sg13cmos5l7t_fill_1 FILLER_10_140 ();
+ sg13cmos5l7t_decap_3 FILLER_10_146 ();
+ sg13cmos5l7t_decap_6 FILLER_10_187 ();
+ sg13cmos5l7t_fill_1 FILLER_10_193 ();
  sg13cmos5l7t_fill_1 FILLER_10_36 ();
- sg13cmos5l7t_decap_3 FILLER_10_39 ();
- sg13cmos5l7t_fill_2 FILLER_10_58 ();
  sg13cmos5l7t_fill_1 FILLER_10_7 ();
- sg13cmos5l7t_fill_2 FILLER_10_88 ();
  sg13cmos5l7t_decap_6 FILLER_11_1 ();
+ sg13cmos5l7t_fill_2 FILLER_11_118 ();
+ sg13cmos5l7t_decap_9 FILLER_11_125 ();
+ sg13cmos5l7t_fill_1 FILLER_11_134 ();
+ sg13cmos5l7t_fill_1 FILLER_11_143 ();
  sg13cmos5l7t_fill_2 FILLER_11_15 ();
- sg13cmos5l7t_decap_3 FILLER_11_154 ();
- sg13cmos5l7t_fill_1 FILLER_11_177 ();
- sg13cmos5l7t_decap_6 FILLER_11_181 ();
- sg13cmos5l7t_fill_2 FILLER_11_187 ();
- sg13cmos5l7t_fill_1 FILLER_11_41 ();
+ sg13cmos5l7t_decap_9 FILLER_11_162 ();
+ sg13cmos5l7t_fill_2 FILLER_11_171 ();
+ sg13cmos5l7t_decap_3 FILLER_11_177 ();
+ sg13cmos5l7t_decap_9 FILLER_11_185 ();
+ sg13cmos5l7t_decap_3 FILLER_11_33 ();
  sg13cmos5l7t_fill_1 FILLER_11_7 ();
- sg13cmos5l7t_fill_2 FILLER_11_76 ();
- sg13cmos5l7t_decap_9 FILLER_12_1 ();
- sg13cmos5l7t_decap_3 FILLER_12_102 ();
+ sg13cmos5l7t_fill_2 FILLER_11_72 ();
+ sg13cmos5l7t_decap_6 FILLER_12_1 ();
  sg13cmos5l7t_fill_1 FILLER_12_110 ();
- sg13cmos5l7t_fill_2 FILLER_12_139 ();
- sg13cmos5l7t_decap_3 FILLER_12_156 ();
- sg13cmos5l7t_fill_1 FILLER_12_159 ();
- sg13cmos5l7t_decap_3 FILLER_12_181 ();
- sg13cmos5l7t_fill_1 FILLER_12_184 ();
+ sg13cmos5l7t_fill_1 FILLER_12_134 ();
+ sg13cmos5l7t_decap_6 FILLER_12_143 ();
+ sg13cmos5l7t_fill_1 FILLER_12_15 ();
+ sg13cmos5l7t_decap_6 FILLER_12_156 ();
+ sg13cmos5l7t_fill_2 FILLER_12_162 ();
  sg13cmos5l7t_decap_6 FILLER_12_187 ();
  sg13cmos5l7t_fill_1 FILLER_12_193 ();
- sg13cmos5l7t_fill_1 FILLER_12_36 ();
- sg13cmos5l7t_fill_1 FILLER_12_59 ();
- sg13cmos5l7t_fill_2 FILLER_12_92 ();
+ sg13cmos5l7t_fill_1 FILLER_12_7 ();
  sg13cmos5l7t_decap_6 FILLER_13_1 ();
- sg13cmos5l7t_decap_3 FILLER_13_105 ();
+ sg13cmos5l7t_fill_2 FILLER_13_110 ();
  sg13cmos5l7t_decap_3 FILLER_13_125 ();
  sg13cmos5l7t_fill_2 FILLER_13_139 ();
- sg13cmos5l7t_decap_3 FILLER_13_150 ();
- sg13cmos5l7t_decap_9 FILLER_13_181 ();
- sg13cmos5l7t_decap_3 FILLER_13_190 ();
+ sg13cmos5l7t_fill_1 FILLER_13_150 ();
+ sg13cmos5l7t_decap_9 FILLER_13_155 ();
+ sg13cmos5l7t_decap_6 FILLER_13_164 ();
+ sg13cmos5l7t_fill_2 FILLER_13_170 ();
+ sg13cmos5l7t_fill_2 FILLER_13_182 ();
+ sg13cmos5l7t_decap_6 FILLER_13_187 ();
  sg13cmos5l7t_fill_1 FILLER_13_193 ();
  sg13cmos5l7t_fill_1 FILLER_13_20 ();
- sg13cmos5l7t_fill_2 FILLER_13_58 ();
+ sg13cmos5l7t_fill_1 FILLER_13_58 ();
  sg13cmos5l7t_fill_1 FILLER_13_7 ();
  sg13cmos5l7t_decap_6 FILLER_14_1 ();
  sg13cmos5l7t_decap_3 FILLER_14_108 ();
  sg13cmos5l7t_fill_1 FILLER_14_113 ();
+ sg13cmos5l7t_decap_3 FILLER_14_122 ();
+ sg13cmos5l7t_fill_1 FILLER_14_125 ();
  sg13cmos5l7t_decap_3 FILLER_14_134 ();
  sg13cmos5l7t_fill_2 FILLER_14_142 ();
  sg13cmos5l7t_decap_3 FILLER_14_148 ();
- sg13cmos5l7t_fill_2 FILLER_14_159 ();
- sg13cmos5l7t_fill_1 FILLER_14_175 ();
- sg13cmos5l7t_decap_3 FILLER_14_181 ();
- sg13cmos5l7t_fill_1 FILLER_14_184 ();
- sg13cmos5l7t_fill_2 FILLER_14_187 ();
- sg13cmos5l7t_fill_2 FILLER_14_192 ();
+ sg13cmos5l7t_fill_1 FILLER_14_155 ();
+ sg13cmos5l7t_fill_2 FILLER_14_161 ();
+ sg13cmos5l7t_decap_6 FILLER_14_187 ();
+ sg13cmos5l7t_fill_1 FILLER_14_193 ();
+ sg13cmos5l7t_decap_3 FILLER_14_33 ();
  sg13cmos5l7t_fill_1 FILLER_14_36 ();
- sg13cmos5l7t_fill_2 FILLER_14_47 ();
+ sg13cmos5l7t_fill_2 FILLER_14_60 ();
  sg13cmos5l7t_fill_1 FILLER_14_7 ();
- sg13cmos5l7t_fill_1 FILLER_14_77 ();
  sg13cmos5l7t_decap_6 FILLER_15_1 ();
- sg13cmos5l7t_fill_2 FILLER_15_107 ();
- sg13cmos5l7t_decap_3 FILLER_15_143 ();
- sg13cmos5l7t_fill_2 FILLER_15_146 ();
+ sg13cmos5l7t_decap_6 FILLER_15_107 ();
+ sg13cmos5l7t_fill_1 FILLER_15_12 ();
+ sg13cmos5l7t_decap_9 FILLER_15_138 ();
+ sg13cmos5l7t_fill_1 FILLER_15_147 ();
  sg13cmos5l7t_fill_1 FILLER_15_150 ();
- sg13cmos5l7t_decap_3 FILLER_15_158 ();
- sg13cmos5l7t_fill_2 FILLER_15_161 ();
- sg13cmos5l7t_fill_1 FILLER_15_17 ();
- sg13cmos5l7t_decap_9 FILLER_15_176 ();
- sg13cmos5l7t_decap_9 FILLER_15_185 ();
+ sg13cmos5l7t_decap_3 FILLER_15_171 ();
+ sg13cmos5l7t_fill_1 FILLER_15_174 ();
+ sg13cmos5l7t_decap_6 FILLER_15_187 ();
+ sg13cmos5l7t_fill_1 FILLER_15_193 ();
+ sg13cmos5l7t_fill_1 FILLER_15_20 ();
  sg13cmos5l7t_fill_2 FILLER_15_56 ();
  sg13cmos5l7t_fill_1 FILLER_15_7 ();
- sg13cmos5l7t_fill_2 FILLER_15_76 ();
+ sg13cmos5l7t_decap_3 FILLER_15_88 ();
  sg13cmos5l7t_decap_6 FILLER_16_1 ();
  sg13cmos5l7t_decap_3 FILLER_16_120 ();
  sg13cmos5l7t_decap_6 FILLER_16_132 ();
  sg13cmos5l7t_fill_1 FILLER_16_138 ();
- sg13cmos5l7t_decap_3 FILLER_16_181 ();
- sg13cmos5l7t_fill_1 FILLER_16_184 ();
- sg13cmos5l7t_fill_2 FILLER_16_187 ();
+ sg13cmos5l7t_fill_2 FILLER_16_152 ();
+ sg13cmos5l7t_fill_2 FILLER_16_162 ();
+ sg13cmos5l7t_decap_6 FILLER_16_187 ();
+ sg13cmos5l7t_fill_1 FILLER_16_193 ();
  sg13cmos5l7t_fill_1 FILLER_16_22 ();
- sg13cmos5l7t_fill_2 FILLER_16_39 ();
  sg13cmos5l7t_fill_1 FILLER_16_7 ();
  sg13cmos5l7t_decap_9 FILLER_17_1 ();
- sg13cmos5l7t_fill_1 FILLER_17_142 ();
- sg13cmos5l7t_fill_1 FILLER_17_15 ();
+ sg13cmos5l7t_decap_6 FILLER_17_134 ();
  sg13cmos5l7t_decap_3 FILLER_17_150 ();
- sg13cmos5l7t_decap_9 FILLER_17_180 ();
- sg13cmos5l7t_decap_3 FILLER_17_189 ();
- sg13cmos5l7t_fill_2 FILLER_17_192 ();
- sg13cmos5l7t_fill_1 FILLER_17_35 ();
- sg13cmos5l7t_fill_1 FILLER_17_57 ();
+ sg13cmos5l7t_decap_3 FILLER_17_174 ();
+ sg13cmos5l7t_decap_3 FILLER_17_180 ();
+ sg13cmos5l7t_fill_1 FILLER_17_183 ();
+ sg13cmos5l7t_decap_6 FILLER_17_187 ();
+ sg13cmos5l7t_fill_1 FILLER_17_193 ();
+ sg13cmos5l7t_fill_1 FILLER_17_20 ();
  sg13cmos5l7t_decap_3 FILLER_17_80 ();
  sg13cmos5l7t_decap_6 FILLER_18_1 ();
  sg13cmos5l7t_fill_2 FILLER_18_109 ();
- sg13cmos5l7t_fill_1 FILLER_18_113 ();
- sg13cmos5l7t_decap_6 FILLER_18_132 ();
- sg13cmos5l7t_fill_1 FILLER_18_138 ();
- sg13cmos5l7t_decap_3 FILLER_18_181 ();
- sg13cmos5l7t_fill_1 FILLER_18_184 ();
- sg13cmos5l7t_fill_2 FILLER_18_187 ();
- sg13cmos5l7t_fill_2 FILLER_18_192 ();
+ sg13cmos5l7t_decap_6 FILLER_18_113 ();
+ sg13cmos5l7t_fill_1 FILLER_18_119 ();
+ sg13cmos5l7t_decap_3 FILLER_18_132 ();
+ sg13cmos5l7t_decap_6 FILLER_18_187 ();
+ sg13cmos5l7t_fill_1 FILLER_18_193 ();
  sg13cmos5l7t_fill_1 FILLER_18_20 ();
- sg13cmos5l7t_fill_2 FILLER_18_58 ();
+ sg13cmos5l7t_fill_2 FILLER_18_51 ();
  sg13cmos5l7t_fill_1 FILLER_18_7 ();
  sg13cmos5l7t_fill_1 FILLER_18_83 ();
  sg13cmos5l7t_decap_6 FILLER_19_1 ();
- sg13cmos5l7t_decap_3 FILLER_19_107 ();
  sg13cmos5l7t_fill_1 FILLER_19_110 ();
  sg13cmos5l7t_fill_1 FILLER_19_12 ();
- sg13cmos5l7t_fill_2 FILLER_19_125 ();
- sg13cmos5l7t_decap_9 FILLER_19_181 ();
- sg13cmos5l7t_decap_3 FILLER_19_190 ();
+ sg13cmos5l7t_decap_3 FILLER_19_121 ();
+ sg13cmos5l7t_fill_1 FILLER_19_124 ();
+ sg13cmos5l7t_decap_3 FILLER_19_135 ();
+ sg13cmos5l7t_fill_1 FILLER_19_138 ();
+ sg13cmos5l7t_fill_1 FILLER_19_147 ();
+ sg13cmos5l7t_fill_1 FILLER_19_157 ();
+ sg13cmos5l7t_decap_6 FILLER_19_187 ();
  sg13cmos5l7t_fill_1 FILLER_19_193 ();
  sg13cmos5l7t_fill_2 FILLER_19_34 ();
- sg13cmos5l7t_fill_2 FILLER_19_41 ();
- sg13cmos5l7t_decap_3 FILLER_19_47 ();
+ sg13cmos5l7t_decap_9 FILLER_19_50 ();
+ sg13cmos5l7t_decap_3 FILLER_19_59 ();
  sg13cmos5l7t_fill_1 FILLER_19_7 ();
  sg13cmos5l7t_fill_2 FILLER_19_76 ();
  sg13cmos5l7t_decap_3 FILLER_19_88 ();
  sg13cmos5l7t_fill_1 FILLER_19_91 ();
  sg13cmos5l7t_decap_6 FILLER_1_1 ();
- sg13cmos5l7t_fill_1 FILLER_1_101 ();
  sg13cmos5l7t_fill_2 FILLER_1_106 ();
- sg13cmos5l7t_fill_1 FILLER_1_150 ();
- sg13cmos5l7t_decap_6 FILLER_1_170 ();
- sg13cmos5l7t_fill_1 FILLER_1_176 ();
- sg13cmos5l7t_decap_9 FILLER_1_181 ();
- sg13cmos5l7t_decap_3 FILLER_1_190 ();
+ sg13cmos5l7t_fill_1 FILLER_1_170 ();
+ sg13cmos5l7t_decap_6 FILLER_1_187 ();
  sg13cmos5l7t_fill_1 FILLER_1_193 ();
- sg13cmos5l7t_decap_3 FILLER_1_42 ();
- sg13cmos5l7t_fill_2 FILLER_1_7 ();
- sg13cmos5l7t_fill_1 FILLER_1_97 ();
+ sg13cmos5l7t_fill_1 FILLER_1_7 ();
  sg13cmos5l7t_decap_6 FILLER_20_1 ();
- sg13cmos5l7t_fill_2 FILLER_20_118 ();
- sg13cmos5l7t_fill_2 FILLER_20_142 ();
- sg13cmos5l7t_decap_6 FILLER_20_179 ();
- sg13cmos5l7t_fill_2 FILLER_20_187 ();
- sg13cmos5l7t_fill_2 FILLER_20_192 ();
- sg13cmos5l7t_fill_1 FILLER_20_31 ();
- sg13cmos5l7t_fill_1 FILLER_20_45 ();
+ sg13cmos5l7t_decap_3 FILLER_20_118 ();
+ sg13cmos5l7t_decap_3 FILLER_20_12 ();
+ sg13cmos5l7t_fill_2 FILLER_20_128 ();
+ sg13cmos5l7t_decap_3 FILLER_20_137 ();
+ sg13cmos5l7t_fill_2 FILLER_20_140 ();
+ sg13cmos5l7t_decap_6 FILLER_20_187 ();
+ sg13cmos5l7t_fill_1 FILLER_20_193 ();
+ sg13cmos5l7t_fill_2 FILLER_20_35 ();
+ sg13cmos5l7t_decap_6 FILLER_20_45 ();
+ sg13cmos5l7t_fill_1 FILLER_20_51 ();
  sg13cmos5l7t_fill_1 FILLER_20_7 ();
- sg13cmos5l7t_fill_1 FILLER_20_81 ();
  sg13cmos5l7t_decap_6 FILLER_21_1 ();
- sg13cmos5l7t_fill_2 FILLER_21_166 ();
- sg13cmos5l7t_decap_6 FILLER_21_181 ();
- sg13cmos5l7t_fill_2 FILLER_21_187 ();
- sg13cmos5l7t_fill_2 FILLER_21_192 ();
+ sg13cmos5l7t_fill_2 FILLER_21_103 ();
+ sg13cmos5l7t_fill_1 FILLER_21_126 ();
+ sg13cmos5l7t_decap_9 FILLER_21_185 ();
+ sg13cmos5l7t_decap_3 FILLER_21_24 ();
  sg13cmos5l7t_fill_1 FILLER_21_38 ();
- sg13cmos5l7t_decap_3 FILLER_21_69 ();
+ sg13cmos5l7t_fill_1 FILLER_21_69 ();
  sg13cmos5l7t_fill_1 FILLER_21_7 ();
- sg13cmos5l7t_fill_2 FILLER_21_72 ();
  sg13cmos5l7t_fill_2 FILLER_21_92 ();
+ sg13cmos5l7t_fill_1 FILLER_21_98 ();
  sg13cmos5l7t_decap_9 FILLER_22_1 ();
  sg13cmos5l7t_decap_3 FILLER_22_10 ();
+ sg13cmos5l7t_fill_1 FILLER_22_106 ();
  sg13cmos5l7t_decap_3 FILLER_22_118 ();
  sg13cmos5l7t_fill_1 FILLER_22_125 ();
  sg13cmos5l7t_fill_1 FILLER_22_13 ();
- sg13cmos5l7t_decap_3 FILLER_22_181 ();
- sg13cmos5l7t_fill_1 FILLER_22_184 ();
- sg13cmos5l7t_fill_2 FILLER_22_187 ();
+ sg13cmos5l7t_decap_6 FILLER_22_187 ();
+ sg13cmos5l7t_fill_1 FILLER_22_193 ();
  sg13cmos5l7t_fill_2 FILLER_22_35 ();
  sg13cmos5l7t_fill_1 FILLER_22_49 ();
- sg13cmos5l7t_fill_2 FILLER_22_86 ();
- sg13cmos5l7t_decap_3 FILLER_22_91 ();
- sg13cmos5l7t_fill_1 FILLER_22_94 ();
+ sg13cmos5l7t_fill_2 FILLER_22_55 ();
+ sg13cmos5l7t_decap_9 FILLER_22_73 ();
+ sg13cmos5l7t_decap_6 FILLER_22_82 ();
+ sg13cmos5l7t_fill_2 FILLER_22_91 ();
  sg13cmos5l7t_decap_6 FILLER_23_1 ();
  sg13cmos5l7t_fill_2 FILLER_23_104 ();
- sg13cmos5l7t_fill_2 FILLER_23_153 ();
- sg13cmos5l7t_decap_9 FILLER_23_180 ();
+ sg13cmos5l7t_fill_2 FILLER_23_150 ();
+ sg13cmos5l7t_decap_6 FILLER_23_187 ();
  sg13cmos5l7t_fill_1 FILLER_23_193 ();
- sg13cmos5l7t_fill_1 FILLER_23_52 ();
+ sg13cmos5l7t_decap_3 FILLER_23_24 ();
+ sg13cmos5l7t_fill_1 FILLER_23_60 ();
  sg13cmos5l7t_decap_3 FILLER_23_65 ();
  sg13cmos5l7t_fill_1 FILLER_23_7 ();
  sg13cmos5l7t_fill_1 FILLER_23_73 ();
  sg13cmos5l7t_decap_3 FILLER_23_80 ();
  sg13cmos5l7t_decap_6 FILLER_24_1 ();
- sg13cmos5l7t_fill_1 FILLER_24_100 ();
- sg13cmos5l7t_decap_6 FILLER_24_105 ();
- sg13cmos5l7t_fill_1 FILLER_24_159 ();
- sg13cmos5l7t_decap_3 FILLER_24_181 ();
- sg13cmos5l7t_fill_1 FILLER_24_184 ();
- sg13cmos5l7t_fill_2 FILLER_24_187 ();
- sg13cmos5l7t_fill_2 FILLER_24_192 ();
- sg13cmos5l7t_fill_1 FILLER_24_36 ();
- sg13cmos5l7t_decap_9 FILLER_24_39 ();
- sg13cmos5l7t_decap_6 FILLER_24_48 ();
+ sg13cmos5l7t_fill_1 FILLER_24_105 ();
+ sg13cmos5l7t_fill_2 FILLER_24_113 ();
+ sg13cmos5l7t_decap_6 FILLER_24_187 ();
+ sg13cmos5l7t_fill_1 FILLER_24_193 ();
+ sg13cmos5l7t_fill_2 FILLER_24_60 ();
  sg13cmos5l7t_fill_1 FILLER_24_7 ();
- sg13cmos5l7t_fill_2 FILLER_24_72 ();
  sg13cmos5l7t_decap_9 FILLER_25_1 ();
  sg13cmos5l7t_fill_1 FILLER_25_10 ();
- sg13cmos5l7t_fill_1 FILLER_25_120 ();
- sg13cmos5l7t_fill_2 FILLER_25_170 ();
- sg13cmos5l7t_decap_6 FILLER_25_181 ();
- sg13cmos5l7t_fill_2 FILLER_25_187 ();
+ sg13cmos5l7t_fill_2 FILLER_25_120 ();
+ sg13cmos5l7t_fill_2 FILLER_25_132 ();
+ sg13cmos5l7t_fill_2 FILLER_25_146 ();
+ sg13cmos5l7t_fill_1 FILLER_25_150 ();
+ sg13cmos5l7t_fill_1 FILLER_25_154 ();
+ sg13cmos5l7t_decap_3 FILLER_25_167 ();
+ sg13cmos5l7t_decap_6 FILLER_25_187 ();
+ sg13cmos5l7t_fill_1 FILLER_25_193 ();
  sg13cmos5l7t_fill_2 FILLER_25_39 ();
- sg13cmos5l7t_decap_9 FILLER_25_46 ();
- sg13cmos5l7t_decap_3 FILLER_25_55 ();
- sg13cmos5l7t_fill_1 FILLER_25_63 ();
- sg13cmos5l7t_fill_2 FILLER_25_72 ();
+ sg13cmos5l7t_fill_2 FILLER_25_46 ();
  sg13cmos5l7t_decap_6 FILLER_25_80 ();
  sg13cmos5l7t_decap_6 FILLER_26_1 ();
- sg13cmos5l7t_fill_2 FILLER_26_104 ();
- sg13cmos5l7t_fill_1 FILLER_26_118 ();
- sg13cmos5l7t_fill_2 FILLER_26_122 ();
+ sg13cmos5l7t_fill_2 FILLER_26_134 ();
  sg13cmos5l7t_fill_1 FILLER_26_16 ();
- sg13cmos5l7t_fill_2 FILLER_26_173 ();
- sg13cmos5l7t_decap_3 FILLER_26_180 ();
- sg13cmos5l7t_fill_2 FILLER_26_183 ();
- sg13cmos5l7t_fill_2 FILLER_26_187 ();
+ sg13cmos5l7t_decap_6 FILLER_26_187 ();
  sg13cmos5l7t_fill_1 FILLER_26_193 ();
- sg13cmos5l7t_fill_2 FILLER_26_35 ();
+ sg13cmos5l7t_decap_9 FILLER_26_27 ();
+ sg13cmos5l7t_fill_1 FILLER_26_36 ();
  sg13cmos5l7t_decap_3 FILLER_26_50 ();
  sg13cmos5l7t_fill_2 FILLER_26_53 ();
  sg13cmos5l7t_decap_3 FILLER_26_62 ();
- sg13cmos5l7t_fill_1 FILLER_26_68 ();
  sg13cmos5l7t_fill_1 FILLER_26_7 ();
- sg13cmos5l7t_decap_6 FILLER_26_72 ();
- sg13cmos5l7t_fill_1 FILLER_26_78 ();
- sg13cmos5l7t_decap_3 FILLER_26_87 ();
- sg13cmos5l7t_fill_1 FILLER_26_90 ();
+ sg13cmos5l7t_fill_2 FILLER_26_89 ();
+ sg13cmos5l7t_fill_2 FILLER_26_96 ();
  sg13cmos5l7t_decap_9 FILLER_27_1 ();
  sg13cmos5l7t_fill_1 FILLER_27_10 ();
- sg13cmos5l7t_decap_6 FILLER_27_181 ();
- sg13cmos5l7t_fill_2 FILLER_27_187 ();
+ sg13cmos5l7t_decap_3 FILLER_27_109 ();
+ sg13cmos5l7t_decap_6 FILLER_27_187 ();
+ sg13cmos5l7t_fill_1 FILLER_27_193 ();
  sg13cmos5l7t_fill_1 FILLER_27_25 ();
  sg13cmos5l7t_fill_1 FILLER_27_37 ();
  sg13cmos5l7t_decap_3 FILLER_27_42 ();
@@ -1073,13 +1065,10 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_decap_9 FILLER_27_76 ();
  sg13cmos5l7t_decap_3 FILLER_27_85 ();
  sg13cmos5l7t_decap_6 FILLER_28_1 ();
- sg13cmos5l7t_fill_1 FILLER_28_121 ();
- sg13cmos5l7t_fill_1 FILLER_28_127 ();
- sg13cmos5l7t_fill_1 FILLER_28_133 ();
+ sg13cmos5l7t_fill_1 FILLER_28_155 ();
  sg13cmos5l7t_decap_3 FILLER_28_17 ();
- sg13cmos5l7t_decap_3 FILLER_28_181 ();
- sg13cmos5l7t_fill_1 FILLER_28_184 ();
- sg13cmos5l7t_fill_2 FILLER_28_187 ();
+ sg13cmos5l7t_decap_6 FILLER_28_187 ();
+ sg13cmos5l7t_fill_1 FILLER_28_193 ();
  sg13cmos5l7t_decap_6 FILLER_28_30 ();
  sg13cmos5l7t_fill_1 FILLER_28_36 ();
  sg13cmos5l7t_decap_9 FILLER_28_39 ();
@@ -1089,11 +1078,11 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_fill_1 FILLER_28_7 ();
  sg13cmos5l7t_decap_9 FILLER_28_74 ();
  sg13cmos5l7t_fill_2 FILLER_28_83 ();
+ sg13cmos5l7t_fill_1 FILLER_28_90 ();
  sg13cmos5l7t_decap_9 FILLER_29_1 ();
  sg13cmos5l7t_decap_9 FILLER_29_10 ();
- sg13cmos5l7t_fill_2 FILLER_29_157 ();
- sg13cmos5l7t_decap_6 FILLER_29_181 ();
- sg13cmos5l7t_fill_2 FILLER_29_187 ();
+ sg13cmos5l7t_fill_2 FILLER_29_170 ();
+ sg13cmos5l7t_decap_6 FILLER_29_187 ();
  sg13cmos5l7t_decap_3 FILLER_29_19 ();
  sg13cmos5l7t_fill_1 FILLER_29_193 ();
  sg13cmos5l7t_fill_1 FILLER_29_22 ();
@@ -1103,22 +1092,22 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_decap_3 FILLER_29_81 ();
  sg13cmos5l7t_fill_1 FILLER_29_84 ();
  sg13cmos5l7t_decap_6 FILLER_2_1 ();
- sg13cmos5l7t_fill_2 FILLER_2_16 ();
- sg13cmos5l7t_fill_1 FILLER_2_176 ();
- sg13cmos5l7t_decap_3 FILLER_2_181 ();
- sg13cmos5l7t_fill_1 FILLER_2_184 ();
- sg13cmos5l7t_fill_2 FILLER_2_187 ();
- sg13cmos5l7t_fill_2 FILLER_2_28 ();
- sg13cmos5l7t_fill_1 FILLER_2_51 ();
+ sg13cmos5l7t_decap_3 FILLER_2_102 ();
+ sg13cmos5l7t_fill_1 FILLER_2_105 ();
+ sg13cmos5l7t_decap_3 FILLER_2_145 ();
+ sg13cmos5l7t_fill_1 FILLER_2_16 ();
+ sg13cmos5l7t_decap_6 FILLER_2_187 ();
+ sg13cmos5l7t_fill_1 FILLER_2_193 ();
+ sg13cmos5l7t_decap_3 FILLER_2_46 ();
  sg13cmos5l7t_fill_1 FILLER_2_7 ();
- sg13cmos5l7t_fill_1 FILLER_2_89 ();
+ sg13cmos5l7t_fill_1 FILLER_2_90 ();
+ sg13cmos5l7t_fill_1 FILLER_2_94 ();
  sg13cmos5l7t_decap_6 FILLER_30_1 ();
  sg13cmos5l7t_fill_1 FILLER_30_103 ();
- sg13cmos5l7t_fill_2 FILLER_30_113 ();
- sg13cmos5l7t_decap_3 FILLER_30_180 ();
- sg13cmos5l7t_fill_2 FILLER_30_183 ();
- sg13cmos5l7t_fill_2 FILLER_30_187 ();
- sg13cmos5l7t_fill_2 FILLER_30_192 ();
+ sg13cmos5l7t_decap_3 FILLER_30_130 ();
+ sg13cmos5l7t_fill_1 FILLER_30_133 ();
+ sg13cmos5l7t_decap_6 FILLER_30_187 ();
+ sg13cmos5l7t_fill_1 FILLER_30_193 ();
  sg13cmos5l7t_decap_3 FILLER_30_34 ();
  sg13cmos5l7t_decap_9 FILLER_30_39 ();
  sg13cmos5l7t_decap_9 FILLER_30_48 ();
@@ -1131,11 +1120,12 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_fill_1 FILLER_30_98 ();
  sg13cmos5l7t_decap_9 FILLER_31_1 ();
  sg13cmos5l7t_fill_1 FILLER_31_10 ();
- sg13cmos5l7t_fill_2 FILLER_31_116 ();
+ sg13cmos5l7t_decap_3 FILLER_31_116 ();
  sg13cmos5l7t_decap_9 FILLER_31_14 ();
- sg13cmos5l7t_fill_2 FILLER_31_171 ();
- sg13cmos5l7t_decap_9 FILLER_31_180 ();
- sg13cmos5l7t_fill_1 FILLER_31_189 ();
+ sg13cmos5l7t_fill_1 FILLER_31_178 ();
+ sg13cmos5l7t_fill_1 FILLER_31_183 ();
+ sg13cmos5l7t_decap_6 FILLER_31_187 ();
+ sg13cmos5l7t_fill_1 FILLER_31_193 ();
  sg13cmos5l7t_decap_9 FILLER_31_23 ();
  sg13cmos5l7t_fill_1 FILLER_31_32 ();
  sg13cmos5l7t_fill_2 FILLER_31_36 ();
@@ -1147,51 +1137,43 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_fill_1 FILLER_31_85 ();
  sg13cmos5l7t_fill_1 FILLER_31_91 ();
  sg13cmos5l7t_decap_6 FILLER_32_1 ();
- sg13cmos5l7t_decap_3 FILLER_32_113 ();
- sg13cmos5l7t_decap_3 FILLER_32_137 ();
- sg13cmos5l7t_fill_1 FILLER_32_173 ();
- sg13cmos5l7t_decap_3 FILLER_32_181 ();
- sg13cmos5l7t_fill_1 FILLER_32_184 ();
- sg13cmos5l7t_fill_2 FILLER_32_187 ();
+ sg13cmos5l7t_fill_2 FILLER_32_101 ();
+ sg13cmos5l7t_fill_1 FILLER_32_113 ();
+ sg13cmos5l7t_fill_1 FILLER_32_124 ();
+ sg13cmos5l7t_decap_6 FILLER_32_187 ();
+ sg13cmos5l7t_fill_1 FILLER_32_193 ();
+ sg13cmos5l7t_decap_6 FILLER_32_21 ();
+ sg13cmos5l7t_fill_2 FILLER_32_27 ();
  sg13cmos5l7t_fill_1 FILLER_32_7 ();
- sg13cmos5l7t_decap_9 FILLER_32_86 ();
+ sg13cmos5l7t_decap_6 FILLER_32_86 ();
+ sg13cmos5l7t_fill_1 FILLER_32_92 ();
  sg13cmos5l7t_decap_9 FILLER_33_1 ();
+ sg13cmos5l7t_fill_1 FILLER_33_122 ();
+ sg13cmos5l7t_fill_1 FILLER_33_127 ();
  sg13cmos5l7t_fill_2 FILLER_33_146 ();
- sg13cmos5l7t_decap_9 FILLER_33_176 ();
- sg13cmos5l7t_decap_3 FILLER_33_185 ();
- sg13cmos5l7t_fill_1 FILLER_33_188 ();
- sg13cmos5l7t_decap_9 FILLER_33_31 ();
- sg13cmos5l7t_decap_9 FILLER_33_40 ();
- sg13cmos5l7t_decap_9 FILLER_33_49 ();
- sg13cmos5l7t_fill_1 FILLER_33_58 ();
- sg13cmos5l7t_decap_3 FILLER_33_64 ();
- sg13cmos5l7t_decap_3 FILLER_33_70 ();
- sg13cmos5l7t_fill_1 FILLER_33_73 ();
- sg13cmos5l7t_decap_6 FILLER_33_80 ();
+ sg13cmos5l7t_decap_9 FILLER_33_185 ();
+ sg13cmos5l7t_decap_9 FILLER_33_39 ();
+ sg13cmos5l7t_decap_9 FILLER_33_48 ();
+ sg13cmos5l7t_fill_1 FILLER_33_57 ();
+ sg13cmos5l7t_fill_2 FILLER_33_84 ();
  sg13cmos5l7t_decap_6 FILLER_34_1 ();
- sg13cmos5l7t_fill_1 FILLER_34_113 ();
- sg13cmos5l7t_decap_3 FILLER_34_145 ();
- sg13cmos5l7t_decap_3 FILLER_34_180 ();
- sg13cmos5l7t_fill_2 FILLER_34_183 ();
- sg13cmos5l7t_fill_2 FILLER_34_187 ();
- sg13cmos5l7t_fill_2 FILLER_34_192 ();
- sg13cmos5l7t_fill_1 FILLER_34_27 ();
- sg13cmos5l7t_decap_3 FILLER_34_33 ();
- sg13cmos5l7t_fill_1 FILLER_34_36 ();
+ sg13cmos5l7t_fill_2 FILLER_34_144 ();
+ sg13cmos5l7t_decap_6 FILLER_34_187 ();
+ sg13cmos5l7t_fill_1 FILLER_34_193 ();
+ sg13cmos5l7t_fill_1 FILLER_34_23 ();
  sg13cmos5l7t_decap_9 FILLER_34_39 ();
- sg13cmos5l7t_decap_6 FILLER_34_48 ();
- sg13cmos5l7t_fill_2 FILLER_34_54 ();
+ sg13cmos5l7t_decap_9 FILLER_34_48 ();
+ sg13cmos5l7t_decap_6 FILLER_34_57 ();
+ sg13cmos5l7t_fill_1 FILLER_34_63 ();
  sg13cmos5l7t_fill_1 FILLER_34_7 ();
- sg13cmos5l7t_decap_6 FILLER_34_72 ();
- sg13cmos5l7t_fill_1 FILLER_34_78 ();
- sg13cmos5l7t_fill_1 FILLER_34_87 ();
+ sg13cmos5l7t_decap_3 FILLER_34_72 ();
+ sg13cmos5l7t_fill_1 FILLER_34_75 ();
+ sg13cmos5l7t_fill_2 FILLER_34_80 ();
  sg13cmos5l7t_decap_6 FILLER_35_1 ();
- sg13cmos5l7t_fill_1 FILLER_35_101 ();
- sg13cmos5l7t_fill_2 FILLER_35_13 ();
- sg13cmos5l7t_fill_1 FILLER_35_150 ();
- sg13cmos5l7t_decap_3 FILLER_35_159 ();
- sg13cmos5l7t_decap_9 FILLER_35_177 ();
- sg13cmos5l7t_decap_3 FILLER_35_186 ();
+ sg13cmos5l7t_decap_6 FILLER_35_13 ();
+ sg13cmos5l7t_fill_1 FILLER_35_174 ();
+ sg13cmos5l7t_decap_6 FILLER_35_187 ();
+ sg13cmos5l7t_fill_1 FILLER_35_193 ();
  sg13cmos5l7t_decap_3 FILLER_35_27 ();
  sg13cmos5l7t_fill_1 FILLER_35_30 ();
  sg13cmos5l7t_decap_6 FILLER_35_37 ();
@@ -1202,17 +1184,14 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_decap_6 FILLER_35_67 ();
  sg13cmos5l7t_fill_1 FILLER_35_7 ();
  sg13cmos5l7t_fill_1 FILLER_35_73 ();
- sg13cmos5l7t_decap_6 FILLER_35_76 ();
- sg13cmos5l7t_decap_3 FILLER_35_88 ();
+ sg13cmos5l7t_decap_9 FILLER_35_76 ();
+ sg13cmos5l7t_decap_6 FILLER_35_85 ();
  sg13cmos5l7t_fill_1 FILLER_35_91 ();
- sg13cmos5l7t_decap_3 FILLER_35_98 ();
  sg13cmos5l7t_decap_9 FILLER_36_1 ();
  sg13cmos5l7t_fill_2 FILLER_36_10 ();
  sg13cmos5l7t_fill_1 FILLER_36_110 ();
- sg13cmos5l7t_fill_2 FILLER_36_123 ();
- sg13cmos5l7t_decap_3 FILLER_36_181 ();
- sg13cmos5l7t_fill_1 FILLER_36_184 ();
- sg13cmos5l7t_fill_2 FILLER_36_187 ();
+ sg13cmos5l7t_decap_6 FILLER_36_128 ();
+ sg13cmos5l7t_decap_6 FILLER_36_187 ();
  sg13cmos5l7t_fill_1 FILLER_36_193 ();
  sg13cmos5l7t_decap_3 FILLER_36_33 ();
  sg13cmos5l7t_fill_1 FILLER_36_36 ();
@@ -1225,10 +1204,8 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_decap_6 FILLER_37_1 ();
  sg13cmos5l7t_decap_3 FILLER_37_117 ();
  sg13cmos5l7t_fill_1 FILLER_37_125 ();
- sg13cmos5l7t_fill_1 FILLER_37_131 ();
- sg13cmos5l7t_fill_2 FILLER_37_158 ();
- sg13cmos5l7t_decap_9 FILLER_37_178 ();
- sg13cmos5l7t_fill_2 FILLER_37_187 ();
+ sg13cmos5l7t_fill_1 FILLER_37_147 ();
+ sg13cmos5l7t_decap_6 FILLER_37_187 ();
  sg13cmos5l7t_fill_1 FILLER_37_193 ();
  sg13cmos5l7t_fill_1 FILLER_37_29 ();
  sg13cmos5l7t_decap_6 FILLER_37_36 ();
@@ -1243,13 +1220,9 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_decap_6 FILLER_38_1 ();
  sg13cmos5l7t_decap_3 FILLER_38_107 ();
  sg13cmos5l7t_fill_1 FILLER_38_110 ();
- sg13cmos5l7t_fill_1 FILLER_38_120 ();
- sg13cmos5l7t_decap_3 FILLER_38_137 ();
- sg13cmos5l7t_fill_2 FILLER_38_140 ();
- sg13cmos5l7t_fill_2 FILLER_38_170 ();
- sg13cmos5l7t_decap_3 FILLER_38_181 ();
- sg13cmos5l7t_fill_1 FILLER_38_184 ();
- sg13cmos5l7t_fill_2 FILLER_38_187 ();
+ sg13cmos5l7t_decap_3 FILLER_38_120 ();
+ sg13cmos5l7t_fill_1 FILLER_38_163 ();
+ sg13cmos5l7t_decap_6 FILLER_38_187 ();
  sg13cmos5l7t_decap_3 FILLER_38_19 ();
  sg13cmos5l7t_fill_1 FILLER_38_193 ();
  sg13cmos5l7t_fill_1 FILLER_38_22 ();
@@ -1264,11 +1237,12 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_decap_6 FILLER_38_76 ();
  sg13cmos5l7t_fill_2 FILLER_38_82 ();
  sg13cmos5l7t_decap_6 FILLER_39_1 ();
- sg13cmos5l7t_decap_6 FILLER_39_111 ();
- sg13cmos5l7t_fill_1 FILLER_39_117 ();
+ sg13cmos5l7t_decap_9 FILLER_39_111 ();
  sg13cmos5l7t_decap_9 FILLER_39_12 ();
- sg13cmos5l7t_decap_6 FILLER_39_181 ();
- sg13cmos5l7t_fill_2 FILLER_39_187 ();
+ sg13cmos5l7t_fill_2 FILLER_39_150 ();
+ sg13cmos5l7t_fill_1 FILLER_39_172 ();
+ sg13cmos5l7t_decap_6 FILLER_39_187 ();
+ sg13cmos5l7t_fill_1 FILLER_39_193 ();
  sg13cmos5l7t_decap_9 FILLER_39_21 ();
  sg13cmos5l7t_decap_9 FILLER_39_30 ();
  sg13cmos5l7t_decap_9 FILLER_39_39 ();
@@ -1276,50 +1250,43 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_decap_9 FILLER_39_57 ();
  sg13cmos5l7t_fill_1 FILLER_39_66 ();
  sg13cmos5l7t_fill_1 FILLER_39_7 ();
- sg13cmos5l7t_decap_6 FILLER_39_76 ();
- sg13cmos5l7t_fill_1 FILLER_39_82 ();
- sg13cmos5l7t_decap_6 FILLER_3_1 ();
- sg13cmos5l7t_fill_2 FILLER_3_131 ();
- sg13cmos5l7t_fill_2 FILLER_3_137 ();
- sg13cmos5l7t_fill_1 FILLER_3_150 ();
- sg13cmos5l7t_fill_2 FILLER_3_159 ();
- sg13cmos5l7t_fill_1 FILLER_3_16 ();
- sg13cmos5l7t_fill_1 FILLER_3_177 ();
- sg13cmos5l7t_decap_6 FILLER_3_181 ();
- sg13cmos5l7t_fill_2 FILLER_3_187 ();
- sg13cmos5l7t_fill_1 FILLER_3_193 ();
- sg13cmos5l7t_decap_3 FILLER_3_53 ();
- sg13cmos5l7t_fill_1 FILLER_3_56 ();
+ sg13cmos5l7t_decap_9 FILLER_39_76 ();
+ sg13cmos5l7t_decap_3 FILLER_39_85 ();
+ sg13cmos5l7t_fill_2 FILLER_39_88 ();
+ sg13cmos5l7t_decap_9 FILLER_3_1 ();
+ sg13cmos5l7t_fill_1 FILLER_3_114 ();
+ sg13cmos5l7t_fill_1 FILLER_3_131 ();
+ sg13cmos5l7t_decap_3 FILLER_3_136 ();
+ sg13cmos5l7t_fill_1 FILLER_3_143 ();
+ sg13cmos5l7t_decap_9 FILLER_3_185 ();
+ sg13cmos5l7t_fill_2 FILLER_3_31 ();
+ sg13cmos5l7t_fill_2 FILLER_3_53 ();
  sg13cmos5l7t_fill_1 FILLER_3_67 ();
- sg13cmos5l7t_fill_1 FILLER_3_7 ();
- sg13cmos5l7t_fill_2 FILLER_3_83 ();
- sg13cmos5l7t_decap_6 FILLER_3_97 ();
+ sg13cmos5l7t_fill_1 FILLER_3_73 ();
+ sg13cmos5l7t_fill_1 FILLER_3_97 ();
  sg13cmos5l7t_decap_9 FILLER_40_1 ();
  sg13cmos5l7t_decap_9 FILLER_40_10 ();
- sg13cmos5l7t_decap_3 FILLER_40_100 ();
- sg13cmos5l7t_fill_1 FILLER_40_103 ();
  sg13cmos5l7t_decap_6 FILLER_40_120 ();
- sg13cmos5l7t_fill_1 FILLER_40_141 ();
- sg13cmos5l7t_decap_6 FILLER_40_178 ();
- sg13cmos5l7t_fill_1 FILLER_40_184 ();
- sg13cmos5l7t_fill_2 FILLER_40_187 ();
+ sg13cmos5l7t_decap_3 FILLER_40_149 ();
+ sg13cmos5l7t_fill_1 FILLER_40_180 ();
+ sg13cmos5l7t_decap_6 FILLER_40_187 ();
  sg13cmos5l7t_decap_9 FILLER_40_19 ();
+ sg13cmos5l7t_fill_1 FILLER_40_193 ();
  sg13cmos5l7t_decap_9 FILLER_40_28 ();
  sg13cmos5l7t_decap_9 FILLER_40_39 ();
  sg13cmos5l7t_decap_9 FILLER_40_48 ();
  sg13cmos5l7t_decap_9 FILLER_40_57 ();
  sg13cmos5l7t_decap_9 FILLER_40_71 ();
  sg13cmos5l7t_fill_1 FILLER_40_80 ();
- sg13cmos5l7t_decap_3 FILLER_40_89 ();
  sg13cmos5l7t_decap_9 FILLER_41_1 ();
  sg13cmos5l7t_decap_9 FILLER_41_10 ();
  sg13cmos5l7t_fill_1 FILLER_41_112 ();
- sg13cmos5l7t_fill_1 FILLER_41_122 ();
- sg13cmos5l7t_fill_1 FILLER_41_147 ();
- sg13cmos5l7t_decap_3 FILLER_41_171 ();
- sg13cmos5l7t_decap_6 FILLER_41_181 ();
- sg13cmos5l7t_fill_2 FILLER_41_187 ();
+ sg13cmos5l7t_decap_3 FILLER_41_122 ();
+ sg13cmos5l7t_fill_2 FILLER_41_125 ();
+ sg13cmos5l7t_fill_1 FILLER_41_142 ();
+ sg13cmos5l7t_decap_6 FILLER_41_187 ();
  sg13cmos5l7t_decap_3 FILLER_41_19 ();
+ sg13cmos5l7t_fill_1 FILLER_41_193 ();
  sg13cmos5l7t_decap_9 FILLER_41_25 ();
  sg13cmos5l7t_fill_1 FILLER_41_34 ();
  sg13cmos5l7t_decap_9 FILLER_41_45 ();
@@ -1334,11 +1301,11 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_decap_6 FILLER_42_120 ();
  sg13cmos5l7t_fill_2 FILLER_42_126 ();
  sg13cmos5l7t_decap_3 FILLER_42_138 ();
- sg13cmos5l7t_fill_1 FILLER_42_152 ();
+ sg13cmos5l7t_decap_3 FILLER_42_159 ();
  sg13cmos5l7t_fill_2 FILLER_42_16 ();
- sg13cmos5l7t_fill_2 FILLER_42_160 ();
- sg13cmos5l7t_decap_6 FILLER_42_179 ();
- sg13cmos5l7t_fill_2 FILLER_42_187 ();
+ sg13cmos5l7t_decap_3 FILLER_42_182 ();
+ sg13cmos5l7t_decap_6 FILLER_42_187 ();
+ sg13cmos5l7t_fill_1 FILLER_42_193 ();
  sg13cmos5l7t_fill_2 FILLER_42_26 ();
  sg13cmos5l7t_fill_2 FILLER_42_35 ();
  sg13cmos5l7t_fill_1 FILLER_42_39 ();
@@ -1354,8 +1321,10 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_decap_6 FILLER_43_123 ();
  sg13cmos5l7t_fill_2 FILLER_43_129 ();
  sg13cmos5l7t_fill_2 FILLER_43_14 ();
+ sg13cmos5l7t_decap_3 FILLER_43_144 ();
+ sg13cmos5l7t_fill_1 FILLER_43_147 ();
  sg13cmos5l7t_fill_1 FILLER_43_150 ();
- sg13cmos5l7t_decap_9 FILLER_43_176 ();
+ sg13cmos5l7t_fill_2 FILLER_43_163 ();
  sg13cmos5l7t_decap_9 FILLER_43_185 ();
  sg13cmos5l7t_fill_2 FILLER_43_19 ();
  sg13cmos5l7t_decap_6 FILLER_43_27 ();
@@ -1370,10 +1339,12 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_decap_9 FILLER_43_99 ();
  sg13cmos5l7t_decap_9 FILLER_44_1 ();
  sg13cmos5l7t_decap_9 FILLER_44_10 ();
- sg13cmos5l7t_decap_9 FILLER_44_171 ();
- sg13cmos5l7t_decap_3 FILLER_44_180 ();
- sg13cmos5l7t_fill_2 FILLER_44_183 ();
- sg13cmos5l7t_fill_2 FILLER_44_187 ();
+ sg13cmos5l7t_decap_9 FILLER_44_113 ();
+ sg13cmos5l7t_decap_9 FILLER_44_122 ();
+ sg13cmos5l7t_decap_3 FILLER_44_131 ();
+ sg13cmos5l7t_fill_1 FILLER_44_134 ();
+ sg13cmos5l7t_fill_1 FILLER_44_184 ();
+ sg13cmos5l7t_decap_6 FILLER_44_187 ();
  sg13cmos5l7t_decap_9 FILLER_44_19 ();
  sg13cmos5l7t_fill_1 FILLER_44_193 ();
  sg13cmos5l7t_decap_9 FILLER_44_28 ();
@@ -1391,12 +1362,13 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_decap_3 FILLER_45_110 ();
  sg13cmos5l7t_decap_9 FILLER_45_116 ();
  sg13cmos5l7t_decap_3 FILLER_45_128 ();
- sg13cmos5l7t_decap_6 FILLER_45_134 ();
- sg13cmos5l7t_decap_3 FILLER_45_167 ();
- sg13cmos5l7t_fill_2 FILLER_45_170 ();
+ sg13cmos5l7t_decap_3 FILLER_45_134 ();
+ sg13cmos5l7t_decap_3 FILLER_45_146 ();
+ sg13cmos5l7t_fill_1 FILLER_45_149 ();
+ sg13cmos5l7t_fill_1 FILLER_45_171 ();
  sg13cmos5l7t_fill_2 FILLER_45_175 ();
- sg13cmos5l7t_decap_6 FILLER_45_182 ();
- sg13cmos5l7t_fill_2 FILLER_45_188 ();
+ sg13cmos5l7t_fill_2 FILLER_45_182 ();
+ sg13cmos5l7t_decap_6 FILLER_45_187 ();
  sg13cmos5l7t_decap_9 FILLER_45_19 ();
  sg13cmos5l7t_fill_1 FILLER_45_193 ();
  sg13cmos5l7t_decap_6 FILLER_45_28 ();
@@ -1410,71 +1382,59 @@ module tt_um_pettit_adpcm_player (clk,
  sg13cmos5l7t_decap_9 FILLER_45_83 ();
  sg13cmos5l7t_decap_9 FILLER_45_92 ();
  sg13cmos5l7t_decap_6 FILLER_4_1 ();
- sg13cmos5l7t_fill_1 FILLER_4_148 ();
- sg13cmos5l7t_fill_2 FILLER_4_153 ();
- sg13cmos5l7t_decap_3 FILLER_4_181 ();
- sg13cmos5l7t_fill_1 FILLER_4_184 ();
- sg13cmos5l7t_fill_2 FILLER_4_187 ();
+ sg13cmos5l7t_decap_3 FILLER_4_129 ();
+ sg13cmos5l7t_fill_1 FILLER_4_136 ();
+ sg13cmos5l7t_decap_6 FILLER_4_187 ();
  sg13cmos5l7t_fill_1 FILLER_4_193 ();
  sg13cmos5l7t_fill_2 FILLER_4_35 ();
+ sg13cmos5l7t_fill_1 FILLER_4_43 ();
  sg13cmos5l7t_fill_2 FILLER_4_7 ();
- sg13cmos5l7t_decap_3 FILLER_4_83 ();
+ sg13cmos5l7t_fill_1 FILLER_4_85 ();
  sg13cmos5l7t_decap_6 FILLER_5_1 ();
- sg13cmos5l7t_fill_1 FILLER_5_115 ();
- sg13cmos5l7t_fill_2 FILLER_5_142 ();
- sg13cmos5l7t_fill_1 FILLER_5_150 ();
- sg13cmos5l7t_decap_6 FILLER_5_181 ();
- sg13cmos5l7t_fill_2 FILLER_5_187 ();
+ sg13cmos5l7t_fill_1 FILLER_5_122 ();
+ sg13cmos5l7t_fill_1 FILLER_5_131 ();
+ sg13cmos5l7t_decap_9 FILLER_5_184 ();
  sg13cmos5l7t_fill_1 FILLER_5_193 ();
- sg13cmos5l7t_fill_2 FILLER_5_61 ();
- sg13cmos5l7t_fill_1 FILLER_5_7 ();
- sg13cmos5l7t_fill_1 FILLER_5_70 ();
- sg13cmos5l7t_fill_2 FILLER_5_88 ();
+ sg13cmos5l7t_decap_3 FILLER_5_36 ();
+ sg13cmos5l7t_fill_1 FILLER_5_51 ();
+ sg13cmos5l7t_fill_2 FILLER_5_7 ();
+ sg13cmos5l7t_fill_1 FILLER_5_76 ();
  sg13cmos5l7t_decap_6 FILLER_6_1 ();
- sg13cmos5l7t_fill_1 FILLER_6_110 ();
- sg13cmos5l7t_fill_2 FILLER_6_154 ();
- sg13cmos5l7t_decap_3 FILLER_6_181 ();
+ sg13cmos5l7t_fill_1 FILLER_6_103 ();
+ sg13cmos5l7t_decap_3 FILLER_6_175 ();
+ sg13cmos5l7t_fill_1 FILLER_6_178 ();
  sg13cmos5l7t_fill_1 FILLER_6_184 ();
  sg13cmos5l7t_decap_6 FILLER_6_187 ();
  sg13cmos5l7t_fill_1 FILLER_6_193 ();
- sg13cmos5l7t_fill_2 FILLER_6_53 ();
- sg13cmos5l7t_fill_2 FILLER_6_7 ();
- sg13cmos5l7t_fill_1 FILLER_6_74 ();
- sg13cmos5l7t_decap_3 FILLER_6_93 ();
- sg13cmos5l7t_fill_2 FILLER_6_96 ();
- sg13cmos5l7t_decap_6 FILLER_7_1 ();
- sg13cmos5l7t_decap_3 FILLER_7_111 ();
- sg13cmos5l7t_fill_1 FILLER_7_114 ();
- sg13cmos5l7t_fill_1 FILLER_7_121 ();
- sg13cmos5l7t_fill_1 FILLER_7_139 ();
- sg13cmos5l7t_fill_1 FILLER_7_154 ();
- sg13cmos5l7t_decap_9 FILLER_7_181 ();
- sg13cmos5l7t_decap_3 FILLER_7_190 ();
+ sg13cmos5l7t_fill_1 FILLER_6_22 ();
+ sg13cmos5l7t_fill_1 FILLER_6_7 ();
+ sg13cmos5l7t_decap_3 FILLER_6_79 ();
+ sg13cmos5l7t_fill_1 FILLER_6_82 ();
+ sg13cmos5l7t_decap_9 FILLER_7_1 ();
+ sg13cmos5l7t_fill_1 FILLER_7_10 ();
+ sg13cmos5l7t_fill_1 FILLER_7_147 ();
+ sg13cmos5l7t_decap_9 FILLER_7_184 ();
  sg13cmos5l7t_fill_1 FILLER_7_193 ();
- sg13cmos5l7t_fill_1 FILLER_7_29 ();
- sg13cmos5l7t_fill_1 FILLER_7_7 ();
  sg13cmos5l7t_fill_1 FILLER_7_92 ();
- sg13cmos5l7t_decap_6 FILLER_8_1 ();
- sg13cmos5l7t_fill_1 FILLER_8_110 ();
- sg13cmos5l7t_fill_2 FILLER_8_141 ();
- sg13cmos5l7t_fill_1 FILLER_8_159 ();
- sg13cmos5l7t_decap_3 FILLER_8_181 ();
- sg13cmos5l7t_fill_1 FILLER_8_184 ();
+ sg13cmos5l7t_decap_9 FILLER_8_1 ();
+ sg13cmos5l7t_fill_2 FILLER_8_137 ();
+ sg13cmos5l7t_fill_2 FILLER_8_159 ();
+ sg13cmos5l7t_decap_3 FILLER_8_182 ();
  sg13cmos5l7t_decap_6 FILLER_8_187 ();
  sg13cmos5l7t_fill_1 FILLER_8_193 ();
- sg13cmos5l7t_fill_1 FILLER_8_36 ();
- sg13cmos5l7t_decap_3 FILLER_8_47 ();
- sg13cmos5l7t_fill_1 FILLER_8_7 ();
+ sg13cmos5l7t_fill_2 FILLER_8_22 ();
+ sg13cmos5l7t_decap_3 FILLER_8_63 ();
+ sg13cmos5l7t_fill_2 FILLER_8_87 ();
  sg13cmos5l7t_decap_6 FILLER_9_1 ();
- sg13cmos5l7t_fill_1 FILLER_9_107 ();
- sg13cmos5l7t_fill_2 FILLER_9_133 ();
- sg13cmos5l7t_fill_1 FILLER_9_175 ();
- sg13cmos5l7t_decap_9 FILLER_9_181 ();
- sg13cmos5l7t_decap_3 FILLER_9_190 ();
+ sg13cmos5l7t_fill_1 FILLER_9_111 ();
+ sg13cmos5l7t_decap_3 FILLER_9_145 ();
+ sg13cmos5l7t_fill_1 FILLER_9_150 ();
+ sg13cmos5l7t_fill_2 FILLER_9_163 ();
+ sg13cmos5l7t_fill_2 FILLER_9_172 ();
+ sg13cmos5l7t_decap_9 FILLER_9_184 ();
  sg13cmos5l7t_fill_1 FILLER_9_193 ();
- sg13cmos5l7t_decap_3 FILLER_9_64 ();
+ sg13cmos5l7t_fill_2 FILLER_9_65 ();
  sg13cmos5l7t_fill_1 FILLER_9_7 ();
- sg13cmos5l7t_fill_1 FILLER_9_93 ();
  sg13cmos5l7t_fill_1 PHY_EDGE_ROW_0_Left_46 ();
  sg13cmos5l7t_fill_1 PHY_EDGE_ROW_0_Right_0 ();
  sg13cmos5l7t_fill_1 PHY_EDGE_ROW_10_Left_56 ();
@@ -3603,7 +3563,7 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(net13),
     .Q(host_q));
  sg13cmos5l7t_dfrtp_1 _1128_ (.D(host_q),
-    .CLK(clknet_5_19__leaf_clk),
+    .CLK(clknet_5_16__leaf_clk),
     .RESET_B(net13),
     .Q(host_qq));
  sg13cmos5l7t_dfrtp_1 _1129_ (.D(ui_in[0]),
@@ -3615,43 +3575,43 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(net15),
     .Q(\s1[1] ));
  sg13cmos5l7t_dfrtp_1 _1131_ (.D(ui_in[2]),
-    .CLK(clknet_5_22__leaf_clk),
+    .CLK(clknet_5_19__leaf_clk),
     .RESET_B(net14),
     .Q(\s1[2] ));
  sg13cmos5l7t_dfrtp_1 _1132_ (.D(ui_in[4]),
     .CLK(clknet_5_22__leaf_clk),
     .RESET_B(net14),
     .Q(\s1[3] ));
- sg13cmos5l7t_dfrtp_1 _1133_ (.D(net27),
-    .CLK(clknet_5_25__leaf_clk),
+ sg13cmos5l7t_dfrtp_1 _1133_ (.D(net36),
+    .CLK(clknet_5_19__leaf_clk),
     .RESET_B(net15),
     .Q(\s2[0] ));
- sg13cmos5l7t_dfrtp_1 _1134_ (.D(net52),
+ sg13cmos5l7t_dfrtp_1 _1134_ (.D(net50),
     .CLK(clknet_5_19__leaf_clk),
     .RESET_B(net14),
     .Q(\s2[1] ));
- sg13cmos5l7t_dfrtp_1 _1135_ (.D(net53),
+ sg13cmos5l7t_dfrtp_1 _1135_ (.D(net30),
     .CLK(clknet_5_22__leaf_clk),
     .RESET_B(net14),
     .Q(\s2[2] ));
- sg13cmos5l7t_dfrtp_1 _1136_ (.D(net28),
+ sg13cmos5l7t_dfrtp_1 _1136_ (.D(net31),
     .CLK(clknet_5_30__leaf_clk),
     .RESET_B(net14),
     .Q(\s2[3] ));
- sg13cmos5l7t_dfrtp_1 _1137_ (.D(net51),
-    .CLK(clknet_5_27__leaf_clk),
+ sg13cmos5l7t_dfrtp_1 _1137_ (.D(net38),
+    .CLK(clknet_5_25__leaf_clk),
     .RESET_B(net15),
     .Q(\s3[0] ));
- sg13cmos5l7t_dfrtp_1 _1138_ (.D(net39),
-    .CLK(clknet_5_31__leaf_clk),
+ sg13cmos5l7t_dfrtp_1 _1138_ (.D(net37),
+    .CLK(clknet_5_28__leaf_clk),
     .RESET_B(net14),
     .Q(\s3[1] ));
- sg13cmos5l7t_dfrtp_1 _1139_ (.D(net44),
-    .CLK(clknet_5_27__leaf_clk),
+ sg13cmos5l7t_dfrtp_1 _1139_ (.D(net45),
+    .CLK(clknet_5_25__leaf_clk),
     .RESET_B(net14),
     .Q(\s3[2] ));
- sg13cmos5l7t_dfrtp_1 _1140_ (.D(net48),
-    .CLK(clknet_5_27__leaf_clk),
+ sg13cmos5l7t_dfrtp_1 _1140_ (.D(\s2[3] ),
+    .CLK(clknet_5_30__leaf_clk),
     .RESET_B(net14),
     .Q(\s3[3] ));
  sg13cmos5l7t_dfrtp_1 _1141_ (.D(_0008_),
@@ -3663,7 +3623,7 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(net15),
     .Q(\state[1] ));
  sg13cmos5l7t_dfrtp_1 _1143_ (.D(_0010_),
-    .CLK(clknet_5_16__leaf_clk),
+    .CLK(clknet_5_17__leaf_clk),
     .RESET_B(net13),
     .Q(\state[2] ));
  sg13cmos5l7t_dfrtp_1 _1144_ (.D(_0000_),
@@ -3699,7 +3659,7 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(rst_n),
     .Q(uo_out[1]));
  sg13cmos5l7t_dfrtp_1 _1152_ (.D(_0014_),
-    .CLK(clknet_5_29__leaf_clk),
+    .CLK(clknet_5_28__leaf_clk),
     .RESET_B(net14),
     .Q(uo_out[2]));
  sg13cmos5l7t_dfrtp_1 _1153_ (.D(_0015_),
@@ -3719,11 +3679,11 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(rst_n),
     .Q(\dec.i[0] ));
  sg13cmos5l7t_dfrtp_1 _1157_ (.D(_0557_),
-    .CLK(clknet_5_15__leaf_clk),
+    .CLK(clknet_5_10__leaf_clk),
     .RESET_B(rst_n),
     .Q(\dec.i[1] ));
  sg13cmos5l7t_dfrtp_1 _1158_ (.D(_0558_),
-    .CLK(clknet_5_15__leaf_clk),
+    .CLK(clknet_5_10__leaf_clk),
     .RESET_B(rst_n),
     .Q(\dec.i[2] ));
  sg13cmos5l7t_dfrtp_1 _1159_ (.D(_0559_),
@@ -3731,7 +3691,7 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(rst_n),
     .Q(\dec.i[3] ));
  sg13cmos5l7t_dfrtp_1 _1160_ (.D(_0560_),
-    .CLK(clknet_5_12__leaf_clk),
+    .CLK(clknet_5_24__leaf_clk),
     .RESET_B(rst_n),
     .Q(\dec.ramp[4] ));
  sg13cmos5l7t_dfrtp_1 _1161_ (.D(_0022_),
@@ -3739,107 +3699,107 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(net12),
     .Q(\dec.pend ));
  sg13cmos5l7t_dfrtp_1 _1162_ (.D(_0021_),
-    .CLK(clknet_5_24__leaf_clk),
+    .CLK(clknet_5_18__leaf_clk),
     .RESET_B(net12),
     .Q(\dec.again ));
- sg13cmos5l7t_dfxtp_1 _1163_ (.D(net29),
+ sg13cmos5l7t_dfxtp_1 _1163_ (.D(net21),
     .CLK(clknet_5_26__leaf_clk),
     .Q(\dec.pred[0] ));
- sg13cmos5l7t_dfxtp_1 _1164_ (.D(net40),
-    .CLK(clknet_5_25__leaf_clk),
+ sg13cmos5l7t_dfxtp_1 _1164_ (.D(net32),
+    .CLK(clknet_5_24__leaf_clk),
     .Q(\dec.pred[1] ));
- sg13cmos5l7t_dfxtp_1 _1165_ (.D(net41),
+ sg13cmos5l7t_dfxtp_1 _1165_ (.D(net27),
     .CLK(clknet_5_25__leaf_clk),
     .Q(\dec.pred[2] ));
- sg13cmos5l7t_dfxtp_1 _1166_ (.D(net22),
-    .CLK(clknet_5_25__leaf_clk),
+ sg13cmos5l7t_dfxtp_1 _1166_ (.D(net43),
+    .CLK(clknet_5_27__leaf_clk),
     .Q(\dec.pred[3] ));
- sg13cmos5l7t_dfxtp_1 _1167_ (.D(net30),
-    .CLK(clknet_5_19__leaf_clk),
+ sg13cmos5l7t_dfxtp_1 _1167_ (.D(net24),
+    .CLK(clknet_5_27__leaf_clk),
     .Q(\dec.pred[4] ));
- sg13cmos5l7t_dfxtp_1 _1168_ (.D(net32),
+ sg13cmos5l7t_dfxtp_1 _1168_ (.D(net41),
     .CLK(clknet_5_30__leaf_clk),
     .Q(\dec.pred[5] ));
- sg13cmos5l7t_dfxtp_1 _1169_ (.D(net50),
-    .CLK(clknet_5_28__leaf_clk),
+ sg13cmos5l7t_dfxtp_1 _1169_ (.D(\dec.pred[7] ),
+    .CLK(clknet_5_31__leaf_clk),
     .Q(\dec.pred[6] ));
- sg13cmos5l7t_dfxtp_1 _1170_ (.D(\dec.pred[8] ),
+ sg13cmos5l7t_dfxtp_1 _1170_ (.D(net52),
     .CLK(clknet_5_31__leaf_clk),
     .Q(\dec.pred[7] ));
- sg13cmos5l7t_dfxtp_1 _1171_ (.D(\dec.pred[9] ),
-    .CLK(clknet_5_31__leaf_clk),
+ sg13cmos5l7t_dfxtp_1 _1171_ (.D(net49),
+    .CLK(clknet_5_28__leaf_clk),
     .Q(\dec.pred[8] ));
- sg13cmos5l7t_dfxtp_1 _1172_ (.D(\dec.pred[10] ),
-    .CLK(clknet_5_31__leaf_clk),
+ sg13cmos5l7t_dfxtp_1 _1172_ (.D(net48),
+    .CLK(clknet_5_30__leaf_clk),
     .Q(\dec.pred[9] ));
  sg13cmos5l7t_dfxtp_1 _1173_ (.D(\dec.pred[11] ),
-    .CLK(clknet_5_30__leaf_clk),
+    .CLK(clknet_5_31__leaf_clk),
     .Q(\dec.pred[10] ));
- sg13cmos5l7t_dfxtp_1 _1174_ (.D(net36),
+ sg13cmos5l7t_dfxtp_1 _1174_ (.D(net46),
     .CLK(clknet_5_30__leaf_clk),
     .Q(\dec.pred[11] ));
- sg13cmos5l7t_dfxtp_1 _1175_ (.D(net49),
+ sg13cmos5l7t_dfxtp_1 _1175_ (.D(\dec.pred[13] ),
     .CLK(clknet_5_27__leaf_clk),
     .Q(\dec.pred[12] ));
- sg13cmos5l7t_dfxtp_1 _1176_ (.D(\dec.pred[14] ),
+ sg13cmos5l7t_dfxtp_1 _1176_ (.D(net53),
     .CLK(clknet_5_26__leaf_clk),
     .Q(\dec.pred[13] ));
- sg13cmos5l7t_dfxtp_1 _1177_ (.D(net37),
+ sg13cmos5l7t_dfxtp_1 _1177_ (.D(net35),
     .CLK(clknet_5_27__leaf_clk),
     .Q(\dec.pred[14] ));
  sg13cmos5l7t_dfxtp_1 _1178_ (.D(_0016_),
     .CLK(clknet_5_25__leaf_clk),
     .Q(\dec.pred[15] ));
- sg13cmos5l7t_dfxtp_1 _1179_ (.D(net34),
-    .CLK(clknet_5_8__leaf_clk),
+ sg13cmos5l7t_dfxtp_1 _1179_ (.D(net47),
+    .CLK(clknet_5_13__leaf_clk),
     .Q(\dec.step[0] ));
  sg13cmos5l7t_dfxtp_1 _1180_ (.D(net33),
-    .CLK(clknet_5_10__leaf_clk),
+    .CLK(clknet_5_12__leaf_clk),
     .Q(\dec.step[1] ));
- sg13cmos5l7t_dfxtp_1 _1181_ (.D(net38),
-    .CLK(clknet_5_14__leaf_clk),
-    .Q(\dec.step[2] ));
- sg13cmos5l7t_dfxtp_1 _1182_ (.D(net35),
+ sg13cmos5l7t_dfxtp_1 _1181_ (.D(net51),
     .CLK(clknet_5_11__leaf_clk),
+    .Q(\dec.step[2] ));
+ sg13cmos5l7t_dfxtp_1 _1182_ (.D(\dec.step[4] ),
+    .CLK(clknet_5_10__leaf_clk),
     .Q(\dec.step[3] ));
- sg13cmos5l7t_dfxtp_1 _1183_ (.D(net45),
-    .CLK(clknet_5_14__leaf_clk),
+ sg13cmos5l7t_dfxtp_1 _1183_ (.D(net23),
+    .CLK(clknet_5_10__leaf_clk),
     .Q(\dec.step[4] ));
- sg13cmos5l7t_dfxtp_1 _1184_ (.D(net26),
+ sg13cmos5l7t_dfxtp_1 _1184_ (.D(net42),
     .CLK(clknet_5_14__leaf_clk),
     .Q(\dec.step[5] ));
- sg13cmos5l7t_dfxtp_1 _1185_ (.D(net47),
-    .CLK(clknet_5_11__leaf_clk),
+ sg13cmos5l7t_dfxtp_1 _1185_ (.D(net44),
+    .CLK(clknet_5_14__leaf_clk),
     .Q(\dec.step[6] ));
- sg13cmos5l7t_dfxtp_1 _1186_ (.D(net25),
-    .CLK(clknet_5_11__leaf_clk),
+ sg13cmos5l7t_dfxtp_1 _1186_ (.D(net26),
+    .CLK(clknet_5_14__leaf_clk),
     .Q(\dec.step[7] ));
- sg13cmos5l7t_dfxtp_1 _1187_ (.D(net23),
-    .CLK(clknet_5_14__leaf_clk),
-    .Q(\dec.step[8] ));
- sg13cmos5l7t_dfxtp_1 _1188_ (.D(net21),
-    .CLK(clknet_5_10__leaf_clk),
-    .Q(\dec.step[9] ));
- sg13cmos5l7t_dfxtp_1 _1189_ (.D(net43),
+ sg13cmos5l7t_dfxtp_1 _1187_ (.D(net39),
     .CLK(clknet_5_15__leaf_clk),
-    .Q(\dec.step[10] ));
- sg13cmos5l7t_dfxtp_1 _1190_ (.D(net24),
+    .Q(\dec.step[8] ));
+ sg13cmos5l7t_dfxtp_1 _1188_ (.D(net29),
     .CLK(clknet_5_14__leaf_clk),
+    .Q(\dec.step[9] ));
+ sg13cmos5l7t_dfxtp_1 _1189_ (.D(net34),
+    .CLK(clknet_5_10__leaf_clk),
+    .Q(\dec.step[10] ));
+ sg13cmos5l7t_dfxtp_1 _1190_ (.D(net40),
+    .CLK(clknet_5_11__leaf_clk),
     .Q(\dec.step[11] ));
- sg13cmos5l7t_dfxtp_1 _1191_ (.D(net31),
+ sg13cmos5l7t_dfxtp_1 _1191_ (.D(net28),
     .CLK(clknet_5_11__leaf_clk),
     .Q(\dec.step[12] ));
- sg13cmos5l7t_dfxtp_1 _1192_ (.D(net46),
-    .CLK(clknet_5_10__leaf_clk),
+ sg13cmos5l7t_dfxtp_1 _1192_ (.D(net25),
+    .CLK(clknet_5_14__leaf_clk),
     .Q(\dec.step[13] ));
- sg13cmos5l7t_dfxtp_1 _1193_ (.D(net42),
-    .CLK(clknet_5_10__leaf_clk),
+ sg13cmos5l7t_dfxtp_1 _1193_ (.D(net22),
+    .CLK(clknet_5_12__leaf_clk),
     .Q(\dec.step[14] ));
  sg13cmos5l7t_dfxtp_1 _1194_ (.D(_0017_),
-    .CLK(clknet_5_10__leaf_clk),
+    .CLK(clknet_5_11__leaf_clk),
     .Q(\dec.step[15] ));
  sg13cmos5l7t_dfxtp_1 _1195_ (.D(\dec.cout ),
-    .CLK(clknet_5_12__leaf_clk),
+    .CLK(clknet_5_9__leaf_clk),
     .Q(\dec.cy ));
  sg13cmos5l7t_dfxtp_1 _1196_ (.D(_0018_),
     .CLK(clknet_5_29__leaf_clk),
@@ -3849,7 +3809,7 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(net15),
     .Q(_0023_));
  sg13cmos5l7t_dfrtp_1 _1198_ (.D(_0019_),
-    .CLK(clknet_5_17__leaf_clk),
+    .CLK(clknet_5_20__leaf_clk),
     .RESET_B(net15),
     .Q(\what[1] ));
  sg13cmos5l7t_dfrtp_1 _1199_ (.D(_0020_),
@@ -3866,7 +3826,7 @@ module tt_um_pettit_adpcm_player (clk,
     .CLK(clknet_5_23__leaf_clk),
     .Q(\code[2] ));
  sg13cmos5l7t_dfxtp_1 _1203_ (.D(_0042_),
-    .CLK(clknet_5_20__leaf_clk),
+    .CLK(clknet_5_22__leaf_clk),
     .Q(\code[3] ));
  sg13cmos5l7t_dfxtp_1 _1204_ (.D(_0043_),
     .CLK(clknet_5_7__leaf_clk),
@@ -3875,13 +3835,13 @@ module tt_um_pettit_adpcm_player (clk,
     .CLK(clknet_5_16__leaf_clk),
     .Q(\hp1[1] ));
  sg13cmos5l7t_dfxtp_1 _1206_ (.D(_0044_),
-    .CLK(clknet_5_9__leaf_clk),
+    .CLK(clknet_5_8__leaf_clk),
     .Q(\hp1[2] ));
  sg13cmos5l7t_dfxtp_1 _1207_ (.D(_0045_),
     .CLK(clknet_5_6__leaf_clk),
     .Q(\hp1[3] ));
  sg13cmos5l7t_dfxtp_1 _1208_ (.D(_0074_),
-    .CLK(clknet_5_7__leaf_clk),
+    .CLK(clknet_5_6__leaf_clk),
     .Q(\hp1[4] ));
  sg13cmos5l7t_dfxtp_1 _1209_ (.D(_0046_),
     .CLK(clknet_5_7__leaf_clk),
@@ -3890,16 +3850,16 @@ module tt_um_pettit_adpcm_player (clk,
     .CLK(clknet_5_13__leaf_clk),
     .Q(\hp1[6] ));
  sg13cmos5l7t_dfxtp_1 _1211_ (.D(_0075_),
-    .CLK(clknet_5_9__leaf_clk),
+    .CLK(clknet_5_8__leaf_clk),
     .Q(\hp1[7] ));
  sg13cmos5l7t_dfxtp_1 _1212_ (.D(_0048_),
     .CLK(clknet_5_6__leaf_clk),
     .Q(\hp1[8] ));
  sg13cmos5l7t_dfxtp_1 _1213_ (.D(_0049_),
-    .CLK(clknet_5_9__leaf_clk),
+    .CLK(clknet_5_13__leaf_clk),
     .Q(\hp1[9] ));
  sg13cmos5l7t_dfxtp_1 _1214_ (.D(_0068_),
-    .CLK(clknet_5_3__leaf_clk),
+    .CLK(clknet_5_1__leaf_clk),
     .Q(\hp1[10] ));
  sg13cmos5l7t_dfxtp_1 _1215_ (.D(_0050_),
     .CLK(clknet_5_4__leaf_clk),
@@ -3908,10 +3868,10 @@ module tt_um_pettit_adpcm_player (clk,
     .CLK(clknet_5_1__leaf_clk),
     .Q(\hp1[12] ));
  sg13cmos5l7t_dfxtp_1 _1217_ (.D(_0077_),
-    .CLK(clknet_5_0__leaf_clk),
+    .CLK(clknet_5_3__leaf_clk),
     .Q(\hp1[13] ));
  sg13cmos5l7t_dfxtp_1 _1218_ (.D(_0052_),
-    .CLK(clknet_5_1__leaf_clk),
+    .CLK(clknet_5_3__leaf_clk),
     .Q(\hp1[14] ));
  sg13cmos5l7t_dfxtp_1 _1219_ (.D(_0053_),
     .CLK(clknet_5_4__leaf_clk),
@@ -3921,7 +3881,7 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(net14),
     .Q(bad));
  sg13cmos5l7t_dfrtp_1 _1221_ (.D(_0054_),
-    .CLK(clknet_5_24__leaf_clk),
+    .CLK(clknet_5_25__leaf_clk),
     .RESET_B(net15),
     .Q(\dec.mute ));
  sg13cmos5l7t_dfrtp_1 _1222_ (.D(_0055_),
@@ -3949,19 +3909,19 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(net13),
     .Q(\pace[1] ));
  sg13cmos5l7t_dfrtp_1 _1228_ (.D(_0071_),
-    .CLK(clknet_5_18__leaf_clk),
+    .CLK(clknet_5_8__leaf_clk),
     .RESET_B(net13),
     .Q(\pace[2] ));
  sg13cmos5l7t_dfrtp_1 _1229_ (.D(_0104_),
-    .CLK(clknet_5_13__leaf_clk),
+    .CLK(clknet_5_9__leaf_clk),
     .RESET_B(net13),
     .Q(\pace[3] ));
  sg13cmos5l7t_dfrtp_1 _1230_ (.D(_0031_),
-    .CLK(clknet_5_13__leaf_clk),
+    .CLK(clknet_5_9__leaf_clk),
     .RESET_B(net13),
     .Q(\pace[4] ));
  sg13cmos5l7t_dfrtp_1 _1231_ (.D(_0103_),
-    .CLK(clknet_5_9__leaf_clk),
+    .CLK(clknet_5_8__leaf_clk),
     .RESET_B(net12),
     .Q(\pace[5] ));
  sg13cmos5l7t_dfrtp_1 _1232_ (.D(_0078_),
@@ -3969,19 +3929,19 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(net12),
     .Q(\pace[6] ));
  sg13cmos5l7t_dfrtp_1 _1233_ (.D(_0039_),
-    .CLK(clknet_5_8__leaf_clk),
+    .CLK(clknet_5_15__leaf_clk),
     .RESET_B(net12),
     .Q(\pace[7] ));
  sg13cmos5l7t_dfrtp_1 _1234_ (.D(_0102_),
-    .CLK(clknet_5_8__leaf_clk),
+    .CLK(clknet_5_12__leaf_clk),
     .RESET_B(net12),
     .Q(\pace[8] ));
  sg13cmos5l7t_dfrtp_1 _1235_ (.D(_0079_),
-    .CLK(clknet_5_8__leaf_clk),
+    .CLK(clknet_5_12__leaf_clk),
     .RESET_B(net12),
     .Q(\pace[9] ));
  sg13cmos5l7t_dfrtp_1 _1236_ (.D(_0101_),
-    .CLK(clknet_5_8__leaf_clk),
+    .CLK(clknet_5_12__leaf_clk),
     .RESET_B(net12),
     .Q(\pace[10] ));
  sg13cmos5l7t_dfrtp_1 _1237_ (.D(_0080_),
@@ -3993,15 +3953,15 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(net12),
     .Q(\pace[12] ));
  sg13cmos5l7t_dfrtp_1 _1239_ (.D(_0100_),
-    .CLK(clknet_5_2__leaf_clk),
+    .CLK(clknet_5_0__leaf_clk),
     .RESET_B(net12),
     .Q(\pace[13] ));
  sg13cmos5l7t_dfrtp_1 _1240_ (.D(_0082_),
-    .CLK(clknet_5_3__leaf_clk),
+    .CLK(clknet_5_2__leaf_clk),
     .RESET_B(net12),
     .Q(\pace[14] ));
  sg13cmos5l7t_dfrtp_1 _1241_ (.D(_0099_),
-    .CLK(clknet_5_5__leaf_clk),
+    .CLK(clknet_5_4__leaf_clk),
     .RESET_B(net13),
     .Q(\pace[15] ));
  sg13cmos5l7t_dfrtp_1 _1242_ (.D(_0083_),
@@ -4013,7 +3973,7 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(net12),
     .Q(\dec.phase[1] ));
  sg13cmos5l7t_dfrtp_1 _1244_ (.D(_0098_),
-    .CLK(clknet_5_12__leaf_clk),
+    .CLK(clknet_5_15__leaf_clk),
     .RESET_B(net12),
     .Q(\dec.phase[2] ));
  sg13cmos5l7t_dfrtp_1 _1245_ (.D(_0084_),
@@ -4021,7 +3981,7 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(net12),
     .Q(_0024_));
  sg13cmos5l7t_dfrtp_1 _1246_ (.D(_0097_),
-    .CLK(clknet_5_24__leaf_clk),
+    .CLK(clknet_5_26__leaf_clk),
     .RESET_B(rst_n),
     .Q(\dec.extra ));
  sg13cmos5l7t_dfrtp_1 _1247_ (.D(_0085_),
@@ -4029,7 +3989,7 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(rst_n),
     .Q(\dec.acc[0] ));
  sg13cmos5l7t_dfrtp_1 _1248_ (.D(_0038_),
-    .CLK(clknet_5_28__leaf_clk),
+    .CLK(clknet_5_29__leaf_clk),
     .RESET_B(rst_n),
     .Q(\dec.acc[1] ));
  sg13cmos5l7t_dfrtp_1 _1249_ (.D(_0096_),
@@ -4037,11 +3997,11 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(rst_n),
     .Q(\dec.acc[2] ));
  sg13cmos5l7t_dfrtp_1 _1250_ (.D(_0086_),
-    .CLK(clknet_5_28__leaf_clk),
+    .CLK(clknet_5_31__leaf_clk),
     .RESET_B(rst_n),
     .Q(\dec.acc[3] ));
  sg13cmos5l7t_dfrtp_1 _1251_ (.D(_0095_),
-    .CLK(clknet_5_30__leaf_clk),
+    .CLK(clknet_5_27__leaf_clk),
     .RESET_B(rst_n),
     .Q(\dec.acc[4] ));
  sg13cmos5l7t_dfrtp_1 _1252_ (.D(_0087_),
@@ -4049,11 +4009,11 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(rst_n),
     .Q(\dec.duty[0] ));
  sg13cmos5l7t_dfrtp_1 _1253_ (.D(_0057_),
-    .CLK(clknet_5_12__leaf_clk),
+    .CLK(clknet_5_9__leaf_clk),
     .RESET_B(rst_n),
     .Q(\dec.duty[1] ));
  sg13cmos5l7t_dfrtp_1 _1254_ (.D(_0094_),
-    .CLK(clknet_5_12__leaf_clk),
+    .CLK(clknet_5_9__leaf_clk),
     .RESET_B(rst_n),
     .Q(\dec.duty[2] ));
  sg13cmos5l7t_dfrtp_1 _1255_ (.D(_0109_),
@@ -4061,20 +4021,20 @@ module tt_um_pettit_adpcm_player (clk,
     .RESET_B(net12),
     .Q(\dec.duty[3] ));
  sg13cmos5l7t_dfrtp_1 _1256_ (.D(_0093_),
-    .CLK(clknet_5_26__leaf_clk),
+    .CLK(clknet_5_24__leaf_clk),
     .RESET_B(net12),
     .Q(_0025_));
  sg13cmos5l7t_dfxtp_1 _1257_ (.D(_0090_),
     .CLK(clknet_5_2__leaf_clk),
     .Q(\addr[0] ));
  sg13cmos5l7t_dfxtp_1 _1258_ (.D(_0092_),
-    .CLK(clknet_5_0__leaf_clk),
+    .CLK(clknet_5_3__leaf_clk),
     .Q(\addr[1] ));
  sg13cmos5l7t_dfxtp_1 _1259_ (.D(_0091_),
-    .CLK(clknet_5_1__leaf_clk),
+    .CLK(clknet_5_3__leaf_clk),
     .Q(\addr[2] ));
  sg13cmos5l7t_dfxtp_1 _1260_ (.D(_0037_),
-    .CLK(clknet_5_9__leaf_clk),
+    .CLK(clknet_5_8__leaf_clk),
     .Q(\addr[3] ));
  sg13cmos5l7t_dfxtp_1 _1261_ (.D(_0072_),
     .CLK(clknet_5_0__leaf_clk),
@@ -4083,7 +4043,7 @@ module tt_um_pettit_adpcm_player (clk,
     .CLK(clknet_5_2__leaf_clk),
     .Q(\addr[5] ));
  sg13cmos5l7t_dfxtp_1 _1263_ (.D(_0081_),
-    .CLK(clknet_5_3__leaf_clk),
+    .CLK(clknet_5_6__leaf_clk),
     .Q(\addr[6] ));
  sg13cmos5l7t_dfxtp_1 _1264_ (.D(_0060_),
     .CLK(clknet_5_3__leaf_clk),
@@ -4092,7 +4052,7 @@ module tt_um_pettit_adpcm_player (clk,
     .CLK(clknet_5_0__leaf_clk),
     .Q(\addr[8] ));
  sg13cmos5l7t_dfxtp_1 _1266_ (.D(_0067_),
-    .CLK(clknet_5_3__leaf_clk),
+    .CLK(clknet_5_0__leaf_clk),
     .Q(\addr[9] ));
  sg13cmos5l7t_dfxtp_1 _1267_ (.D(_0089_),
     .CLK(clknet_5_1__leaf_clk),
@@ -4104,7 +4064,7 @@ module tt_um_pettit_adpcm_player (clk,
     .CLK(clknet_5_1__leaf_clk),
     .Q(\addr[12] ));
  sg13cmos5l7t_dfxtp_1 _1270_ (.D(_0034_),
-    .CLK(clknet_5_4__leaf_clk),
+    .CLK(clknet_5_1__leaf_clk),
     .Q(\addr[13] ));
  sg13cmos5l7t_dfxtp_1 _1271_ (.D(_0030_),
     .CLK(clknet_5_4__leaf_clk),
@@ -4122,10 +4082,10 @@ module tt_um_pettit_adpcm_player (clk,
     .CLK(clknet_5_5__leaf_clk),
     .Q(\addr[18] ));
  sg13cmos5l7t_dfxtp_1 _1276_ (.D(_0066_),
-    .CLK(clknet_5_6__leaf_clk),
+    .CLK(clknet_5_5__leaf_clk),
     .Q(\addr[19] ));
  sg13cmos5l7t_dfxtp_1 _1277_ (.D(_0036_),
-    .CLK(clknet_5_6__leaf_clk),
+    .CLK(clknet_5_7__leaf_clk),
     .Q(\addr[20] ));
  sg13cmos5l7t_dfxtp_1 _1278_ (.D(_0033_),
     .CLK(clknet_5_17__leaf_clk),
@@ -4248,82 +4208,84 @@ module tt_um_pettit_adpcm_player (clk,
     .Y(clknet_5_8__leaf_clk));
  sg13cmos5l7t_buf_4 clkbuf_5_9__f_clk (.A(clknet_4_4_0_clk),
     .Y(clknet_5_9__leaf_clk));
- sg13cmos5l7t_buf_4 clkload0 (.A(clknet_5_2__leaf_clk));
- sg13cmos5l7t_buf_2 clkload1 (.A(clknet_5_5__leaf_clk));
- sg13cmos5l7t_buf_4 clkload10 (.A(clknet_5_31__leaf_clk));
- sg13cmos5l7t_buf_4 clkload2 (.A(clknet_5_7__leaf_clk));
- sg13cmos5l7t_buf_4 clkload3 (.A(clknet_5_8__leaf_clk));
- sg13cmos5l7t_buf_2 clkload4 (.A(clknet_5_11__leaf_clk));
- sg13cmos5l7t_buf_4 clkload5 (.A(clknet_5_15__leaf_clk));
- sg13cmos5l7t_buf_2 clkload6 (.A(clknet_5_18__leaf_clk));
- sg13cmos5l7t_buf_4 clkload7 (.A(clknet_5_21__leaf_clk));
- sg13cmos5l7t_buf_4 clkload8 (.A(clknet_5_23__leaf_clk));
- sg13cmos5l7t_buf_4 clkload9 (.A(clknet_5_24__leaf_clk));
- sg13cmos5l7t_buf_1 hold21 (.A(\dec.step[10] ),
+ sg13cmos5l7t_buf_2 clkload0 (.A(clknet_5_0__leaf_clk));
+ sg13cmos5l7t_buf_4 clkload1 (.A(clknet_5_2__leaf_clk));
+ sg13cmos5l7t_buf_2 clkload10 (.A(clknet_5_24__leaf_clk));
+ sg13cmos5l7t_buf_4 clkload11 (.A(clknet_5_26__leaf_clk));
+ sg13cmos5l7t_buf_4 clkload12 (.A(clknet_5_31__leaf_clk));
+ sg13cmos5l7t_buf_2 clkload2 (.A(clknet_5_4__leaf_clk));
+ sg13cmos5l7t_buf_4 clkload3 (.A(clknet_5_7__leaf_clk));
+ sg13cmos5l7t_buf_4 clkload4 (.A(clknet_5_9__leaf_clk));
+ sg13cmos5l7t_buf_2 clkload5 (.A(clknet_5_10__leaf_clk));
+ sg13cmos5l7t_buf_2 clkload6 (.A(clknet_5_12__leaf_clk));
+ sg13cmos5l7t_buf_4 clkload7 (.A(clknet_5_15__leaf_clk));
+ sg13cmos5l7t_buf_4 clkload8 (.A(clknet_5_21__leaf_clk));
+ sg13cmos5l7t_buf_4 clkload9 (.A(clknet_5_23__leaf_clk));
+ sg13cmos5l7t_buf_1 hold21 (.A(\dec.pred[1] ),
     .Y(net21));
- sg13cmos5l7t_buf_1 hold22 (.A(\dec.pred[4] ),
+ sg13cmos5l7t_buf_1 hold22 (.A(\dec.step[15] ),
     .Y(net22));
- sg13cmos5l7t_buf_1 hold23 (.A(\dec.step[9] ),
+ sg13cmos5l7t_buf_1 hold23 (.A(\dec.step[5] ),
     .Y(net23));
- sg13cmos5l7t_buf_1 hold24 (.A(\dec.step[12] ),
+ sg13cmos5l7t_buf_1 hold24 (.A(\dec.pred[5] ),
     .Y(net24));
- sg13cmos5l7t_buf_1 hold25 (.A(\dec.step[8] ),
+ sg13cmos5l7t_buf_1 hold25 (.A(\dec.step[14] ),
     .Y(net25));
- sg13cmos5l7t_buf_1 hold26 (.A(\dec.step[6] ),
+ sg13cmos5l7t_buf_1 hold26 (.A(\dec.step[8] ),
     .Y(net26));
- sg13cmos5l7t_buf_1 hold27 (.A(\s1[0] ),
+ sg13cmos5l7t_buf_1 hold27 (.A(\dec.pred[3] ),
     .Y(net27));
- sg13cmos5l7t_buf_1 hold28 (.A(\s1[3] ),
+ sg13cmos5l7t_buf_1 hold28 (.A(\dec.step[13] ),
     .Y(net28));
- sg13cmos5l7t_buf_1 hold29 (.A(\dec.pred[1] ),
+ sg13cmos5l7t_buf_1 hold29 (.A(\dec.step[10] ),
     .Y(net29));
- sg13cmos5l7t_buf_1 hold30 (.A(\dec.pred[5] ),
+ sg13cmos5l7t_buf_1 hold30 (.A(\s1[2] ),
     .Y(net30));
- sg13cmos5l7t_buf_1 hold31 (.A(\dec.step[13] ),
+ sg13cmos5l7t_buf_1 hold31 (.A(\s1[3] ),
     .Y(net31));
- sg13cmos5l7t_buf_1 hold32 (.A(\dec.pred[6] ),
+ sg13cmos5l7t_buf_1 hold32 (.A(\dec.pred[2] ),
     .Y(net32));
  sg13cmos5l7t_buf_1 hold33 (.A(\dec.step[2] ),
     .Y(net33));
- sg13cmos5l7t_buf_1 hold34 (.A(\dec.step[1] ),
+ sg13cmos5l7t_buf_1 hold34 (.A(\dec.step[11] ),
     .Y(net34));
- sg13cmos5l7t_buf_1 hold35 (.A(\dec.step[4] ),
+ sg13cmos5l7t_buf_1 hold35 (.A(\dec.pred[15] ),
     .Y(net35));
- sg13cmos5l7t_buf_1 hold36 (.A(\dec.pred[12] ),
+ sg13cmos5l7t_buf_1 hold36 (.A(\s1[0] ),
     .Y(net36));
- sg13cmos5l7t_buf_1 hold37 (.A(\dec.pred[15] ),
+ sg13cmos5l7t_buf_1 hold37 (.A(\s2[1] ),
     .Y(net37));
- sg13cmos5l7t_buf_1 hold38 (.A(\dec.step[3] ),
+ sg13cmos5l7t_buf_1 hold38 (.A(\s2[0] ),
     .Y(net38));
- sg13cmos5l7t_buf_1 hold39 (.A(\s2[1] ),
+ sg13cmos5l7t_buf_1 hold39 (.A(\dec.step[9] ),
     .Y(net39));
- sg13cmos5l7t_buf_1 hold40 (.A(\dec.pred[2] ),
+ sg13cmos5l7t_buf_1 hold40 (.A(\dec.step[12] ),
     .Y(net40));
- sg13cmos5l7t_buf_1 hold41 (.A(\dec.pred[3] ),
+ sg13cmos5l7t_buf_1 hold41 (.A(\dec.pred[6] ),
     .Y(net41));
- sg13cmos5l7t_buf_1 hold42 (.A(\dec.step[15] ),
+ sg13cmos5l7t_buf_1 hold42 (.A(\dec.step[6] ),
     .Y(net42));
- sg13cmos5l7t_buf_1 hold43 (.A(\dec.step[11] ),
+ sg13cmos5l7t_buf_1 hold43 (.A(\dec.pred[4] ),
     .Y(net43));
- sg13cmos5l7t_buf_1 hold44 (.A(\s2[2] ),
+ sg13cmos5l7t_buf_1 hold44 (.A(\dec.step[7] ),
     .Y(net44));
- sg13cmos5l7t_buf_1 hold45 (.A(\dec.step[5] ),
+ sg13cmos5l7t_buf_1 hold45 (.A(\s2[2] ),
     .Y(net45));
- sg13cmos5l7t_buf_1 hold46 (.A(\dec.step[14] ),
+ sg13cmos5l7t_buf_1 hold46 (.A(\dec.pred[12] ),
     .Y(net46));
- sg13cmos5l7t_buf_1 hold47 (.A(\dec.step[7] ),
+ sg13cmos5l7t_buf_1 hold47 (.A(\dec.step[1] ),
     .Y(net47));
- sg13cmos5l7t_buf_1 hold48 (.A(\s2[3] ),
+ sg13cmos5l7t_buf_1 hold48 (.A(\dec.pred[10] ),
     .Y(net48));
- sg13cmos5l7t_buf_1 hold49 (.A(\dec.pred[13] ),
+ sg13cmos5l7t_buf_1 hold49 (.A(\dec.pred[9] ),
     .Y(net49));
- sg13cmos5l7t_buf_1 hold50 (.A(\dec.pred[7] ),
+ sg13cmos5l7t_buf_1 hold50 (.A(\s1[1] ),
     .Y(net50));
- sg13cmos5l7t_buf_1 hold51 (.A(\s2[0] ),
+ sg13cmos5l7t_buf_1 hold51 (.A(\dec.step[3] ),
     .Y(net51));
- sg13cmos5l7t_buf_1 hold52 (.A(\s1[1] ),
+ sg13cmos5l7t_buf_1 hold52 (.A(\dec.pred[8] ),
     .Y(net52));
- sg13cmos5l7t_buf_1 hold53 (.A(\s1[2] ),
+ sg13cmos5l7t_buf_1 hold53 (.A(\dec.pred[14] ),
     .Y(net53));
  sg13cmos5l7t_buf_8 max_cap1 (.A(_0149_),
     .Y(net1));
