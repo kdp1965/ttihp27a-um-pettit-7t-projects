@@ -475,7 +475,14 @@ DRC errors, 10 LVS errors, the flow quit; hold +0.120, setup +4.19, no slew viol
 otherwise. l2's draw closed at 57 with the same kind of tail (8 8 8 8 8 8 2 1 1 0): the
 five-flop design sits at the routability limit of this tile, where the placement draw
 decides. l5 = l4 with `PL_TARGET_DENSITY_PCT` 81 (p11's overlay), the skill's
-"another draw", launched 03:05.
+"another draw", launched 03:05. The six left are three pairs of Metal2 shorts in the
+upper right of the core (x 69.6 and 73.5 at y 86, x 79.2 at y 74.7; an output_pins bit,
+a clock-tree leaf and two logic nets), the quarter where the tile's 18 pins enter.
+In parallel, l4's routing was resumed on its own pre-routing state with
+`DRT_OPT_ITERS` 120 (`tall/harden/drt120.json`; `librelane --run-tag l4 --from
+OpenROAD.DetailedRouting`, log `harden-l4-resume.log`): the router restarts from
+iteration 0 with the same placement, so its first 64 iterations repeat l4's and the
+question is whether 56 more close the last six.
 
 **Gate level, l3** (`make gl RUN=runs/l3 DESIGN=../../ttlc DIRECT=0`): 3/3 from three
 power-up states (GL_INIT_SEED 1, 2 and 0 = all zeros). It failed first, every test, with
