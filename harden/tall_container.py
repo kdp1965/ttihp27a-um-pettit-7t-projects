@@ -5,16 +5,16 @@ The generic container (tt-support-tools tt/micro_container.py) holds four 86.40 
 micro tiles in a 1x1 tile: two columns, a 1.80 um gap between the rows, a spine between the
 columns carrying each tile's 18 pins (clk, rst_n, ui_in, uo_out) through a mux selected by
 two uio pins. This container keeps the right column as it is and gives the left column to one
-tile nearly two slots high and 10.08 um wider (the 1x2 micro tile, tall/): 96.48 x 138.18 um,
+tile two slots high and 10.08 um wider (the 1x2 micro tile, tall/): 96.48 x 141.12 um,
 its 18 standard pins on its right edge in the upper half, facing the upper right tile's, and
-18 more on its top edge, uio_in/uio_out/uio_oe [5:0], which the container wires to the
-tile's uio[5:0] pins. The container keeps two of its top strip's three rows above the tile
-(the slot box ends at 140.33 with the jumpers; cut by overlap alone, flow.py: OpenROAD's
+21 more on its top edge, uio_in/uio_out/uio_oe [6:0], the 1x1 tile's uio[6:0] pins. The container keeps one of its top strip's three rows above the tile
+(the slot box ends at 143.27 with the jumpers; cut by overlap alone, flow.py: OpenROAD's
 cut_rows drops a strip shorter than three rows, and at 140.03 it dropped them all, the left
 power stripes hung on the tall tile's straps alone and the uio mux had to live across the
-spine: HARDEN.md c1-c3). The select moves to uio[7:6]
-(3 selects the tall tile; on the demo board uio[7:6] high also deselects the QSPI Pmod's two
-PSRAMs, leaving its flash on uio[5:0] to the tall tile).
+spine: HARDEN.md c1-c3). The select is uio[7] alone for the tall tile (high; uio[6] is then
+the tile's seventh uio pin, the QSPI Pmod's first PSRAM select, so the tile may use the flash
+or that PSRAM) and uio[6] for the right tiles when uio[7] is low (0 the lower, 1 the upper);
+on the demo board uio[7] high also deselects the Pmod's second PSRAM.
 
 What is reused from micro_container.py: the technology table (clearances, the jumper
 geometry), the micro tile's interface and placeholder for the right column, the container
@@ -65,7 +65,7 @@ SLOTS = [
     ("proj2", "micro", mc.slots(PDK)[1][0], "FN"),
     ("proj4", "micro", mc.slots(PDK)[3][0], "FN"),
 ]
-SELECT = {"proj2": 0, "proj4": 1, "tall": 3}   # uio_in[7:6]
+SELECT = {"proj2": 0, "proj4": 1, "tall": 3}   # uio_in[7:6]; the tall tile on uio_in[7] alone (3 or 2)
 
 
 def r3(v: float) -> float:
@@ -226,9 +226,9 @@ module {TALL_SLOT} (
     input  wire       rst_n,
     input  wire [7:0] ui_in,
     output wire [7:0] uo_out,
-    input  wire [5:0] uio_in,
-    output wire [5:0] uio_out,
-    output wire [5:0] uio_oe
+    input  wire [6:0] uio_in,
+    output wire [6:0] uio_out,
+    output wire [6:0] uio_oe
 );
 endmodule
 """)
@@ -276,6 +276,10 @@ def container_config() -> dict:
         xt = TALL_W + (t.edge_clearance[layer] if layer == pin else reach)
         yt = TALL_H + (t.edge_clearance[layer] if layer == pin else reach)
         obstructions.append(obstruction(layer, 0, 0, xt, yt))
+    # the tall tile routes on Metal4 (between the container's stripes): the container's
+    # Metal4 keeps M4.f's wide-metal spacing (0.6) from it, as from the placeholder's
+    # obstruction; its stripes are pdngen's, not the router's, and cross anyway
+    obstructions.append(obstruction("Metal4", 0, 0, TALL_W + 0.6, TALL_H + 0.6))
     x = width + t.edge_clearance[pin]
     reach = t.edge_clearance[pin] - t.router_spacing[pin]
     for y1, y2 in ((height, height + t.slot_gap), (top, top + reach)):
@@ -582,7 +586,20 @@ def check_tile(tile_dir: str, macro: str, interface: mc.MicroTileInterface) -> L
 
 
 def check_tall_tile(tile_dir: str, macro: str) -> List[str]:
-    return check_tile(tile_dir, macro, tall_interface())
+    """check_tile, and the tile's Metal4 out of the lanes of the container's stripes"""
+    errors = check_tile(tile_dir, macro, tall_interface())
+    layout = pya.Layout()
+    layout.read(mc.micro_tile_layout_path(tile_dir, macro))
+    top = layout.cell(macro)
+    index = layout.find_layer(*mc.gds_layer(PDK, tech_map[PDK].project_top_metal_layer))
+    if top is not None and index is not None:
+        m4 = pya.Region(top.begin_shapes_rec(index)).merged()
+        for x1, x2 in tall_def.m4_lanes():
+            lane = pya.Region(pya.DBox(x1 / 1000, 0, x2 / 1000, TALL_H).to_itype(layout.dbu))
+            hit = m4 & lane
+            if not hit.is_empty():
+                errors.append(f"Metal4 in the container's stripe lane {x1 / 1000:.2f}-{x2 / 1000:.2f}: {hit.count()} shapes, e.g. {hit.bbox().to_dtype(layout.dbu)}")
+    return errors
 
 
 if __name__ == "__main__":

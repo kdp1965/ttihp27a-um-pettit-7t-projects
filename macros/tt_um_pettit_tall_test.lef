@@ -6,17 +6,17 @@ MACRO tt_um_pettit_tall_test
   CLASS BLOCK ;
   FOREIGN tt_um_pettit_tall_test ;
   ORIGIN 0.000 0.000 ;
-  SIZE 96.480 BY 138.180 ;
+  SIZE 96.480 BY 141.120 ;
   PIN VGND
     DIRECTION INOUT ;
     USE GROUND ;
     PORT
       LAYER Metal2 ;
-        RECT 5.160 2.720 6.360 138.400 ;
+        RECT 26.640 2.720 27.840 141.340 ;
     END
     PORT
       LAYER Metal2 ;
-        RECT 92.040 2.720 93.240 138.400 ;
+        RECT 73.440 2.720 74.640 141.340 ;
     END
     PORT
       LAYER Metal3 ;
@@ -136,11 +136,11 @@ MACRO tt_um_pettit_tall_test
     USE POWER ;
     PORT
       LAYER Metal2 ;
-        RECT 3.240 2.720 4.440 138.400 ;
+        RECT 24.720 2.720 25.920 141.340 ;
     END
     PORT
       LAYER Metal2 ;
-        RECT 90.120 2.720 91.320 138.400 ;
+        RECT 71.520 2.720 72.720 141.340 ;
     END
     PORT
       LAYER Metal3 ;
@@ -254,6 +254,10 @@ MACRO tt_um_pettit_tall_test
       LAYER Metal1 ;
         RECT 96.320 135.020 96.480 135.460 ;
     END
+    PORT
+      LAYER Metal1 ;
+        RECT 96.320 140.900 96.480 141.340 ;
+    END
   END VPWR
   PIN clk
     DIRECTION INPUT ;
@@ -267,7 +271,7 @@ MACRO tt_um_pettit_tall_test
   PIN rst_n
     DIRECTION INPUT ;
     USE SIGNAL ;
-    ANTENNAGATEAREA 5.616000 ;
+    ANTENNAGATEAREA 2.800200 ;
     PORT
       LAYER Metal3 ;
         RECT 95.480 72.930 96.480 73.230 ;
@@ -276,7 +280,8 @@ MACRO tt_um_pettit_tall_test
   PIN ui_in[0]
     DIRECTION INPUT ;
     USE SIGNAL ;
-    ANTENNAGATEAREA 0.144300 ;
+    ANTENNAGATEAREA 0.379600 ;
+    ANTENNADIFFAREA 0.261000 ;
     PORT
       LAYER Metal3 ;
         RECT 95.480 76.710 96.480 77.010 ;
@@ -285,7 +290,8 @@ MACRO tt_um_pettit_tall_test
   PIN ui_in[1]
     DIRECTION INPUT ;
     USE SIGNAL ;
-    ANTENNAGATEAREA 0.144300 ;
+    ANTENNAGATEAREA 0.291200 ;
+    ANTENNADIFFAREA 0.389850 ;
     PORT
       LAYER Metal3 ;
         RECT 95.480 80.490 96.480 80.790 ;
@@ -294,7 +300,8 @@ MACRO tt_um_pettit_tall_test
   PIN ui_in[2]
     DIRECTION INPUT ;
     USE SIGNAL ;
-    ANTENNAGATEAREA 0.144300 ;
+    ANTENNAGATEAREA 0.349700 ;
+    ANTENNADIFFAREA 0.275550 ;
     PORT
       LAYER Metal3 ;
         RECT 95.480 84.270 96.480 84.570 ;
@@ -303,7 +310,8 @@ MACRO tt_um_pettit_tall_test
   PIN ui_in[3]
     DIRECTION INPUT ;
     USE SIGNAL ;
-    ANTENNAGATEAREA 0.144300 ;
+    ANTENNAGATEAREA 0.291200 ;
+    ANTENNADIFFAREA 0.389850 ;
     PORT
       LAYER Metal3 ;
         RECT 95.480 88.050 96.480 88.350 ;
@@ -312,7 +320,8 @@ MACRO tt_um_pettit_tall_test
   PIN ui_in[4]
     DIRECTION INPUT ;
     USE SIGNAL ;
-    ANTENNAGATEAREA 0.144300 ;
+    ANTENNAGATEAREA 0.379600 ;
+    ANTENNADIFFAREA 0.261000 ;
     PORT
       LAYER Metal3 ;
         RECT 95.480 91.830 96.480 92.130 ;
@@ -321,7 +330,8 @@ MACRO tt_um_pettit_tall_test
   PIN ui_in[5]
     DIRECTION INPUT ;
     USE SIGNAL ;
-    ANTENNAGATEAREA 0.144300 ;
+    ANTENNAGATEAREA 0.291200 ;
+    ANTENNADIFFAREA 0.389850 ;
     PORT
       LAYER Metal3 ;
         RECT 95.480 95.610 96.480 95.910 ;
@@ -330,7 +340,7 @@ MACRO tt_um_pettit_tall_test
   PIN ui_in[6]
     DIRECTION INPUT ;
     USE SIGNAL ;
-    ANTENNAGATEAREA 3.868800 ;
+    ANTENNAGATEAREA 4.329000 ;
     PORT
       LAYER Metal3 ;
         RECT 95.480 99.390 96.480 99.690 ;
@@ -339,7 +349,7 @@ MACRO tt_um_pettit_tall_test
   PIN ui_in[7]
     DIRECTION INPUT ;
     USE SIGNAL ;
-    ANTENNAGATEAREA 1.119300 ;
+    ANTENNAGATEAREA 1.281800 ;
     PORT
       LAYER Metal3 ;
         RECT 95.480 103.170 96.480 103.470 ;
@@ -351,7 +361,7 @@ MACRO tt_um_pettit_tall_test
     ANTENNAGATEAREA 0.144300 ;
     PORT
       LAYER Metal3 ;
-        RECT 20.970 137.180 21.270 138.180 ;
+        RECT 20.970 140.120 21.270 141.120 ;
     END
   END uio_in[0]
   PIN uio_in[1]
@@ -360,7 +370,7 @@ MACRO tt_um_pettit_tall_test
     ANTENNAGATEAREA 0.144300 ;
     PORT
       LAYER Metal3 ;
-        RECT 23.850 137.180 24.150 138.180 ;
+        RECT 23.370 140.120 23.670 141.120 ;
     END
   END uio_in[1]
   PIN uio_in[2]
@@ -369,7 +379,7 @@ MACRO tt_um_pettit_tall_test
     ANTENNAGATEAREA 0.144300 ;
     PORT
       LAYER Metal3 ;
-        RECT 26.730 137.180 27.030 138.180 ;
+        RECT 25.770 140.120 26.070 141.120 ;
     END
   END uio_in[2]
   PIN uio_in[3]
@@ -378,7 +388,7 @@ MACRO tt_um_pettit_tall_test
     ANTENNAGATEAREA 0.144300 ;
     PORT
       LAYER Metal3 ;
-        RECT 29.610 137.180 29.910 138.180 ;
+        RECT 28.170 140.120 28.470 141.120 ;
     END
   END uio_in[3]
   PIN uio_in[4]
@@ -387,7 +397,7 @@ MACRO tt_um_pettit_tall_test
     ANTENNAGATEAREA 0.144300 ;
     PORT
       LAYER Metal3 ;
-        RECT 32.490 137.180 32.790 138.180 ;
+        RECT 30.570 140.120 30.870 141.120 ;
     END
   END uio_in[4]
   PIN uio_in[5]
@@ -396,16 +406,25 @@ MACRO tt_um_pettit_tall_test
     ANTENNAGATEAREA 0.144300 ;
     PORT
       LAYER Metal3 ;
-        RECT 35.370 137.180 35.670 138.180 ;
+        RECT 32.970 140.120 33.270 141.120 ;
     END
   END uio_in[5]
+  PIN uio_in[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.144300 ;
+    PORT
+      LAYER Metal3 ;
+        RECT 35.370 140.120 35.670 141.120 ;
+    END
+  END uio_in[6]
   PIN uio_oe[0]
     DIRECTION OUTPUT ;
     USE SIGNAL ;
     ANTENNADIFFAREA 0.591600 ;
     PORT
       LAYER Metal3 ;
-        RECT 79.530 137.180 79.830 138.180 ;
+        RECT 79.530 140.120 79.830 141.120 ;
     END
   END uio_oe[0]
   PIN uio_oe[1]
@@ -414,7 +433,7 @@ MACRO tt_um_pettit_tall_test
     ANTENNADIFFAREA 0.591600 ;
     PORT
       LAYER Metal3 ;
-        RECT 82.410 137.180 82.710 138.180 ;
+        RECT 81.930 140.120 82.230 141.120 ;
     END
   END uio_oe[1]
   PIN uio_oe[2]
@@ -423,7 +442,7 @@ MACRO tt_um_pettit_tall_test
     ANTENNADIFFAREA 0.591600 ;
     PORT
       LAYER Metal3 ;
-        RECT 85.290 137.180 85.590 138.180 ;
+        RECT 84.330 140.120 84.630 141.120 ;
     END
   END uio_oe[2]
   PIN uio_oe[3]
@@ -432,7 +451,7 @@ MACRO tt_um_pettit_tall_test
     ANTENNADIFFAREA 0.591600 ;
     PORT
       LAYER Metal3 ;
-        RECT 88.170 137.180 88.470 138.180 ;
+        RECT 86.730 140.120 87.030 141.120 ;
     END
   END uio_oe[3]
   PIN uio_oe[4]
@@ -441,7 +460,7 @@ MACRO tt_um_pettit_tall_test
     ANTENNADIFFAREA 0.591600 ;
     PORT
       LAYER Metal3 ;
-        RECT 91.050 137.180 91.350 138.180 ;
+        RECT 89.130 140.120 89.430 141.120 ;
     END
   END uio_oe[4]
   PIN uio_oe[5]
@@ -450,16 +469,25 @@ MACRO tt_um_pettit_tall_test
     ANTENNADIFFAREA 0.591600 ;
     PORT
       LAYER Metal3 ;
-        RECT 93.930 137.180 94.230 138.180 ;
+        RECT 91.530 140.120 91.830 141.120 ;
     END
   END uio_oe[5]
+  PIN uio_oe[6]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.591600 ;
+    PORT
+      LAYER Metal3 ;
+        RECT 93.930 140.120 94.230 141.120 ;
+    END
+  END uio_oe[6]
   PIN uio_out[0]
     DIRECTION OUTPUT ;
     USE SIGNAL ;
     ANTENNADIFFAREA 0.591600 ;
     PORT
       LAYER Metal3 ;
-        RECT 51.210 137.180 51.510 138.180 ;
+        RECT 51.210 140.120 51.510 141.120 ;
     END
   END uio_out[0]
   PIN uio_out[1]
@@ -468,7 +496,7 @@ MACRO tt_um_pettit_tall_test
     ANTENNADIFFAREA 0.591600 ;
     PORT
       LAYER Metal3 ;
-        RECT 54.090 137.180 54.390 138.180 ;
+        RECT 53.610 140.120 53.910 141.120 ;
     END
   END uio_out[1]
   PIN uio_out[2]
@@ -477,7 +505,7 @@ MACRO tt_um_pettit_tall_test
     ANTENNADIFFAREA 0.591600 ;
     PORT
       LAYER Metal3 ;
-        RECT 56.970 137.180 57.270 138.180 ;
+        RECT 56.010 140.120 56.310 141.120 ;
     END
   END uio_out[2]
   PIN uio_out[3]
@@ -486,7 +514,7 @@ MACRO tt_um_pettit_tall_test
     ANTENNADIFFAREA 0.591600 ;
     PORT
       LAYER Metal3 ;
-        RECT 59.850 137.180 60.150 138.180 ;
+        RECT 58.410 140.120 58.710 141.120 ;
     END
   END uio_out[3]
   PIN uio_out[4]
@@ -495,7 +523,7 @@ MACRO tt_um_pettit_tall_test
     ANTENNADIFFAREA 0.591600 ;
     PORT
       LAYER Metal3 ;
-        RECT 62.730 137.180 63.030 138.180 ;
+        RECT 60.810 140.120 61.110 141.120 ;
     END
   END uio_out[4]
   PIN uio_out[5]
@@ -504,9 +532,18 @@ MACRO tt_um_pettit_tall_test
     ANTENNADIFFAREA 0.591600 ;
     PORT
       LAYER Metal3 ;
-        RECT 65.610 137.180 65.910 138.180 ;
+        RECT 63.210 140.120 63.510 141.120 ;
     END
   END uio_out[5]
+  PIN uio_out[6]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.591600 ;
+    PORT
+      LAYER Metal3 ;
+        RECT 65.610 140.120 65.910 141.120 ;
+    END
+  END uio_out[6]
   PIN uo_out[0]
     DIRECTION OUTPUT ;
     USE SIGNAL ;
@@ -564,7 +601,7 @@ MACRO tt_um_pettit_tall_test
   PIN uo_out[6]
     DIRECTION OUTPUT ;
     USE SIGNAL ;
-    ANTENNADIFFAREA 0.696000 ;
+    ANTENNADIFFAREA 0.591600 ;
     PORT
       LAYER Metal3 ;
         RECT 95.480 129.630 96.480 129.930 ;
@@ -581,9 +618,15 @@ MACRO tt_um_pettit_tall_test
   END uo_out[7]
   OBS
       LAYER GatPoly ;
-        RECT 3.470 3.030 95.890 138.090 ;
+        RECT 3.470 3.030 95.895 140.990 ;
       LAYER Metal1 ;
-        RECT 2.880 137.985 96.320 138.400 ;
+        RECT 2.880 140.900 96.320 141.340 ;
+        RECT 2.880 140.720 96.140 140.900 ;
+        RECT 2.880 138.580 96.320 140.720 ;
+        RECT 2.880 138.375 96.140 138.580 ;
+        RECT 2.880 138.280 96.320 138.375 ;
+        RECT 2.880 138.080 96.140 138.280 ;
+        RECT 2.880 137.985 96.320 138.080 ;
         RECT 2.880 137.780 96.140 137.985 ;
         RECT 2.880 135.640 96.320 137.780 ;
         RECT 2.880 135.460 96.140 135.640 ;
@@ -861,70 +904,76 @@ MACRO tt_um_pettit_tall_test
         RECT 2.880 2.840 96.140 3.040 ;
         RECT 2.880 2.720 96.320 2.840 ;
       LAYER Metal2 ;
-        RECT 22.935 56.260 89.910 137.905 ;
-        RECT 91.530 56.260 91.830 137.905 ;
-        RECT 93.450 56.260 95.625 137.905 ;
+        RECT 21.495 69.155 24.510 140.845 ;
+        RECT 26.130 69.155 26.430 140.845 ;
+        RECT 28.050 69.155 71.310 140.845 ;
+        RECT 72.930 69.155 73.230 140.845 ;
+        RECT 74.850 69.155 96.105 140.845 ;
       LAYER Metal3 ;
-        RECT 21.480 136.970 23.640 137.860 ;
-        RECT 24.360 136.970 26.520 137.860 ;
-        RECT 27.240 136.970 29.400 137.860 ;
-        RECT 30.120 136.970 32.280 137.860 ;
-        RECT 33.000 136.970 35.160 137.860 ;
-        RECT 35.880 136.970 51.000 137.860 ;
-        RECT 51.720 136.970 53.880 137.860 ;
-        RECT 54.600 136.970 56.760 137.860 ;
-        RECT 57.480 136.970 59.640 137.860 ;
-        RECT 60.360 136.970 62.520 137.860 ;
-        RECT 63.240 136.970 65.400 137.860 ;
-        RECT 66.120 136.970 79.320 137.860 ;
-        RECT 80.040 136.970 82.200 137.860 ;
-        RECT 82.920 136.970 85.080 137.860 ;
-        RECT 85.800 136.970 87.960 137.860 ;
-        RECT 88.680 136.970 90.840 137.860 ;
-        RECT 91.560 136.970 93.720 137.860 ;
-        RECT 94.440 136.970 95.665 137.860 ;
-        RECT 21.270 133.920 95.665 136.970 ;
+        RECT 21.480 139.910 23.160 140.800 ;
+        RECT 23.880 139.910 25.560 140.800 ;
+        RECT 26.280 139.910 27.960 140.800 ;
+        RECT 28.680 139.910 30.360 140.800 ;
+        RECT 31.080 139.910 32.760 140.800 ;
+        RECT 33.480 139.910 35.160 140.800 ;
+        RECT 35.880 139.910 51.000 140.800 ;
+        RECT 51.720 139.910 53.400 140.800 ;
+        RECT 54.120 139.910 55.800 140.800 ;
+        RECT 56.520 139.910 58.200 140.800 ;
+        RECT 58.920 139.910 60.600 140.800 ;
+        RECT 61.320 139.910 63.000 140.800 ;
+        RECT 63.720 139.910 65.400 140.800 ;
+        RECT 66.120 139.910 79.320 140.800 ;
+        RECT 80.040 139.910 81.720 140.800 ;
+        RECT 82.440 139.910 84.120 140.800 ;
+        RECT 84.840 139.910 86.520 140.800 ;
+        RECT 87.240 139.910 88.920 140.800 ;
+        RECT 89.640 139.910 91.320 140.800 ;
+        RECT 92.040 139.910 93.720 140.800 ;
+        RECT 94.440 139.910 96.145 140.800 ;
+        RECT 21.270 133.920 96.145 139.910 ;
         RECT 21.270 133.200 95.270 133.920 ;
-        RECT 21.270 133.110 95.665 133.200 ;
-        RECT 21.270 130.140 95.665 131.490 ;
+        RECT 21.270 133.110 96.145 133.200 ;
+        RECT 21.270 130.140 96.145 131.490 ;
         RECT 21.270 129.420 95.270 130.140 ;
-        RECT 21.270 126.360 95.665 129.420 ;
+        RECT 21.270 126.360 96.145 129.420 ;
         RECT 21.270 125.640 95.270 126.360 ;
-        RECT 21.270 122.580 95.665 125.640 ;
+        RECT 21.270 122.580 96.145 125.640 ;
         RECT 21.270 121.860 95.270 122.580 ;
-        RECT 21.270 118.800 95.665 121.860 ;
+        RECT 21.270 118.800 96.145 121.860 ;
         RECT 21.270 118.080 95.270 118.800 ;
-        RECT 21.270 117.990 95.665 118.080 ;
-        RECT 21.270 115.020 95.665 116.370 ;
+        RECT 21.270 117.990 96.145 118.080 ;
+        RECT 21.270 115.020 96.145 116.370 ;
         RECT 21.270 114.300 95.270 115.020 ;
-        RECT 21.270 111.240 95.665 114.300 ;
+        RECT 21.270 111.240 96.145 114.300 ;
         RECT 21.270 110.520 95.270 111.240 ;
-        RECT 21.270 107.460 95.665 110.520 ;
+        RECT 21.270 107.460 96.145 110.520 ;
         RECT 21.270 106.740 95.270 107.460 ;
-        RECT 21.270 103.680 95.665 106.740 ;
+        RECT 21.270 103.680 96.145 106.740 ;
         RECT 21.270 102.960 95.270 103.680 ;
-        RECT 21.270 102.870 95.665 102.960 ;
-        RECT 21.270 99.900 95.665 101.250 ;
+        RECT 21.270 102.870 96.145 102.960 ;
+        RECT 21.270 99.900 96.145 101.250 ;
         RECT 21.270 99.180 95.270 99.900 ;
-        RECT 21.270 96.120 95.665 99.180 ;
+        RECT 21.270 96.120 96.145 99.180 ;
         RECT 21.270 95.400 95.270 96.120 ;
-        RECT 21.270 92.340 95.665 95.400 ;
+        RECT 21.270 92.340 96.145 95.400 ;
         RECT 21.270 91.620 95.270 92.340 ;
-        RECT 21.270 88.560 95.665 91.620 ;
+        RECT 21.270 88.560 96.145 91.620 ;
         RECT 21.270 87.840 95.270 88.560 ;
-        RECT 21.270 87.750 95.665 87.840 ;
-        RECT 21.270 84.780 95.665 86.130 ;
+        RECT 21.270 87.750 96.145 87.840 ;
+        RECT 21.270 84.780 96.145 86.130 ;
         RECT 21.270 84.060 95.270 84.780 ;
-        RECT 21.270 81.000 95.665 84.060 ;
+        RECT 21.270 81.000 96.145 84.060 ;
         RECT 21.270 80.280 95.270 81.000 ;
-        RECT 21.270 77.220 95.665 80.280 ;
+        RECT 21.270 77.220 96.145 80.280 ;
         RECT 21.270 76.500 95.270 77.220 ;
-        RECT 21.270 73.440 95.665 76.500 ;
+        RECT 21.270 73.440 96.145 76.500 ;
         RECT 21.270 72.720 95.270 73.440 ;
-        RECT 21.270 72.630 95.665 72.720 ;
-        RECT 21.270 69.660 95.665 71.010 ;
-        RECT 21.270 68.940 95.270 69.660 ;
-        RECT 21.270 63.740 95.665 68.940 ;
+        RECT 21.270 72.630 96.145 72.720 ;
+        RECT 21.270 69.660 96.145 71.010 ;
+        RECT 21.270 69.200 95.270 69.660 ;
+      LAYER Metal4 ;
+        RECT 32.060 93.515 89.380 140.425 ;
   END
 END tt_um_pettit_tall_test
 END LIBRARY

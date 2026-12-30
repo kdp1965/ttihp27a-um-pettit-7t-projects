@@ -6,8 +6,8 @@
 
 A 1x1 Tiny Tapeout tile for the ttihp27a shuttle (IHP sg13cmos5l) built like the shuttle's
 micro tile container, with one change: the left column, two micro tile slots in the
-shuttle's container, is one slot here, two slots high and 10 um wider, with the six uio
-pins the container leaves unused brought to it. The right column holds two micro tiles as
+shuttle's container, is one slot here, two slots high and 10 um wider, with the seven uio
+pins the container's select leaves free brought to it. The right column holds two micro tiles as
 the shuttle's container does. All three tiles are hardened in Michael Bell's seven-track cell
 library ([ihp-cmos5l-7t](https://github.com/MichaelBell/ihp-cmos5l-7t), `sg13cmos5l7t`):
 working designs on the library, not comparisons (the comparison tile is
@@ -22,38 +22,41 @@ the 1x2 slot and the Micro ADPCM decoder in both micro slots, in the PDK's cells
 
 | select (`uio_in[7:6]`) | slot | tile | repository |
 |---|---|---|---|
-| 3 | tall (left, 96.48 x 138.18 um) | `tt_um_pettit_ttlc_7t`: the TTLC-lite, an MC14500B controller fetching its program from the QSPI Pmod's flash on `uio[5:0]`, a 74HC595 / 74HC165 chain on `uo[2:0]` / `ui[0]`, direct inputs on `ui`, direct outputs on `uo[7:3]` | [ttihp27a-um-pettit-ttlc-7t](https://github.com/kdp1965/ttihp27a-um-pettit-ttlc-7t); `tall/` here is the slot's test design |
-| 0 | proj2 (lower right) | `tt_um_pettit_adpcm_7t`: the Micro ADPCM decoder with a 1 MHz PWM output, standing in for the third 7T design | ttihp27a-um-pettit-adpcm-7t |
-| 1 | proj4 (upper right) | `tt_um_pettit_microcpu_7t`: the 4-bit MicroCPU, its program fed by the host a word at a time | ttihp27a-um-pettit-microcpu-7t |
-| 2 | (none) | `uo_out` reads 0 | |
+| 1x | tall (left, 96.48 x 141.12 um) | `tt_um_pettit_ttlc_7t`: the TTLC-lite, an MC14500B controller fetching its program from the QSPI Pmod's flash on `uio[5:0]`, a 74HC595 / 74HC165 chain on `uo[2:0]` / `ui[0]`, direct inputs on `ui`, direct outputs on `uo[7:3]` | [ttihp27a-um-pettit-ttlc-7t](https://github.com/kdp1965/ttihp27a-um-pettit-ttlc-7t); `tall/` here is the slot's test design |
+| 00 | proj2 (lower right) | `tt_um_pettit_adpcm_7t`: the Micro ADPCM decoder with a 1 MHz PWM output, standing in for the third 7T design | ttihp27a-um-pettit-adpcm-7t |
+| 01 | proj4 (upper right) | `tt_um_pettit_microcpu_7t`: the 4-bit MicroCPU, its program fed by the host a word at a time | ttihp27a-um-pettit-microcpu-7t |
 
 The uADPCM player, the other 1x2 design
 ([ttihp27a-um-pettit-adpcm-player-7t](https://github.com/kdp1965/ttihp27a-um-pettit-adpcm-player-7t)),
 was built here too (`player/`, 2026-12-29) and went to the micro audio tile.
 
-Only the selected tile gets `clk`, `rst_n` and `ui_in` and drives `uo_out`. `uio[5:0]`
-(in, out and enable) belong to the tall tile and are inputs while another tile is selected.
-With the QSPI Pmod on uio, the select value 3 also holds the two PSRAMs' chip selects
-high, so the flash on `uio[5:0]` is the tall tile's.
+Only the selected tile gets `clk`, `rst_n` and `ui_in` and drives `uo_out`. `uio[6:0]`
+(in, out and enable) belong to the tall tile and are inputs while another tile is selected
+(`uio[6]` is then the right tiles' select). With the QSPI Pmod on uio, `uio[7]` high also
+holds the second PSRAM's chip select high; the tall tile has the flash (CS on `uio[0]`)
+and the first PSRAM (CS on `uio[6]`), and a design that uses the flash alone holds
+`uio[6]` high at all times, as the designs here do.
 
 ## The 1x2 micro tile
 
-`tall/` is a micro tile project like any other, on a tile of its own size: 96.48 x 138.18
-um (86.40 + 10.08 wide; as tall as two slots and the container's gap less one of the
+`tall/` is a micro tile project like any other, on a tile of its own size: 96.48 x 141.12
+um (86.40 + 10.08 wide; as tall as two slots and the container's gap plus two of the
 container's three rows above it, which it took - the container cuts its rows by overlap
 alone, HARDEN.md), with the shuttle's margins only on the edges that are the 1x1 tile's own
 (six sites on the left, one row at the bottom) and none on the top and right, where the
-container's halo keeps 1.8 um free: 46 seven-track rows of 195 sites (a core of 12658 um2,
-2.5 micro tiles), routing up to Metal3, a pair of Metal2 power stripes at each end of the
-core (the micro tile's, the right pair moved to the wider tile's edge) and its Metal3 power
-straps 11.34 um from the bottom and every 15.12 after (nine of them). Its pins are on
+container's halo keeps 1.8 um free: 47 seven-track rows of 195 sites (a core of 12934 um2,
+2.6 micro tiles), routing up to Metal4 (all of it but a lane over each pair of the
+container's Metal4 power stripes), a pair of Metal2 power stripes at each quarter point
+of the core (26.28 and 73.08 um from the die's left edge: no rail is farther than a
+quarter of the core from a pair) and its Metal3 power straps 11.34 um from the bottom and
+every 15.12 after (nine of them). Its pins are on
 Metal3: the micro tile's 18 (`clk`, `rst_n`, `ui_in`, `uo_out`) on the right edge in the
-upper half, facing the upper right slot's, and `uio_in[5:0]`, `uio_out[5:0]`, `uio_oe[5:0]`
-on the top edge in three groups of six between the container's Metal4 power stripes.
+upper half, facing the upper right slot's, and `uio_in[6:0]`, `uio_out[6:0]`, `uio_oe[6:0]`
+on the top edge in three groups of seven between the container's Metal4 power stripes.
 `tall/harden/def_template_tall.py` writes the DEF template (the die, the rows, the pins),
 `tall/harden/configure.py` the LibreLane configuration (the micro tile's power grid with
 the stripe pitch for the wider core), and `make -C tall/harden harden TAG=` hardens the
-design in `tall/src` (the slot's test design: a loopback and a counter on all 36 pins, the
+design in `tall/src` (the slot's test design: a loopback and a counter on all 39 pins, the
 first design the slot carried) with the 7T library through the PDK overlay. `make check
 RUN=` there is the slot's gate: the pins and the straps exactly where the container expects
 them. The slot's real designs have repositories of their own (ttihp27a-um-pettit-ttlc-7t,

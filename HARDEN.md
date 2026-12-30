@@ -261,3 +261,81 @@ c7, nothing failed).
   under test alone (`FLOP_ROOT` in `ttlc_bench.py`), every test starts from the bench's idle
   state and a failed check cannot leave the models on, the flash model sees SCK only while
   the tile is out of reset, and a tile's reset state is read after four clocks in reset.
+
+## The 1x2 tile, second version: uio[6], Metal4, one row more, the stripes inward (2026-12-30, branch tall-v2)
+
+Ken, with the two tiles promoted: "we are leaving a couple of things on the table". Four
+changes to the slot, all in one template and one configure (`tall/harden/`), each
+container's run and both designs re-hardened on it. NOT promoted: `main` keeps the
+2026-12-30 states (c7 with l8, c1 with p12), this is branch `tall-v2` of all four repositories.
+
+- **The select is uio[7] alone** (`src/tt_um_pettit_7t_projects.v`): the tall tile answers to
+  uio[7] high (codes 3 and 2), the micro tiles to uio[6] under uio[7] low (0 the lower, 1 the
+  upper), so uio[6] is free for the tall tile: its seventh uio pin (`uio_in/out/oe [6:0]`),
+  on the demo board the QSPI Pmod's first PSRAM's chip select - a design there may use the
+  flash or that PSRAM, and one that uses the flash alone holds uio[6] high (Ken: "to be
+  sure the PSRAM stays de-selected"; the player and the TTLC-lite do, at all times, reset
+  and host mode included; the test design treats it as its other six). uio[7] high still
+  holds the second PSRAM's select high. The container's uio_oe[6] is the tall tile's while
+  it is selected, 0 otherwise; the benches' pad model (`test/tb.v`) gives uio_in[6] to the
+  tall tile's `uio_drive[6]` only when uio[7] is high.
+- **Seven top pins a group** (`def_template_tall.py`, `UIO = 7`, `TOP_PITCH` 2.40): the
+  three groups keep their spans (21.12-35.52, 51.36-65.76, 79.68-94.08), clear of the
+  Metal4 stripe lanes; 39 pins in all. 2.40 um is five Metal3 tracks: the jumpers' 0.29 um
+  pads and bridges have room.
+- **Metal4 is the tile's** (`configure.py`: `RT_MAX_LAYER` Metal4, `ROUTING_OBSTRUCTIONS`
+  on Metal4 over three lanes the full height): the container's pdngen draws its Metal4
+  stripes (2.1 um wide, pairs centred at 12.88 / 16.98 um and every 30 um after, measured
+  in c7's DEF) over the tile regardless of the placeholder's obstruction (it did on c1-c7
+  too), and the container routes no Metal4 signal over the tall slot (its routing
+  obstruction there now covers Metal4 as well, +0.6 um, `tall_container.py`); so the tile
+  may route on Metal4 everywhere but a lane over each stripe pair, the pair plus 0.6 um on
+  each side (11.23-18.63, 41.23-48.63, 71.23-78.63: `m4_lanes()`; M4.b's spacing to a 2.1
+  um stripe is 0.24). `check-tall` now also rejects any Metal4 of the tile inside a lane.
+  The LEF obstructions are the actual shapes (`MAGIC_WRITE_LEF_PINONLY`), so the lanes stay
+  empty for pdngen's via arrays. The DEF template is not the place for the blockages: the
+  flow reads only the template's die, tracks and pins (its ROWs are ignored too, run t3).
+- **One row more** (`DIE_H` 141.12, 47 rows of 195 sites, the core 93.60 x 138.18 = 12934
+  um2): the slot box ends at 143.27 with the jumpers, and the container's cut-rows (by
+  overlap with the shuttle's 1.8 um halo) now cuts row 37 (y 143.64) over the tile as well
+  as row 36, keeping row 38 (147.42) whole: one container row above the tile instead of
+  two. Keeping row 37 would have needed a halo under 0.37 um or shorter jumpers - not
+  worth it: c8 placed 14 of its 78 logic cells in that one row and routed clean. The nine
+  Metal3 straps and the right-edge pins are unchanged.
+- **The Metal2 stripe pairs at the quarter points of the core** (Ken: the tile "has so
+  much more logic than a 1x1 ... move the metal 2 PDN stripes away from the edges to help
+  with IR drop"): pair centres 26.28 and 73.08 um (the stripes at 25.32 / 27.24 and
+  72.12 / 74.04; `PDN_VOFFSET` 22.44, `PDN_VPITCH` 46.80, both computed from the core
+  width), so no point of a Metal1 rail is farther than a quarter of the core (23.4 um)
+  from a pair, against 46.8 um with the pairs at the ends. The tracks under a stripe are
+  lost wherever it stands; nothing else changes. `check-tall` reads the power pins from the
+  Metal3 straps' labels and does not care where the Metal2 pairs are.
+- **t6** (`make -C tall/harden harden TAG=t6`, 3 minutes): the test design (25-bit counter,
+  parity on uio[6]) on the new template, clean (1342 instances with the fill, 13.9%, 3125
+  um of wire, hold +0.138 ns, setup +10.6 ns), 18 Metal4 segments, none in a lane; the
+  stripes and straps where computed; `make check RUN=runs/t6` OK (with the lane check),
+  gate level 2/2. Its views are `macros/tt_um_pettit_tall_test.*` now.
+- **c8** (`make -C harden prepare` - the first time build/ was wiped since c7 - then
+  `container TAG=c8`, 50 s): 361 instances (c7: 396), utilization 0.939, 6662 um of wire
+  (5705), hold +7.9 ns, setup +10.4 ns at 20 ns, every signoff count 0, 45 pins. The rows:
+  36 cut to 26 sites beside the tile, 37 cut to the right column, 38 whole; 14 logic
+  cells in row 38 above the tile; 82 Metal4 signal segments, none over the tall slot; the
+  Metal4 stripes at the same x as c7's (the lanes hold). The chain with the test design
+  (`harden/chain-c8-step1.log`, `-step2.log`): check OK x3, collect, assemble, LVS
+  "Circuits match uniquely", the precheck passed, gate level 5/5 (the test design's two
+  checks through the container, the ADPCM, the MicroCPU, the selection - which now also
+  checks that code 2 selects the tall tile).
+- **l9** (ttihp27a-um-pettit-ttlc-7t, `make -C harden harden TAG=l9 OVERLAY=density86.json`:
+  l8's recipe on the new template, 13 minutes): CLEAN in 7 router iterations (614 591 531
+  7 2 2 0) where l8 needed 38; 1905 instances, 76.2% of the larger core, 23707 um of wire
+  (l8 25902), hold +0.101 ns, setup +3.74 ns at 20 ns, every signoff count 0. The global
+  router's usage: Metal2 75.6% (l8 96.2%), Metal3 51.6% (66.8%), Metal4 21.7%; 382 Metal4
+  segments in the final DEF, none in a lane. `make check RUN=runs/l9` OK, gate level 3/3.
+  The chain on c8 with l9 (`harden/chain-c8-ttlc.log`): check OK x3, assemble, LVS match,
+  precheck passed, gate level 6/6. Not promoted (`macros/` holds l9's views on this branch;
+  the TTLC-lite's `local_build/` is still l8).
+- **p13** (the player, ttihp27a-um-pettit-adpcm-player-7t, `make -C harden harden TAG=p13`:
+  p12's recipe on the new template): clean in 5 router iterations (470 397 333 8 0; p12
+  7), 1758 instances, 73.0%, 19390 um of wire (p12 20218), hold +0.044 ns, setup +9.08 ns,
+  Metal2 70.1% (p12 82.9%), Metal3 43.2% (51.4%), Metal4 8.0%; 185 Metal4 segments, none in
+  a lane; check OK. The micro audio tile's chain on its c2: see its HARDEN.md.

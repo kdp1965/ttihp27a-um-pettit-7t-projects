@@ -13,10 +13,10 @@ module tb ();
   reg clk;
   reg rst_n;
   reg [7:0] ui_in;
-  reg [5:0] uio_in;
+  reg [6:0] uio_in;
   wire [7:0] uo_out;
-  wire [5:0] uio_out;
-  wire [5:0] uio_oe;
+  wire [6:0] uio_out;
+  wire [6:0] uio_oe;
 
   tt_um_pettit_tall_test user_project (
       .ui_in  (ui_in),

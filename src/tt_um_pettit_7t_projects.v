@@ -6,15 +6,15 @@
  * tt/microtile/container) with the left column made one slot. Three hardened tiles in a
  * 1x1 tile, one selected by uio_in[7:6]:
  *
- *   3   tall    the 1x2 micro tile (96.48 x 138.18 um, the left column): clk, rst_n, ui_in
- *               and uo_out as a micro tile's, plus uio[5:0] in, out and enable
- *   0   proj2   the lower right micro tile
- *   1   proj4   the upper right micro tile
- *   2   (none: uo_out reads 0)
+ *   1x  tall    the 1x2 micro tile (96.48 x 141.12 um, the left column): clk, rst_n, ui_in
+ *               and uo_out as a micro tile's, plus uio[6:0] in, out and enable
+ *   00  proj2   the lower right micro tile
+ *   01  proj4   the upper right micro tile
  *
- * The unselected tiles see clk, rst_n and ui_in low. uio[5:0] belong to the tall tile:
- * inputs while another tile is selected. With a QSPI Pmod on uio, 3 on uio[7:6] also
- * deselects the two PSRAMs and leaves the flash to the tall tile.
+ * The unselected tiles see clk, rst_n and ui_in low. uio[6:0] belong to the tall tile:
+ * inputs while another tile is selected (uio[6] is then the right tiles' select). With a
+ * QSPI Pmod on uio, uio[7] high deselects its second PSRAM, and the tall tile has the flash
+ * (CS on uio[0]) and the first PSRAM (CS on uio[6]).
  *
  * The slot modules are black boxes (harden/tall_container.py writes them); the hardened
  * tiles take their place in the assembled layout and netlist (harden/build.py assemble).
@@ -33,35 +33,37 @@ module tt_um_pettit_7t_projects (
     input  wire       rst_n     // reset_n - low to reset
 );
 
-  wire [1:0] sel = uio_in[7:6];
+  wire sel_tall  = uio_in[7];
+  wire sel_proj2 = ~uio_in[7] & ~uio_in[6];
+  wire sel_proj4 = ~uio_in[7] &  uio_in[6];
   wire [7:0] uo_out_tall, uo_out_proj2, uo_out_proj4;
-  wire [5:0] uio_out_tall, uio_oe_tall;
+  wire [6:0] uio_out_tall, uio_oe_tall;
 
-  assign uo_out  = sel == 2'd3 ? uo_out_tall : sel == 2'd0 ? uo_out_proj2 : sel == 2'd1 ? uo_out_proj4 : 8'h00;
-  assign uio_out = {2'b00, sel == 2'd3 ? uio_out_tall : 6'h00};
-  assign uio_oe  = {2'b00, sel == 2'd3 ? uio_oe_tall : 6'h00};
+  assign uo_out  = sel_tall ? uo_out_tall : sel_proj4 ? uo_out_proj4 : uo_out_proj2;
+  assign uio_out = {1'b0, sel_tall ? uio_out_tall : 7'h00};
+  assign uio_oe  = {1'b0, sel_tall ? uio_oe_tall : 7'h00};
 
   tt_microtile_tall_slot tall (
-      .rst_n  (sel == 2'd3 ? rst_n : 1'b0),
-      .clk    (sel == 2'd3 ? clk : 1'b0),
-      .ui_in  (sel == 2'd3 ? ui_in : 8'h00),
-      .uio_in (sel == 2'd3 ? uio_in[5:0] : 6'h00),
+      .rst_n  (sel_tall ? rst_n : 1'b0),
+      .clk    (sel_tall ? clk : 1'b0),
+      .ui_in  (sel_tall ? ui_in : 8'h00),
+      .uio_in (sel_tall ? uio_in[6:0] : 7'h00),
       .uo_out (uo_out_tall),
       .uio_out(uio_out_tall),
       .uio_oe (uio_oe_tall)
   );
 
   tt_microtile_slot proj2 (
-      .rst_n (sel == 2'd0 ? rst_n : 1'b0),
-      .clk   (sel == 2'd0 ? clk : 1'b0),
-      .ui_in (sel == 2'd0 ? ui_in : 8'h00),
+      .rst_n (sel_proj2 ? rst_n : 1'b0),
+      .clk   (sel_proj2 ? clk : 1'b0),
+      .ui_in (sel_proj2 ? ui_in : 8'h00),
       .uo_out(uo_out_proj2)
   );
 
   tt_microtile_slot proj4 (
-      .rst_n (sel == 2'd1 ? rst_n : 1'b0),
-      .clk   (sel == 2'd1 ? clk : 1'b0),
-      .ui_in (sel == 2'd1 ? ui_in : 8'h00),
+      .rst_n (sel_proj4 ? rst_n : 1'b0),
+      .clk   (sel_proj4 ? clk : 1'b0),
+      .ui_in (sel_proj4 ? ui_in : 8'h00),
       .uo_out(uo_out_proj4)
   );
 

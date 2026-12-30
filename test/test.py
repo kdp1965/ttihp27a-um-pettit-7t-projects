@@ -1,18 +1,20 @@
 # SPDX-FileCopyrightText: © 2026 Ken Pettit
 # SPDX-License-Identifier: Apache-2.0
 """The assembled tile at gate level: each slot answers as its tile does on its own, the
-unselected ones are quiet, and uio[5:0] belong to the tall tile. The checks are drawn from
+unselected ones are quiet, and uio[6:0] belong to the tall tile. The checks are drawn from
 each tile's own bench (the library models have no delay):
 
-  select 3  tall      whichever design is in the 1x2 micro tile (TALL_MACRO in the
+  select 3  tall      (uio_in[7] alone: 2 selects it too) whichever design is in the 1x2
+                      micro tile (TALL_MACRO in the
                       environment, else local_build/BUILD.json):
                       tt_um_pettit_ttlc_7t, the TTLC-lite: its bench's checks (ttlc_bench.py
                       of ttihp27a-um-pettit-ttlc-7t, the repository beside this one or
                       TTLC_REPO) with the flash model on the QSPI pins and the 74HC595 /
                       74HC165 chain on uo[2:0] / ui[0]
                       tt_um_pettit_tall_test, the slot's test design: ui_in[6] = 0 loops
-                      uio_in back on uo_out and ui_in[5:0] out on uio_out with uio_oe
-                      following ui_in[7]; ui_in[6] = 1 shows a counter
+                      uio_in[6:0] back on uo_out and ui_in[5:0] (their parity on uio[6])
+                      out on uio_out with uio_oe following ui_in[7]; ui_in[6] = 1 shows a
+                      counter
   select 0  proj2     Micro ADPCM (the 7T port, standing in for the third 7T design):
                       mid-scale in reset, a 50% PWM after it, eight codes of +7 raise the
                       predictor by 7650 (the reference decoder, uadpcm.py): the duty bits
@@ -42,7 +44,7 @@ import ttlc_bench as tb  # noqa: E402
 tb.FLOP_ROOT = lambda dut: dut.user_project.tall   # the gate-level deposit goes into the tile under test: the
                                                    # others are held in reset without a clock and would keep it
 
-ADPCM, CPU, NONE, TALL = 0, 1, 2, 3
+ADPCM, CPU, TALL_TOO, TALL = 0, 1, 2, 3   # uio_in[7:6]; 2 is the tall tile as well
 CLK = 20  # ns
 
 TALL_TEST, TTLC = "tt_um_pettit_tall_test", "tt_um_pettit_ttlc_7t"
@@ -81,10 +83,15 @@ async def in_reset(dut):
 
 
 def select(dut, slot, uio=0):
-    """the select on uio_in[7:6], the tall tile's inputs on uio_in[5:0]"""
+    """the select on uio_in[7:6], the tall tile's inputs on uio_in[6:0] (uio_in[6] reaches
+    it only while it is selected)"""
     dut.sel.value = slot
-    dut.uio_drive.value = uio & 0x3F
+    dut.uio_drive.value = uio & 0x7F
     dut.ena.value = 1
+
+
+def parity(v):
+    return bin(v & 0x3F).count("1") & 1
 
 
 async def settle():
@@ -117,13 +124,13 @@ async def tall_reset(dut):
 async def test_tall_loopback(dut):
     await tall_reset(dut)
     for ui in (0x00, 0x15, 0x2A, 0x3F, 0x80, 0x95, 0xBF):
-        for uio in (0x00, 0x3F, 0x2A, 0x15, 0x01, 0x20):
+        for uio in (0x00, 0x7F, 0x2A, 0x55, 0x01, 0x40):
             dut.ui_drive.value = ui
             select(dut, TALL, uio)
             await settle()
-            assert int(dut.uo_out.value) == ((ui & 0xC0) | uio), "ui 0x%02x uio 0x%02x: uo_out 0x%02x" % (ui, uio, int(dut.uo_out.value))
-            assert int(dut.uio_out.value) == (ui & 0x3F), "ui 0x%02x: uio_out 0x%02x" % (ui, int(dut.uio_out.value))
-            assert int(dut.uio_oe.value) == (0x3F if ui & 0x80 else 0), "ui 0x%02x: uio_oe 0x%02x" % (ui, int(dut.uio_oe.value))
+            assert int(dut.uo_out.value) == ((ui & 0x80) | uio), "ui 0x%02x uio 0x%02x: uo_out 0x%02x" % (ui, uio, int(dut.uo_out.value))
+            assert int(dut.uio_out.value) == ((parity(ui) << 6) | (ui & 0x3F)), "ui 0x%02x: uio_out 0x%02x" % (ui, int(dut.uio_out.value))
+            assert int(dut.uio_oe.value) == (0x7F if ui & 0x80 else 0), "ui 0x%02x: uio_oe 0x%02x" % (ui, int(dut.uio_oe.value))
 
 
 @cocotb.test(skip=TALL_MACRO != TALL_TEST)
@@ -146,7 +153,8 @@ async def test_tall_counter(dut):
 
 async def ttlc_run(dut, check):
     """the tall slot selected, the flash and the chain models on, the TTLC-lite bench's check;
-    then the models off again, and the TTLC-lite drove CS, SCK and (in a command) SD0 only"""
+    then the models off again, and the TTLC-lite drove CS, SCK, (in a command) SD0 and the
+    PSRAM's select on uio[6] only"""
     bench_idle(dut)
     select(dut, TALL)
     dut.flash_en.value = 1
@@ -156,7 +164,7 @@ async def ttlc_run(dut, check):
     finally:
         dut.flash_en.value = 0
         dut.chain_en.value = 0
-    assert int(dut.uio_oe.value) & ~0x0B == 0, "uio_oe 0x%02x" % int(dut.uio_oe.value)
+    assert int(dut.uio_oe.value) & ~0x4B == 0, "uio_oe 0x%02x" % int(dut.uio_oe.value)
 
 
 @cocotb.test(skip=TALL_MACRO != TTLC)
@@ -309,16 +317,20 @@ async def test_selection(dut):
     select(dut, TALL, 0x2A)
     clock(dut)
     await in_reset(dut)
+    tall_uo = int(dut.uo_out.value)
     if TALL_MACRO == TALL_TEST:
-        assert int(dut.uo_out.value) == 0xAA, "tall: 0x%02x" % int(dut.uo_out.value)
-        assert int(dut.uio_oe.value) == 0x3F and int(dut.uio_out.value) == 0, "tall: oe 0x%02x out 0x%02x" % (int(dut.uio_oe.value), int(dut.uio_out.value))
+        assert tall_uo == 0xAA, "tall: 0x%02x" % tall_uo
+        assert int(dut.uio_oe.value) == 0x7F and int(dut.uio_out.value) == 0, "tall: oe 0x%02x out 0x%02x" % (int(dut.uio_oe.value), int(dut.uio_out.value))
     elif TALL_MACRO == TTLC:
         # the chain's latch idles high (uo[2]), the direct outputs and the chain's data and clock low
         assert int(dut.uo_out.value) == 0x04, "TTLC-lite uo_out in reset: 0x%02x" % int(dut.uo_out.value)
-        assert int(dut.uio_oe.value) == 0 and int(dut.uio_out.value) == 0x01, "TTLC-lite: oe 0x%02x out 0x%02x (inputs in reset, CS high after it)" % (int(dut.uio_oe.value), int(dut.uio_out.value))
-    for slot, expect, what in ((ADPCM, "010000", "ADPCM uo_out[5:0] in reset"), (CPU, "00000000", "MicroCPU PC in reset"), (NONE, "00000000", "no tile")):
+        assert int(dut.uio_oe.value) == 0x40 and int(dut.uio_out.value) == 0x41, "TTLC-lite: oe 0x%02x out 0x%02x (the flash's pins inputs in reset, its CS high after it; the PSRAM's select high)" % (int(dut.uio_oe.value), int(dut.uio_out.value))
+    for slot, expect, what in ((ADPCM, "010000", "ADPCM uo_out[5:0] in reset"), (CPU, "00000000", "MicroCPU PC in reset")):
         select(dut, slot, 0x2A)
         await in_reset(dut)
         got = low6(dut) if slot == ADPCM else str(dut.uo_out.value)
         assert got == expect, "%s: %s" % (what, got)
         check_uio_quiet(dut)
+    select(dut, TALL_TOO, 0x2A)        # uio_in[7] alone selects the tall tile: 2 reads as 3 did
+    await in_reset(dut)
+    assert int(dut.uo_out.value) == tall_uo, "select 2: uo_out 0x%02x, 0x%02x at select 3" % (int(dut.uo_out.value), tall_uo)

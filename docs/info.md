@@ -11,42 +11,43 @@ You can also include images in this folder and reference them in the markdown. E
 
 Three separately hardened tiles in one 1x1 tile, in a container built like the shuttle's
 micro tile container with one change: its left column, two micro tile slots there, is one
-slot here, two micro tiles high and 10 um wider, with the six uio pins the shuttle's
-container leaves unused brought to it. All three tiles are hardened in Michael Bell's
+slot here, two micro tiles high and 10 um wider, with the seven uio pins the
+container's select leaves free brought to it. All three tiles are hardened in Michael Bell's
 seven-track cell library for sg13cmos5l, `sg13cmos5l7t`
 ([ihp-cmos5l-7t](https://github.com/MichaelBell/ihp-cmos5l-7t)); they are working designs
 on the library (the comparison against the PDK's cells is the
 [7T characterization tile](https://github.com/kdp1965/ttihp27a-um-pettit-7t-char-quad)).
 
-`uio_in[7:6]` selects the tile: only the selected one gets `clk`, `rst_n` and `ui_in` and
-drives `uo_out`; the others get no clock and are held in reset.
+`uio_in[7]` high selects the 1x2 tile, and with it low `uio_in[6]` one of the micro tiles:
+only the selected one gets `clk`, `rst_n` and `ui_in` and drives `uo_out`; the others get no
+clock and are held in reset.
 
 | Select | Slot | Tile | What it is |
 | :----- | :---------- | :---------------------- | :------------------------------------------------ |
-| 3 | left, 1x2 | `tt_um_pettit_ttlc_7t` | the TTLC-lite: an MC14500B one-bit controller fetching its program from the QSPI Pmod's flash on `uio[5:0]`, one 74HC595 / 74HC165 chain (16 outputs, 16 inputs) on `uo[2:0]` / `ui[0]`, the ui pins as direct inputs, five direct output flops on `uo[7:3]`, 32 storage bits ([ttihp27a-um-pettit-ttlc-7t](https://github.com/kdp1965/ttihp27a-um-pettit-ttlc-7t)) |
-| 0 | lower right | `tt_um_pettit_adpcm_7t` | the Micro ADPCM decoder: 4-bit codes in, a 1 MHz PWM out ([ttihp27a-um-pettit-adpcm-7t](https://github.com/kdp1965/ttihp27a-um-pettit-adpcm-7t)), standing in for a third 7T design still to be hardened |
-| 1 | upper right | `tt_um_pettit_microcpu_7t` | the 4-bit MicroCPU, its program fed by the host a word at a time ([ttihp27a-um-pettit-microcpu-7t](https://github.com/kdp1965/ttihp27a-um-pettit-microcpu-7t)) |
-| 2 | (none) | | `uo_out` reads 0 |
+| 1x | left, 1x2 | `tt_um_pettit_ttlc_7t` | the TTLC-lite: an MC14500B one-bit controller fetching its program from the QSPI Pmod's flash on `uio[5:0]`, one 74HC595 / 74HC165 chain (16 outputs, 16 inputs) on `uo[2:0]` / `ui[0]`, the ui pins as direct inputs, five direct output flops on `uo[7:3]`, 32 storage bits ([ttihp27a-um-pettit-ttlc-7t](https://github.com/kdp1965/ttihp27a-um-pettit-ttlc-7t)) |
+| 00 | lower right | `tt_um_pettit_adpcm_7t` | the Micro ADPCM decoder: 4-bit codes in, a 1 MHz PWM out ([ttihp27a-um-pettit-adpcm-7t](https://github.com/kdp1965/ttihp27a-um-pettit-adpcm-7t)), standing in for a third 7T design still to be hardened |
+| 01 | upper right | `tt_um_pettit_microcpu_7t` | the 4-bit MicroCPU, its program fed by the host a word at a time ([ttihp27a-um-pettit-microcpu-7t](https://github.com/kdp1965/ttihp27a-um-pettit-microcpu-7t)) |
 
 ![the assembled tile: the TTLC-lite on the 1x2 tile on the left, the Micro ADPCM lower right, the MicroCPU upper right, the container's mux in the strip above and the spine between](layout.png)
 
-`uio[5:0]` belong to the 1x2 tile: its `uio_in`, `uio_out` and `uio_oe`, inputs while
-another tile is selected. The select value 3 also holds the QSPI Pmod's two PSRAM chip
-selects (uio[6], uio[7]) high, so with that Pmod plugged in the flash on `uio[5:0]` is the
+`uio[6:0]` belong to the 1x2 tile: its `uio_in`, `uio_out` and `uio_oe`, inputs while
+another tile is selected (`uio[6]` is then the micro tiles' select). With the QSPI Pmod
+plugged in, `uio[7]` high holds its second PSRAM's chip select high; the first PSRAM's
+(`uio[6]`) is the 1x2 tile's to drive, and it holds it high, so the flash on `uio[5:0]` is the
 1x2 tile's to use.
 
-The 1x2 tile is 96.48 x 138.18 um (a micro tile is 86.40 x 68.04): 46 seven-track rows of
-195 sites, a core of 12658 um2, routing up to Metal3, its power straps on Metal3 where the
-container's Metal4 stripes cross them. Its 18 micro tile pins sit on its right edge in the
-upper half, facing the upper right slot's; its 18 uio pins sit on its top edge, where the
-container's logic lives.
+The 1x2 tile is 96.48 x 141.12 um (a micro tile is 86.40 x 68.04): 47 seven-track rows of
+195 sites, a core of 12934 um2, routing up to Metal4 but for a lane over each pair of the
+container's Metal4 power stripes, its power straps on Metal3 where those stripes cross
+them. Its 18 micro tile pins sit on its right edge in the upper half, facing the upper right
+slot's; its 21 uio pins sit on its top edge, where the container's logic lives.
 
 ## How to test
 
 Select a tile with `uio_in[7:6]` and drive it through `ui_in` and `uo_out` as if it were
 alone; the demo board's RP2 drives both. Each tile's own repository has its host side:
 
-- the TTLC-lite (select 3): program the QSPI Pmod's flash with a TTLC program (the
+- the TTLC-lite (`uio[7]` high): program the QSPI Pmod's flash with a TTLC program (the
   TTLC-lite repository's `tools/ttlc_asm.py` assembles one, `tools/board_flash.py` writes it
   from the demo board), wire a 74HC595 / 74HC165 chain to `uo[0]` (data out), `uo[1]`
   (shift clock), `uo[2]` (latch) and `ui[0]` (data in), raise `ui[7]` (run) and release the

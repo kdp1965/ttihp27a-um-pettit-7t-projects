@@ -37,7 +37,7 @@ TOP = tc.container_name()
 # The tiles by slot: macros/<macro>.{gds,lef,nl.v,pnl.v}; the tall slot's is TALL_MACRO in
 # the environment (the Makefile's TALL=), a candidate design for the 1x2 micro tile
 SLOTS = {
-    "tall": os.environ.get("TALL_MACRO", "tt_um_pettit_ttlc_7t"),   # uio_in[7:6] = 3, the 1x2 micro tile: the TTLC-lite
+    "tall": os.environ.get("TALL_MACRO", "tt_um_pettit_ttlc_7t"),   # uio_in[7] high, the 1x2 micro tile: the TTLC-lite
     "proj2": "tt_um_pettit_adpcm_7t",      # 0, lower right: the third 7T design's slot; the Micro ADPCM's 7T port stands in
     "proj4": "tt_um_pettit_microcpu_7t",   # 1, upper right: the MicroCPU's 7T port
 }
