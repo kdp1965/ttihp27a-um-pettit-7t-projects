@@ -37,7 +37,8 @@
  *   uo[3:0]  the track
  *
  * The control flops are on the asynchronous rst_n; the address, the half period, the
- * code and the codec's registers are loaded before they are used and have none.
+ * code and the codec's registers are loaded before they are used and have none.  In reset
+ * the QSPI pins are all inputs, so that a host can program the flash through them.
  */
 
 `default_nettype none
@@ -55,11 +56,13 @@ module tt_um_pettit_adpcm_player #(
 );
 
   // ---------------------------------------------------------- the QSPI pins
+  // (all inputs while in reset: the demo board's RP2 programs the flash through the same
+  // pins with the project held in reset)
   reg        cs_n, sck;
   wire       sd0_out, sd0_oe;
   wire [3:0] sd_in = {uio_in[5], uio_in[4], uio_in[2], uio_in[1]};
   assign uio_out = {2'b00, sck, 1'b0, sd0_out, cs_n};
-  assign uio_oe  = {2'b00, 1'b1, 1'b0, sd0_oe, 1'b1};
+  assign uio_oe  = {2'b00, rst_n, 1'b0, sd0_oe, rst_n};
 
   // ------------------------------------------------------------ the buttons
   reg  [2:0] s1, s2, s3;            // ui[2:0] synchronized; a press is a rising edge

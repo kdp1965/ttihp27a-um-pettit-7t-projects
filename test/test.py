@@ -307,7 +307,7 @@ async def test_selection(dut):
         assert int(dut.uio_oe.value) == 0x3F and int(dut.uio_out.value) == 0, "tall: oe 0x%02x out 0x%02x" % (int(dut.uio_oe.value), int(dut.uio_out.value))
     else:
         assert low6(dut) == "000000", "player uo_out[5:0] in reset: %s" % low6(dut)
-        assert int(dut.uio_oe.value) == 0x09 and int(dut.uio_out.value) == 0x01, "player: oe 0x%02x out 0x%02x (CS high, SCK low)" % (int(dut.uio_oe.value), int(dut.uio_out.value))
+        assert int(dut.uio_oe.value) == 0 and int(dut.uio_out.value) == 0x01, "player: oe 0x%02x out 0x%02x (inputs in reset, CS high after it)" % (int(dut.uio_oe.value), int(dut.uio_out.value))
     for slot, expect, what in ((ADPCM, "010000", "ADPCM uo_out[5:0] in reset"), (CPU, "00000000", "MicroCPU PC in reset"), (NONE, "00000000", "no tile")):
         select(dut, slot, 0x2A)
         await Timer(20, unit="ns")

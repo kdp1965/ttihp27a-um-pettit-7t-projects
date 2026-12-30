@@ -53,7 +53,7 @@ nibble a step.
 | `uo[5]` | playing |
 | `uo[4]` | bad image |
 | `uo[3:0]` | the track |
-| `uio[0]` CS, `uio[3]` SCK | outputs |
+| `uio[0]` CS, `uio[3]` SCK | outputs (inputs while in reset, like every uio pin: the host programs the flash then) |
 | `uio[1]` SD0 | output during the command and address, an input after |
 | `uio[2]`, `uio[4]`, `uio[5]` | SD1, SD2, SD3: inputs |
 
@@ -79,3 +79,30 @@ the transactions' order and addresses, the codes on the pins against the image, 
 level in every sample window against the reference decoder's samples (and at RTL the
 predictor itself, sample by sample), the track sequence and wrap, next, previous, repeat,
 pause and resume, the volume, a bad magic.
+
+## On the FPGA breakout
+
+The design runs on the Tiny Tapeout demo board's iCE40UP5K breakout with the QSPI Pmod on
+the uio connector and the audio Pmod on uo (PWM on uo[7]).  The breakout makes 42.9 MHz at
+best, so it runs at 32 MHz with an image built for that clock:
+
+```
+make -C fpga                                   # build/tt_um_pettit_adpcm_player.bin (OSS CAD Suite)
+make -C fpga upload PORT=/dev/cu.usbmodemXXXX  # to the board's /bitstreams (mpremote)
+python3 tools/flash_image.py --clock 32e6 songs/spacelove_32.bin .../SpaceLove.ua
+python3 tools/board_flash.py songs/spacelove_32.bin [PORT]     # into the Pmod's flash, through the board
+python3 tools/board_play.py [PORT] --clock 32e6 [--seconds N] [--press play|next|prev] [--repeat] [--vol 0-3]
+```
+
+`board_flash.py` loads the player's bitstream and holds it in reset (its uio are inputs then),
+drives the Pmod as plain SPI from two PIO state machines on the RP2 (sets the QE bit if
+needed, erases ahead, programs pages, reads every block back; 3.4 MB in 50 s) and lets the
+pins go; `board_play.py` releases the reset at the given clock and reports `uo_out` (track,
+playing, bad image) once a second, pressing buttons on request.
+
+SpaceLove (217 s at 31,250 Hz) plays through; a Saleae capture of uo[7] at 125 MS/s, its
+duty averaged over each 1024-clock sample window, against the song decoded from the image:
+correlation 0.99986, RMS error 138 of 65,536 (0.21 %, the sigma-delta's own noise), the
+measured clock 32.003 MHz (`docs/player_fpga_pwm.png`).
+
+![The PWM on the breakout against the decoded song](../docs/player_fpga_pwm.png)
