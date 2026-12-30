@@ -147,11 +147,12 @@ module uadpcm_dec #(
       duty         <= v[15:11];
     end
   end
-  // High from ramp 1 for duty (+1) clocks.  In reset the output toggles every clock: half
-  // the clock's frequency at 50%, which a low-pass filter cannot tell from the mid-scale
-  // PWM that follows.  The one flop that is not reset.
+  // High from ramp 1 for duty (+1) clocks.  Low throughout the reset: the clock may be
+  // anything then (the demo board's SDK clocks a freshly enabled design at 100 Hz, and a
+  // flop toggling at that pace is a 50 Hz square wave on the speaker); the mid-scale PWM
+  // that follows the reset is one step up from it.  The one flop that is not reset.
   always @(posedge clk)
-    pwm_r <= rst_n ? (~zero & ({1'b0, ramp} <= {1'b0, duty} + {5'd0, extra})) : ~pwm_r;
+    pwm_r <= rst_n & ~zero & ({1'b0, ramp} <= {1'b0, duty} + {5'd0, extra});
   assign pwm = pwm_r;
 
 endmodule

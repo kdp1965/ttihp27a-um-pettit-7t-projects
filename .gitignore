@@ -39,3 +39,4 @@ tt
 # the player on the FPGA breakout: the bitstream and the flash images (tools/flash_image.py makes them)
 player/fpga/build/
 player/songs/*.bin
+*.swp

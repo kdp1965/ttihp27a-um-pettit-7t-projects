@@ -4,7 +4,8 @@
 flash through a Tiny Tapeout demo board, with the player's bitstream loaded on the FPGA
 breakout and held in reset (its QSPI pins are inputs then; fpga/ `make upload` first).
 
-The RP2 drives the Pmod as plain SPI from two PIO state machines (uio0 CS, uio1 MOSI, uio2
+The project's clock is stopped meanwhile (the SDK clocks a freshly enabled design at 100 Hz by
+default).  The RP2 drives the Pmod as plain SPI from two PIO state machines (uio0 CS, uio1 MOSI, uio2
 MISO, uio3 SCK, uio4/uio5 = the flash's WP and HOLD held high, uio6/uio7 = the PSRAMs' CS held
 high), the way the Micro ADPCM's web player does: reads the JEDEC id, sets the QE bit if it
 is clear (Fast Read Quad Output needs it), erases ahead (64 KB blocks, 4 KB sectors at the
@@ -30,6 +31,7 @@ DemoboardDetect.probe()
 tt = DemoBoard()
 tt.shuttle.tt_um_pettit_adpcm_player.enable()
 tt.reset_project(True)                   # in reset the design's QSPI pins are inputs
+tt.clock_project_stop()                  # the SDK's default 100 Hz clock would reach the PWM pin
 U = tt.pins.uio0.gpio_num
 BLOCK = 16384
 bufs = [bytearray(BLOCK), bytearray(BLOCK)]

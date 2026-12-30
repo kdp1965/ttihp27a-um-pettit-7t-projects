@@ -122,6 +122,33 @@ in the slot: `TALL_MACRO`, else `local_build/BUILD.json`).
   MicroCPU, the selection; the two tall test-design tests skipped). NOT promoted:
   `local_build/` stays the c7 assembly with the test design until Ken chooses the slot's
   design.
+- **The breakout** (the same day, commit 22171b0): the design on the demo board's iCE40
+  at 32 MHz with the QSPI and audio Pmods plays SpaceLove from the Pmod's flash
+  (`player/README.md`, "On the FPGA breakout": `player/fpga`, `tools/board_flash.py`,
+  `tools/board_play.py`); the Saleae on `uo[7]` against the song decoded from the image:
+  correlation 0.99986, RMS error 138 LSB16 (`docs/player_fpga_pwm.png`). Programming the
+  flash through the board needs the design's QSPI pins off the bus while it is in reset, so
+  `uio_oe` is gated by `rst_n` now (p1 was hardened before that change).
+- **p2** (that RTL, p1's recipe): 982 cells, 74.8%, hold +0.043 fast / +0.095 typical /
+  +0.112 slow, setup +10.57 ns at 20 ns, 21627 um of wire, global routing Metal2 81.1% /
+  Metal3 54.1%, the router 658 → 0 in 8 iterations; DRC, LVS, antenna 0; `check-tall` OK,
+  the gate-level bench 6/6. But 10 max-slew pins at the slow corner: one net, an
+  `o21ai_0` driving nine loads at 0.819 ns against the library's 0.800 limit, 19 ps over.
+  The 35% slew margin that covered the 7T slow corner on every earlier draw did not cover
+  this one.
+- **p3** (p2 + `RSZ_CORNERS` = all three): identical to p2 in every number. The resizer
+  steps already take `STA_CORNERS` when `RSZ_CORNERS` is unset (LibreLane 3.1rc1,
+  `ResizerStep`): the repair after placement did run at the slow corner and judged the
+  net fine from its placement estimate; the detailed route made it 0.819 ns. (The recipe's
+  comment that the resizer repairs at the typical corner alone was wrong; corrected.)
+- **p4** (p2 + `RUN_POST_GRT_DESIGN_REPAIR` with a 20% slew margin, the repair again on the
+  global routes): a different route (21527 um, the router 608 → 0 in 10) and the same net,
+  the same `o21ai_0` with its nine loads, now 0.830 ns at the slow corner; everything
+  else as p2. So neither the corner nor the stage: the resizer's wire model rates this net
+  well under the limit where the extracted parasitics put it 4% over. The design has 10 ns
+  of setup margin on the path and the shuttle's checks do not look at slews; the fix, if
+  one is wanted, is the cell: an `o21ai_1` in its place (the library's weakest drives, 422
+  of the 982 cells, come from synthesis; the resizer only upsizes what it sees as failing).
 
 ## The container
 

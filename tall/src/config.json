@@ -96,7 +96,7 @@
   "KLAYOUT_CONFLICT_RESOLUTION": "OverwriteCell",
   "MAGIC_EXT_USE_GDS": true,
   "MAGIC_DRC_USE_GDS": true,
-  "//": "the resizer repairs slews at the typical corner only, and the 7T cells' slews grow by a third or more to the slow corner (the glyph-7t and MicroCPU ports: the default 20% margin left violations there on some draws, 35 none)",
+  "//": "the 7T cells' slews grow by a third or more from the typical to the slow corner, and the post-placement repair (at all three corners: RSZ_CORNERS unset = STA_CORNERS) works from placement estimates: the default 20% margin left slow-corner violations on some draws of the glyph-7t and MicroCPU ports, 35 none there; the player's p2 still had one net 19 ps over after routing (HARDEN.md)",
   "DESIGN_REPAIR_MAX_SLEW_PCT": 35,
 
   "//": "Only export pin area in LEF (without any connected nets)",

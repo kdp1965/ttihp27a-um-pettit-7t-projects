@@ -24,6 +24,8 @@ from ttboard.demoboard import DemoBoard
 DemoboardDetect.probe()
 tt = DemoBoard()
 tt.shuttle.tt_um_pettit_adpcm_player.enable()
+from ttboard.mode import RPMode
+tt.mode = RPMode.ASIC_RP_CONTROL          # the breakout comes up in MANUAL_INPUTS: ui_in writes would not reach the pins
 tt.uio_oe_pico.value = 0                      # the QSPI pins are the design's
 tt.ui_in.value = %(ui)d
 tt.clock_project_PWM(%(clock)d)

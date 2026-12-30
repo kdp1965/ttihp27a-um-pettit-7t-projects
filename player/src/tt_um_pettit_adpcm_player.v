@@ -254,7 +254,7 @@ module tt_um_pettit_adpcm_player #(
   );
 
   wire playing = slow && !paused;
-  assign uo_out = {pwm, ~pwm, playing, bad, track};
+  assign uo_out = {pwm, rst_n & ~pwm, playing, bad, track};   // both PWM pins low in reset
 
   wire _unused = &{ui_in[7:6], uio_in[3], uio_in[0], busy, 1'b0};
 

@@ -49,7 +49,7 @@ nibble a step.
 | `ui[1]`, `ui[2]` | next, previous track (rising edges; they also resume); previous from track 0 is the last |
 | `ui[3]` | repeat the track |
 | `ui[5:4]` | volume: 0 full, 1 -6 dB, 2 -12 dB, 3 -18 dB |
-| `uo[7]`, `uo[6]` | the PWM (32 clocks a period, 1.56 MHz at 50 MHz, a sigma-delta below its 5 bits) and its complement |
+| `uo[7]`, `uo[6]` | the PWM (32 clocks a period, 1.56 MHz at 50 MHz, a sigma-delta below its 5 bits) and its complement; both low while in reset, whatever the clock does then |
 | `uo[5]` | playing |
 | `uo[4]` | bad image |
 | `uo[3:0]` | the track |
@@ -94,7 +94,10 @@ python3 tools/board_flash.py songs/spacelove_32.bin [PORT]     # into the Pmod's
 python3 tools/board_play.py [PORT] --clock 32e6 [--seconds N] [--press play|next|prev] [--repeat] [--vol 0-3]
 ```
 
-`board_flash.py` loads the player's bitstream and holds it in reset (its uio are inputs then),
+`board_flash.py` loads the player's bitstream, holds it in reset (its uio are inputs then)
+and stops its clock: the SDK clocks a freshly enabled design at 100 Hz, and the first
+version of the design toggled its PWM flop every clock while in reset (a mid-scale level at
+32 MHz, a 50 Hz buzz on the speaker at 100 Hz: both PWM pins are low in reset now). It
 drives the Pmod as plain SPI from two PIO state machines on the RP2 (sets the QE bit if
 needed, erases ahead, programs pages, reads every block back; 3.4 MB in 50 s) and lets the
 pins go; `board_play.py` releases the reset at the given clock and reports `uo_out` (track,

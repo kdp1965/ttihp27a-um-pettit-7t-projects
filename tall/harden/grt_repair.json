@@ -1,0 +1,5 @@
+{
+  "//": "p4: the design repair again after global routing, with the routes' parasitics (p2's one slow-corner slew violation, 0.819 vs 0.800 ns on an o21ai_0 with nine loads, escaped the post-placement repair at all three corners: the estimate there was under the 35% margin, the route was not)",
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 20
+}
