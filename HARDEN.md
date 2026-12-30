@@ -412,9 +412,58 @@ So the TTLC-lite is 9950 um2 by this synthesis, about 9400 with the tall tile's 
 (the ABC script's 6%): 74% of the 12658 um2 core, p10's utilization to the point, the
 regime that routed in 7 iterations; a 1-deep stack makes it 70%. Three chains (48 + 48)
 would add 3600 (the scanner's two lanes and the wider map): 104%, out; so are the
-two-group fetch (11081 alone) and the timers and counters. The RTL is sizing-grade: no
-bench, no assembler support for the 16-bit word format, the flash protocol's edges
-unchecked; it is the number that is reliable, not the design.
+two-group fetch (11081 alone) and the timers and counters. The RTL was sizing-grade when
+these numbers were taken; the bench, the assembler and the FPGA test below came after.
+
+### The TTLC-lite hardened: l1, l2 (2026-12-29/30 night)
+
+`ttlc/` is a design directory (info.yaml, src/config.json = the player's recipe, the
+sizing RTL as the design: `tt_um_pettit_ttlc_lite.v`, `ttlc_sfetch.v`, `ttlc_io_lite.v`,
+`ttlc_scan1.v`, the LISA repo's `mc14500b.v` unmodified). Two attempts failed before
+the flow ran: the one-lane scanner kept its 3-bit data ports (Yosys: undriven wires), and
+the top had `ena` and `uio[7:6]`, which the tall tile's template does not know ("not found
+in template layout"): the tall tile's port list is `ui_in, uo_out, uio_in[5:0],
+uio_out[5:0], uio_oe[5:0], clk, rst_n`.
+
+| run | RTL | synthesis | after CTS | GRT Metal2 | router |
+|---|---|---|---|---|---|
+| l1 | 2-deep stack, uo[7:3] = sto[4:0] | 8871 um2 | 10084 um2 = 79.7% | 96.0%, 75 overflow | nothing in 28 min: killed |
+| l2 | 1-deep stack, five output flops with readback at 0x60-0x64, the fetch's word and stack without reset | 8505 | 9706 = 76.7% | 96.4%, 108 overflow | nothing in 50+ min |
+
+The same picture as the player's p6/p7: Metal2 (the tile's only vertical layer) at 96%
+after global routing and the detailed router producing no iteration at all (an empty log,
+one core at 99%). The player routed at 82-85% Metal2 with 74-75% of the core placed; the
+TTLC-lite asks 96% at 77%: it wires more per cell. The likely reasons are the bit-addressed
+I/O map (seven address bits fanning out to some 50 write enables and a 90-leg read mux),
+the two 16-bit buses between the map and the scanner, and the tall tile's shape (pins on
+the top and the right, rows 195 sites wide). Levers not yet pulled: storage 32 -> 16,
+a 12-bit PC, a two-level decode of the map, density draws. Ken's instruction for the
+night: if l2 has not converged by 02:00, kill it, drop the five output flops (back to
+uo[7:3] = sto[4:0]), harden that.
+
+### The TTLC-lite on the FPGA breakout (2026-12-30, 01:10)
+
+Built while l2 routed: `ttlc/tools/ttlc_asm.py` (one instruction a word,
+`{0, address[7:0], opcode[3:0]}`, JMP + a target word, symbols OUTn/INn/Sn/Pn/Dn/RR/ZERO/ONE,
+`-o` the flash image), `ttlc/test/` (cocotb: the player's flash model, two 74HC595 and
+two 74HC165 modelled in `tb.v`, `io_test.asm` exercising every instruction class, the
+1-deep stack, a skipped and a taken jump; 3/3 at RTL), `ttlc/fpga/` (the player's build:
+24 MHz passes, 32 does not: the core latches the instruction at the falling edge, so the
+word-to-RR path has half a cycle), `ttlc/tools/board_ttlc.py` (two PIO state machines on
+the demo board emulate the 165s and the 595s on uo[2:0]/ui[0]; the patterns and the truth
+table of io_test.asm; `--clock`, `--passes`), and `board_flash.py --project` to program
+the Pmod's flash with any design held in reset.
+
+The first board run scanned but returned zeros: the fetch sent 0x6B and the address
+correctly (a PIO QSPI analyzer on the uio pins showed it) and the flash never answered.
+CS fell at the same clock edge as the first SCK rose; the W25Q128 wants CS low 5 ns
+before it (tSLCH) and missed the command. Fixed in `ttlc_sfetch.v` (S_CMD toggles SCK
+only once CS is low: one clock more a transaction), and the flash model now counts SCK
+edges that coincide with CS falling (`nsetup`, asserted 0 by the bench): the l1/l2 RTL
+has the fault; l3 will not. With the fix: 11 patterns, the run pin, PASS at 16 and at
+24 MHz; 2000 scans in 58 ms at 24 MHz = 29 us a pass of the 36-word program (three
+flash transactions and one 16-bit scan a pass). The Pmod's flash holds `io_test.bin`
+now (the player's `songs/playme_32.bin` is restorable with `board_flash.py`).
 
 ## What is left to Ken
 

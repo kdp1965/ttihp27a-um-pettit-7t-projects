@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""board_flash.py IMAGE.bin [PORT] - write a flash image (flash_image.py) into the QSPI Pmod's
-flash through a Tiny Tapeout demo board, with the player's bitstream loaded on the FPGA
-breakout and held in reset (its QSPI pins are inputs then; fpga/ `make upload` first).
+"""board_flash.py IMAGE.bin [PORT] [--project NAME] - write a flash image (flash_image.py) into the
+QSPI Pmod's flash through a Tiny Tapeout demo board, with the player's bitstream (or --project's:
+any design whose QSPI pins are inputs in reset) loaded on the FPGA breakout and held in reset
+(fpga/ `make upload` first).
 
 The project's clock is stopped meanwhile (the SDK clocks a freshly enabled design at 100 Hz by
 default).  The RP2 drives the Pmod as plain SPI from two PIO state machines (uio0 CS, uio1 MOSI, uio2
@@ -29,7 +30,7 @@ from ttboard.boot.demoboard_detect import DemoboardDetect
 from ttboard.demoboard import DemoBoard
 DemoboardDetect.probe()
 tt = DemoBoard()
-tt.shuttle.tt_um_pettit_adpcm_player.enable()
+getattr(tt.shuttle, %(project)r).enable()
 tt.reset_project(True)                   # in reset the design's QSPI pins are inputs
 tt.clock_project_stop()                  # the SDK's default 100 Hz clock would reach the PWM pin
 U = tt.pins.uio0.gpio_num
@@ -130,7 +131,7 @@ def init():
     if not s2[0] & 2:
         _x(b'\x06'); _x(bytes((0x31, s2[0] | 2))); _busy()
         _x(b'\x35', s2)
-    print("QE %d" % ((s2[0] >> 1) & 1))
+    print("QE %%d" %% ((s2[0] >> 1) & 1))
     if not s2[0] & 2:
         raise OSError("the QE bit would not set")
     return 1 << b[2]
@@ -144,7 +145,7 @@ def release():
 def program(n):
     size = init()
     if n > size:
-        raise OSError("image %d bytes, flash %d" % (n, size))
+        raise OSError("image %%d bytes, flash %%d" %% (n, size))
     a = 0
     end = (n + 4095) & ~4095
     erased = 0
@@ -170,23 +171,28 @@ def program(n):
             _x(_a(3, a), mvs[1][:k])
             if bufs[0][:k] != bufs[1][:k]:
                 bad += 1
-                print("BAD block at %d" % a)
+                print("BAD block at %%d" %% a)
             a += k
-            if a % (16 * BLOCK) == 0 or a >= n:
-                print("P %d %d" % (a, time.ticks_diff(time.ticks_ms(), t0)))
+            if a %% (16 * BLOCK) == 0 or a >= n:
+                print("P %%d %%d" %% (a, time.ticks_diff(time.ticks_ms(), t0)))
     finally:
         micropython.kbd_intr(3)
     head = bytearray(16)
     _x(_a(3, 0), head)
     release()
     print("HEAD " + binascii.hexlify(head).decode())
-    print("V %d %d" % (bad, a))
+    print("V %%d %%d" %% (bad, a))
     print("DONE")
 '''
 
 
 def main():
     args = sys.argv[1:]
+    project = "tt_um_pettit_adpcm_player"
+    if "--project" in args:
+        i = args.index("--project")
+        project = args[i + 1]
+        del args[i:i + 2]
     if not args:
         sys.exit(__doc__)
     path = args[0]
@@ -197,7 +203,7 @@ def main():
     print("%s: %d bytes -> %s" % (path, len(img), port), flush=True)
     t = SerialTransport(port, baudrate=115200)
     t.enter_raw_repl()
-    t.exec_raw_no_follow(BOARD + "\nprogram(%d)\n" % len(img))
+    t.exec_raw_no_follow(BOARD % {"project": project} + "\nprogram(%d)\n" % len(img))
     ser = t.serial
     sent, line, t0, ok = 0, b"", time.time(), True
     try:

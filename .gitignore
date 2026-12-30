@@ -43,3 +43,12 @@ player/songs/*.bin
 tall/harden/mbff/
 ttlc/sizing/*.log
 ttlc/sizing/*.stat
+# the TTLC-lite's bench, FPGA build and assembled test program
+ttlc/test/sim_build/
+ttlc/test/results.xml
+ttlc/test/*.fst
+ttlc/test/*.vcd
+ttlc/test/gate_level_netlist.v
+ttlc/test/io_test.bin
+ttlc/test/io_test.lst
+ttlc/fpga/build/
