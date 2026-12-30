@@ -18,11 +18,6 @@ tall/test/results.xml
 tall/test/*.fst
 tall/test/*.vcd
 tall/test/gate_level_netlist.v
-player/test/sim_build/
-player/test/results.xml
-player/test/*.fst
-player/test/*.vcd
-player/test/gate_level_netlist.v
 # the PDK overlay (make -C harden pdk)
 pdk/
 # the bench
@@ -36,19 +31,5 @@ __pycache__/
 .DS_Store
 # a local symlink to a tt-support-tools checkout with the micro tile container (README)
 tt
-# the player on the FPGA breakout: the bitstream and the flash images (tools/flash_image.py makes them)
-player/fpga/build/
-player/songs/*.bin
 *.swp
 tall/harden/mbff/
-ttlc/sizing/*.log
-ttlc/sizing/*.stat
-# the TTLC-lite's bench, FPGA build and assembled test program
-ttlc/test/sim_build/
-ttlc/test/results.xml
-ttlc/test/*.fst
-ttlc/test/*.vcd
-ttlc/test/gate_level_netlist.v
-ttlc/test/io_test*.bin
-ttlc/test/io_test*.lst
-ttlc/fpga/build/
