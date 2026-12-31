@@ -24,7 +24,7 @@ clock and are held in reset.
 
 | Select | Slot | Tile | What it is |
 | :----- | :---------- | :---------------------- | :------------------------------------------------ |
-| 1x | left, 1x2 | `tt_um_pettit_ttlc_7t` | the TTLC-lite: an MC14500B one-bit controller fetching its program from the QSPI Pmod's flash on `uio[5:0]`, one 74HC595 / 74HC165 chain (16 outputs, 16 inputs) on `uo[2:0]` / `ui[0]`, the ui pins as direct inputs, eight direct flops (five of them on `uo[7:3]`), 32 storage bits ([ttihp27a-um-pettit-ttlc-7t](https://github.com/kdp1965/ttihp27a-um-pettit-ttlc-7t)) |
+| 1x | left, 1x2 | `tt_um_pettit_ttlc_7t` | the TTLC-lite: an MC14500B one-bit controller fetching its program from the QSPI Pmod's flash on `uio[5:0]`, one 74HC595 / 74HC165 chain (16 outputs, 16 inputs) on `uo[2:0]` / `ui[0]`, the ui pins as direct inputs, four direct flops on `uo[6:3]`, 32 storage bits, 4096 bits in the Pmod's first PSRAM and a second chip select on `uo[7]` for an external I/O device ([ttihp27a-um-pettit-ttlc-7t](https://github.com/kdp1965/ttihp27a-um-pettit-ttlc-7t)) |
 | 00 | lower right | `tt_um_pettit_micro_maze_7t` | the Micro Maze: an endless 10 PRINT maze scrolling across a 640 x 480 VGA display, the Tiny VGA Pmod's pinout on `uo`, each 800-pixel block of the strip named by a 16-bit LFSR so it repeats after ten days ([ttihp27a-um-pettit-micro-maze-7t](https://github.com/kdp1965/ttihp27a-um-pettit-micro-maze-7t), the ttgf26e design in the 7T cells, mixed harder) |
 | 01 | upper right | `tt_um_pettit_microcpu_7t` | the 4-bit MicroCPU, its program fed by the host a word at a time ([ttihp27a-um-pettit-microcpu-7t](https://github.com/kdp1965/ttihp27a-um-pettit-microcpu-7t)) |
 
@@ -33,9 +33,11 @@ clock and are held in reset.
 `uio[6:0]` belong to the 1x2 tile: its `uio_in`, `uio_out` and `uio_oe`, inputs while
 another tile is selected (`uio[6]` is then the micro tiles' select). With the QSPI Pmod
 plugged in, `uio[7]` high holds its second PSRAM's chip select high; the first PSRAM's
-(`uio[6]`) is the 1x2 tile's to drive: the TTLC-lite keeps 2048 bits of its I/O space in
-that PSRAM (a byte each, read and written by its fetch over the flash's SD0, SD1 and SCK with
-the select low, high otherwise), beside the flash on `uio[5:0]` that holds its program.
+(`uio[6]`) is the 1x2 tile's to drive: the TTLC-lite keeps 4096 bits of its I/O space in
+that PSRAM (a byte each, on two pages, read and written by its fetch over the flash's SD0,
+SD1 and SCK with the select low, high otherwise), beside the flash on `uio[5:0]` that holds
+its program; with its `XIO` bit set the same accesses go out with `uo[7]` low instead, for
+an external device on those three pins to decode as 2048 more inputs and outputs.
 
 The 1x2 tile is 96.48 x 141.12 um (a micro tile is 86.40 x 68.04): 47 seven-track rows of
 195 sites, a core of 12934 um2, routing up to Metal4 but for a lane over each pair of the
@@ -53,8 +55,10 @@ alone; the demo board's RP2 drives both. Each tile's own repository has its host
   from the demo board), wire a 74HC595 / 74HC165 chain to `uo[0]` (data out), `uo[1]`
   (shift clock), `uo[2]` (latch) and `ui[0]` (data in), raise `ui[7]` (run) and release the
   reset: the program runs from address 0, scanning the chain on every `nopo`. `ui[7:0]` are
-  also the direct inputs (addresses 0x40 to 0x47) and `uo[7:3]` the direct output flops
-  (0x60 to 0x64; 0x65 to 0x67 are three more storage flops with no pin). The 24 MHz bitstream test of the breakout has the PIO emulate the chain.
+  also the direct inputs (addresses 0x40 to 0x47) and `uo[6:3]` the direct output flops
+  (0x60 to 0x63); `uo[7]` is the external I/O device's select (its `XIO` bit, 0x51, and the
+  PSRAM page bit `PG`, 0x50). The 24 MHz bitstream test of the breakout has the PIO emulate
+  the chain and the Pmod's second PSRAM stand in for the external device.
 - the Micro Maze: a Tiny VGA Pmod on `uo` and a monitor, the clock at 25.175 MHz (25 works
   on most monitors); `ui_in[1:0]` the maze's colour, `[3:2]` the background's, `[4]` holds
   the picture, `[5]` big cells, `[7:6]` one of four mazes

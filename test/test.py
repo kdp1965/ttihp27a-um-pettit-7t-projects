@@ -329,8 +329,9 @@ async def test_selection(dut):
         assert tall_uo == 0xAA, "tall: 0x%02x" % tall_uo
         assert int(dut.uio_oe.value) == 0x7F and int(dut.uio_out.value) == 0, "tall: oe 0x%02x out 0x%02x" % (int(dut.uio_oe.value), int(dut.uio_out.value))
     elif TALL_MACRO == TTLC:
-        # the chain's latch idles high (uo[2]), the direct outputs and the chain's data and clock low
-        assert int(dut.uo_out.value) == 0x04, "TTLC-lite uo_out in reset: 0x%02x" % int(dut.uo_out.value)
+        # the chain's latch idles high (uo[2]) and so does the external I/O device's select (uo[7],
+        # since the page bits, l12); the direct outputs and the chain's data and clock low
+        assert int(dut.uo_out.value) == 0x84, "TTLC-lite uo_out in reset: 0x%02x" % int(dut.uo_out.value)
         assert int(dut.uio_oe.value) == 0x40 and int(dut.uio_out.value) == 0x41, "TTLC-lite: oe 0x%02x out 0x%02x (the flash's pins inputs in reset, its CS high after it; the PSRAM's select high)" % (int(dut.uio_oe.value), int(dut.uio_out.value))
     # the maze's counters stand at (0, 0) in reset and its output flops show that pixel, in
     # the colours ui_in selects (0x80 here: light blue on blue, the third maze); the CPU's PC is 0

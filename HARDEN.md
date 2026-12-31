@@ -450,3 +450,18 @@ slots; it stayed off them by itself.
   R2} after MULS and DIVS, SP on the first clock after INSP, PUSH and LDSP; the first run
   failed the MicroCPU test on the old model). `docs/layout.png` redrawn. **Not promoted**:
   `local_build/` is still c8 with the TTLC-lite's l11 and the MicroCPU's t4.
+
+## The TTLC-lite's l12 (the page bits) in the tall slot, on c9's container run (2026-12-30 night)
+
+The TTLC-lite grew two page bits (ttihp27a-um-pettit-ttlc-7t HARDEN.md, l12: `PG` a second
+PSRAM page, `XIO` a second select on `uo[7]` that sends the same SPI accesses to an external
+I/O device; `D4` gone, four direct flops). The container's own run does not see a tile's
+insides, so c9's run was kept and the chain re-run with l12's views in `macros/` (not
+promoted in its repository, whose `local_build/` is l11): `make check` OK for the three
+slots, collect, assemble, LVS "Circuits match uniquely", precheck PASSED, gate level 6/6
+(2 SKIP, the tall test design's) after two bench changes: `test/tb.v` holds a second
+instance of the PSRAM model on the tall tile's `uo[7]` (its SO into SD1 when it drives, like
+the TTLC-lite's own bench), and `test_selection` expects the TTLC-lite's `uo_out` 0x84 in
+reset, not 0x04 (`uo[7]` idles high now; the first run failed on that one assertion). Not
+promoted: `local_build/` is still c8 (l11, the maze's t2, the MicroCPU's t4); `harden/out/`
+is c9's container with l12, t2 and t9.
