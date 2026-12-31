@@ -19,10 +19,11 @@ X, Y = 776, 108
 G7, GBG, GS = "#3ddc84", "#0f2a22", "#3ddc84"          # the 1x2 slot's badge
 PB, PBG, PS = "#8fb4ff", "#10203f", "#4f6bd8"          # the micro slots' badge
 SLOTS = [  # number, name, slot kind, what, tile centre in die fractions (x from left, y from top)
-    # (a social preview, not a datasheet: the designs by name, numbered 0-2, not the selects)
-    ("0", "TTLC", "1x2", "an MC14500B PLC from the Pmod's flash / PSRAM", 48.24 / DIE_W, 1 - 70.56 / DIE_H),
+    # (a social preview, not a datasheet: the designs by name, the select as a number: uio_in[7:6]
+    # 00 the maze, 01 the CPU, 1x the TTLC)
+    ("0", "MicroMaze", "micro", "the endless 10 PRINT maze, on VGA", 158.88 / DIE_W, 1 - 34.02 / DIE_H),
     ("1", "MicroCPU", "micro", "a bit-serial 4-bit CPU with a stack", 158.88 / DIE_W, 1 - 103.86 / DIE_H),
-    ("2", "MicroMaze", "micro", "the endless 10 PRINT maze, on VGA", 158.88 / DIE_W, 1 - 34.02 / DIE_H),
+    ("2", "TTLC", "1x2", "an MC14500B PLC from the Pmod's flash / PSRAM", 48.24 / DIE_W, 1 - 70.56 / DIE_H),
 ]
 
 
@@ -50,18 +51,25 @@ def legend():
 
 
 def callouts():
+    """the number and the name on the tile (the slot kind is in the legend already)"""
     out = []
     for num, name, kind, _, fx, fy in SLOTS:
         cx, cy = X + fx * W, Y + fy * H
         label = "%s  %s" % (num, name)
-        w = 9.6 * len(label) + 24 + (40 if kind == "1x2" else 52) + 10
+        w = 9.6 * len(label) + 24
         x0, y0 = cx - w / 2, cy - 15
         fg = G7 if kind == "1x2" else PB
         out.append('<rect x="%.0f" y="%.0f" width="%d" height="30" rx="8" fill="#05070f" fill-opacity=".82" stroke="%s" stroke-width="1.5"/>' % (x0, y0, w, fg))
         out.append('<text x="%.0f" y="%.0f" class="m b" font-size="15" fill="#ffffff">%s</text>' % (x0 + 12, y0 + 20, label))
-        b, _ = badge(x0 + 12 + 9.6 * len(label) + 10, y0 + 4, kind, 12, 22)
-        out.append(b)
     return "".join(out)
+
+
+# The 7T box: centred between the end of the title's longer line and the layout's frame, and
+# between the two title lines (their cap top and the second baseline)
+TITLE_END, FRAME_X = 580, X - 22           # "Experimental Micro" at 58 px ends near x 580
+BOX_W, BOX_H = 96, 56
+BOX_X = (TITLE_END + FRAME_X) / 2 - BOX_W / 2
+BOX_Y = (110 + 212) / 2 - BOX_H / 2
 
 
 svg = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="640" viewBox="0 0 1280 640">
@@ -78,10 +86,10 @@ svg = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/
 <rect width="1280" height="640" fill="url(#glowB)"/>
 
 <text x="72" y="78" class="m b" font-size="17" fill="#8fb4ff" letter-spacing="3.5">TINY TAPEOUT · IHP SG13CMOS5L · ONE 1×1 TILE</text>
-<text x="70" y="158" class="s b" font-size="66" fill="url(#title)" letter-spacing="-1.5">A Tall Slot and</text>
-<rect x="528" y="104" width="104" height="60" rx="14" fill="#0f2a22" stroke="#3ddc84" stroke-width="2.5"/>
-<text x="580" y="147" class="m b" font-size="38" text-anchor="middle" fill="#3ddc84">7T</text>
-<text x="70" y="226" class="s b" font-size="66" fill="url(#title)" letter-spacing="-1.5">Two Micro Tiles</text>
+<text x="70" y="152" class="s b" font-size="58" fill="url(#title)" letter-spacing="-1.5">Experimental Micro</text>
+<text x="70" y="212" class="s b" font-size="58" fill="url(#title)" letter-spacing="-1.5">Designs in 7T</text>
+<rect x="%(boxx).0f" y="%(boxy).0f" width="%(boxw)d" height="%(boxh)d" rx="14" fill="#0f2a22" stroke="#3ddc84" stroke-width="2.5"/>
+<text x="%(boxcx).0f" y="%(boxcy).0f" class="m b" font-size="34" text-anchor="middle" fill="#3ddc84">7T</text>
 <text x="72" y="274" class="s" font-size="22" fill="#d5dcec">The shuttle's micro tile container with its left column</text>
 <text x="72" y="302" class="s" font-size="22" fill="#d5dcec">made one slot, two tiles high, and every design in</text>
 <text x="72" y="330" class="s" font-size="22" fill="#d5dcec"><tspan class="b" fill="#ffffff">Michael Bell's seven-track cells</tspan>.</text>
@@ -105,6 +113,7 @@ svg = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/
 </svg>
 """ % dict(img=img, x=X, y=Y, w=W, h=H, fx=X - 22, fy=Y - 22, fw=W + 44, fh=H + 44,
            bx=X - 8, by=Y - 8, bw=W + 16, bh=H + 16, cx=X + W // 2, cy=Y + H + 46,
-           legend=legend(), callouts=callouts())
+           legend=legend(), callouts=callouts(), boxx=BOX_X, boxy=BOX_Y, boxw=BOX_W, boxh=BOX_H,
+           boxcx=BOX_X + BOX_W / 2, boxcy=BOX_Y + BOX_H / 2 + 12)
 open(os.path.join(DOCS, "social_preview.svg"), "w").write(svg)
 print("docs/social_preview.svg")
