@@ -462,6 +462,8 @@ slots, collect, assemble, LVS "Circuits match uniquely", precheck PASSED, gate l
 (2 SKIP, the tall test design's) after two bench changes: `test/tb.v` holds a second
 instance of the PSRAM model on the tall tile's `uo[7]` (its SO into SD1 when it drives, like
 the TTLC-lite's own bench), and `test_selection` expects the TTLC-lite's `uo_out` 0x84 in
-reset, not 0x04 (`uo[7]` idles high now; the first run failed on that one assertion). Not
-promoted: `local_build/` is still c8 (l11, the maze's t2, the MicroCPU's t4); `harden/out/`
-is c9's container with l12, t2 and t9.
+reset, not 0x04 (`uo[7]` idles high now; the first run failed on that one assertion).
+PROMOTED (Ken, 2026-12-30 night: "it seems like this tile is now finally pretty full.
+Promote l12 and the c9 assembly to local_build"): `local_build/` is c9 with l12, the Micro
+Maze's t2 and the MicroCPU's t9 (c8 with l11, t2 and t4 before); `docs/layout.png` and
+`docs/tall_layout.png` are rendered from it.
