@@ -18,10 +18,11 @@ H = round(W * DIE_H / DIE_W)
 X, Y = 776, 108
 G7, GBG, GS = "#3ddc84", "#0f2a22", "#3ddc84"          # the 1x2 slot's badge
 PB, PBG, PS = "#8fb4ff", "#10203f", "#4f6bd8"          # the micro slots' badge
-SLOTS = [  # select, name, slot kind, what, tile centre in die fractions (x from left, y from top)
-    ("1x", "ttlc_7t", "1x2", "an MC14500B PLC from the Pmod's flash", 48.24 / DIE_W, 1 - 70.56 / DIE_H),
-    ("00", "micro_maze_7t", "micro", "the endless 10 PRINT maze, VGA", 158.88 / DIE_W, 1 - 34.02 / DIE_H),
-    ("01", "microcpu_7t", "micro", "a bit-serial 4-bit CPU with a stack", 158.88 / DIE_W, 1 - 103.86 / DIE_H),
+SLOTS = [  # number, name, slot kind, what, tile centre in die fractions (x from left, y from top)
+    # (a social preview, not a datasheet: the designs by name, numbered 0-2, not the selects)
+    ("0", "TTLC", "1x2", "an MC14500B PLC from the Pmod's flash / PSRAM", 48.24 / DIE_W, 1 - 70.56 / DIE_H),
+    ("1", "MicroCPU", "micro", "a bit-serial 4-bit CPU with a stack", 158.88 / DIE_W, 1 - 103.86 / DIE_H),
+    ("2", "MicroMaze", "micro", "the endless 10 PRINT maze, on VGA", 158.88 / DIE_W, 1 - 34.02 / DIE_H),
 ]
 
 
@@ -36,24 +37,23 @@ def badge(x, y, kind, size=13, h=22):
 def legend():
     out = []
     y = 366
-    for sel, name, kind, what, _, _ in SLOTS:
-        out.append('<rect x="72" y="%d" width="36" height="30" rx="7" fill="#101a33" stroke="#2a3a66"/>'
-                   '<text x="90" y="%d" class="m b" font-size="16" text-anchor="middle" fill="#c9d6ff">%s</text>' % (y, y + 21, sel))
-        label = "tt_um_pettit_" + name
-        out.append('<text x="120" y="%d" class="m b" font-size="17" fill="#ffffff">%s</text>' % (y + 21, label))
-        bx = 120 + 10.4 * len(label) + 12
+    for num, name, kind, what, _, _ in SLOTS:
+        out.append('<rect x="72" y="%d" width="30" height="30" rx="7" fill="#101a33" stroke="#2a3a66"/>'
+                   '<text x="87" y="%d" class="m b" font-size="17" text-anchor="middle" fill="#c9d6ff">%s</text>' % (y, y + 21, num))
+        out.append('<text x="114" y="%d" class="s b" font-size="19" fill="#ffffff">%s</text>' % (y + 21, name))
+        bx = 114 + 11.4 * len(name) + 14
         b, w = badge(bx, y + 4, kind)
         out.append(b)
-        out.append('<text x="%d" y="%d" class="s" font-size="15" fill="#aab6d3">%s</text>' % (bx + w + 12, y + 21, what))
+        out.append('<text x="%d" y="%d" class="s" font-size="16" fill="#aab6d3">%s</text>' % (bx + w + 12, y + 21, what))
         y += 40
     return "".join(out)
 
 
 def callouts():
     out = []
-    for sel, name, kind, _, fx, fy in SLOTS:
+    for num, name, kind, _, fx, fy in SLOTS:
         cx, cy = X + fx * W, Y + fy * H
-        label = "%s  %s" % (sel, name)
+        label = "%s  %s" % (num, name)
         w = 9.6 * len(label) + 24 + (40 if kind == "1x2" else 52) + 10
         x0, y0 = cx - w / 2, cy - 15
         fg = G7 if kind == "1x2" else PB
@@ -79,6 +79,8 @@ svg = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/
 
 <text x="72" y="78" class="m b" font-size="17" fill="#8fb4ff" letter-spacing="3.5">TINY TAPEOUT · IHP SG13CMOS5L · ONE 1×1 TILE</text>
 <text x="70" y="158" class="s b" font-size="66" fill="url(#title)" letter-spacing="-1.5">A Tall Slot and</text>
+<rect x="528" y="104" width="104" height="60" rx="14" fill="#0f2a22" stroke="#3ddc84" stroke-width="2.5"/>
+<text x="580" y="147" class="m b" font-size="38" text-anchor="middle" fill="#3ddc84">7T</text>
 <text x="70" y="226" class="s b" font-size="66" fill="url(#title)" letter-spacing="-1.5">Two Micro Tiles</text>
 <text x="72" y="274" class="s" font-size="22" fill="#d5dcec">The shuttle's micro tile container with its left column</text>
 <text x="72" y="302" class="s" font-size="22" fill="#d5dcec">made one slot, two tiles high, and every design in</text>
