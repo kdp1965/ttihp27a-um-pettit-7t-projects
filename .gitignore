@@ -34,3 +34,5 @@ __pycache__/
 tt
 *.swp
 tall/harden/mbff/
+datasheet.pdf
+docs/doc.typ
