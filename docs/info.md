@@ -33,8 +33,9 @@ clock and are held in reset.
 `uio[6:0]` belong to the 1x2 tile: its `uio_in`, `uio_out` and `uio_oe`, inputs while
 another tile is selected (`uio[6]` is then the micro tiles' select). With the QSPI Pmod
 plugged in, `uio[7]` high holds its second PSRAM's chip select high; the first PSRAM's
-(`uio[6]`) is the 1x2 tile's to drive, and it holds it high, so the flash on `uio[5:0]` is the
-1x2 tile's to use.
+(`uio[6]`) is the 1x2 tile's to drive: the TTLC-lite keeps 2048 bits of its I/O space in
+that PSRAM (a byte each, read and written by its fetch over the flash's SD0, SD1 and SCK with
+the select low, high otherwise), beside the flash on `uio[5:0]` that holds its program.
 
 The 1x2 tile is 96.48 x 141.12 um (a micro tile is 86.40 x 68.04): 47 seven-track rows of
 195 sites, a core of 12934 um2, routing up to Metal4 but for a lane over each pair of the

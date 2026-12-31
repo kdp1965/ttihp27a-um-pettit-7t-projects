@@ -4,9 +4,10 @@
 /* The assembled tile with the full Tiny Tapeout interface; test.py drives it: the select
  * on sel (uio_in[7:6]: uio[7] alone selects the tall tile, which then has uio[6] too), the
  * tall tile's uio inputs on uio_drive, the ui pins on ui_drive
- * (ui[0] is the chain's while chain_en is set), and for the TTLC-lite, with flash_en, a
- * flash (the TTLC-lite repository's test/flash_model.v) on the QSPI Pmod's pins and one
- * 74HC595 / 74HC165 pair (16 outputs, 16 inputs) on its chain pins uo[2:0] / ui[0]. */
+ * (ui[0] is the chain's while chain_en is set), and for the TTLC-lite, with flash_en, the
+ * QSPI Pmod's flash and first PSRAM (the TTLC-lite repository's test/flash_model.v and
+ * psram_model.v, the PSRAM's select uio[6]) on its pins and one 74HC595 / 74HC165 pair (16
+ * outputs, 16 inputs) on its chain pins uo[2:0] / ui[0]. */
 module tb ();
 
   initial begin
@@ -40,9 +41,19 @@ module tb ();
       .drive (fdrive),
       .q     (fq)
   );
-  // SD3..SD0 are uio[5], uio[4], uio[2], uio[1]; uio[6] is the tall tile's seventh pin while
-  // it is selected (the host leaves it to the bench's uio_drive), the right tiles' select otherwise
-  assign uio_in = {sel[1], sel[1] ? uio_drive[6] : sel[0], fdrive ? {fq[3], fq[2], uio_drive[3], fq[1], fq[0], uio_drive[0]} : uio_drive[5:0]};
+  wire pdrive, pso;
+  psram_model psram (
+      .cs_n (flash_en ? uio_out[6] | !rst_n : 1'b1),    // deselected in reset: the deposit moves the pins
+      .sck  (uio_out[3] & rst_n),
+      .si   (uio_oe[1] ? uio_out[1] : 1'b1),
+      .drive(pdrive),
+      .so   (pso)
+  );
+  // SD3..SD0 are uio[5], uio[4], uio[2], uio[1] (SD1 the PSRAM's SO too); uio[6] is the tall
+  // tile's seventh pin while it is selected (the host leaves it to the bench's uio_drive), the
+  // right tiles' select otherwise
+  assign uio_in = {sel[1], sel[1] ? uio_drive[6] : sel[0], fdrive ? {fq[3], fq[2], uio_drive[3], fq[1], fq[0], uio_drive[0]}
+                                                                  : {uio_drive[5:3], pdrive ? pso : uio_drive[2], uio_drive[1:0]}};
 
   // The chain (the TTLC-lite's bench): two 74HC595 (shift on the clock's rising edge,
   // outputs on the latch's rising edge) and two 74HC165 (loaded while the latch is low,

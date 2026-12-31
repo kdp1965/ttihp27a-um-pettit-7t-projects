@@ -34,8 +34,9 @@ Only the selected tile gets `clk`, `rst_n` and `ui_in` and drives `uo_out`. `uio
 (in, out and enable) belong to the tall tile and are inputs while another tile is selected
 (`uio[6]` is then the right tiles' select). With the QSPI Pmod on uio, `uio[7]` high also
 holds the second PSRAM's chip select high; the tall tile has the flash (CS on `uio[0]`)
-and the first PSRAM (CS on `uio[6]`), and a design that uses the flash alone holds
-`uio[6]` high at all times, as the designs here do.
+and the first PSRAM (CS on `uio[6]`): the TTLC-lite keeps 2048 of its bits in that PSRAM
+and drives its select low for each access, high otherwise (reset included), so the host can
+program the flash in reset.
 
 ## The 1x2 micro tile
 

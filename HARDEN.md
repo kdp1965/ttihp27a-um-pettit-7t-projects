@@ -349,6 +349,24 @@ container's run and both designs re-hardened on it. NOT promoted: `main` keeps t
   (`harden/chain-c8-ttlc-l10.log`): check OK x3, assemble, LVS match, precheck passed, gate
   level 6/6 (158 flops initialized). `macros/` holds l10's views and `macros/rtl/` its
   sources on this branch; not promoted.
+- **l11, 2048 bits in the PSRAM** (the TTLC-lite, the afternoon; Ken: "using that new CS we
+  have to the PSRAM ... some number of 'bits' for write/read in the PSRAM", "direct 2048
+  bits should be good", the five direct outputs kept): an instruction whose address[7] is
+  set names a bit, {word[15:12], address[6:0]}, kept as a byte in the QSPI Pmod's first
+  PSRAM through uio[6]; the fetch reads it (0x0B) before the instruction issues or writes
+  it (0x02) after a store executes, in plain SPI on SD0 / SD1 / SCK with the flash's CS
+  high, and restarts the flash stream afterwards (about 190 / 170 clocks; the select low
+  100 clocks at most). l10's recipe: clean in 6 router iterations (972 862 972 67 8 0),
+  1877 instances, 1243 cells, 82.7%, 168 flops, 28050 um of wire, hold +0.126 ns, setup
+  +3.49 ns, Metal2 84.6% / Metal4 26.9% at global routing; check OK, gate level 3/3 from
+  two seeds; on the FPGA breakout with the real APS6404L PASS at 16 and 24 MHz (its
+  HARDEN.md has the two breakout lessons: the wrapper's unconnected uio[7] selecting the
+  second PSRAM, a logic-analyzer lead on the flash's CS breaking the quad stream). The
+  chain on c8 with l11 (`harden/chain-c8-ttlc-l11.log`): check OK x3, assemble, LVS
+  "Circuits match uniquely", the precheck passed, gate level 6/6 (168 flops initialized;
+  `test/tb.v` has the PSRAM model on uio[6] beside the flash model, SD1 muxed between
+  them). `macros/` holds l11's views and `macros/rtl/` its RTL (the core with the skip fix).
+  Not promoted (`local_build/` is c7 with l8).
 
 ## The third 7T design: the Micro Maze (2026-12-30, branch tall-v2)
 

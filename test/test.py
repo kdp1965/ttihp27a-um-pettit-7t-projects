@@ -159,7 +159,8 @@ async def test_tall_counter(dut):
 async def ttlc_run(dut, check):
     """the tall slot selected, the flash and the chain models on, the TTLC-lite bench's check;
     then the models off again, and the TTLC-lite drove CS, SCK, (in a command) SD0 and the
-    PSRAM's select on uio[6] only"""
+    PSRAM's select on uio[6] only (the flash's and the PSRAM's models are the TTLC-lite
+    repository's)"""
     bench_idle(dut)
     select(dut, TALL)
     dut.flash_en.value = 1
