@@ -59,9 +59,10 @@ def prepare():
 
 def check():
     bad = 0
-    for name, kind, *_ in tc.SLOTS:
+    for slot in tc.SLOTS:
+        name, kind = slot[0], slot[1]
         macro = SLOTS[name]
-        errors = tc.check_tall_tile(MACROS, macro) if kind == "tall" else mc.check_micro_tile(PDK, MACROS, macro)
+        errors = tc.check_tall_tile(MACROS, macro) if kind == "tall" else mc.check_micro_tile(PDK, MACROS, macro) + tc.check_micro_lanes(MACROS, macro, slot)
         print(f"{name} {macro}:", "OK" if not errors else "\n  ".join(["", *errors]))
         bad += bool(errors)
     sys.exit(1 if bad else 0)

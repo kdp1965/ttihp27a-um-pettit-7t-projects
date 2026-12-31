@@ -239,13 +239,65 @@ module tt_um_pettit_microcpu_7t (clk,
  wire _225_;
  wire _226_;
  wire _227_;
+ wire _228_;
+ wire _229_;
+ wire _230_;
+ wire _231_;
+ wire _232_;
+ wire _233_;
+ wire _234_;
+ wire _235_;
+ wire _236_;
+ wire _237_;
+ wire _238_;
+ wire _239_;
+ wire _240_;
+ wire _241_;
+ wire _242_;
+ wire _243_;
+ wire _244_;
+ wire _245_;
+ wire _246_;
+ wire _247_;
+ wire _248_;
+ wire _249_;
+ wire _250_;
+ wire _251_;
+ wire _252_;
+ wire _253_;
+ wire _254_;
+ wire _255_;
+ wire _256_;
+ wire _257_;
+ wire _258_;
+ wire _259_;
+ wire _260_;
+ wire _261_;
+ wire _262_;
+ wire _263_;
+ wire _264_;
+ wire _265_;
+ wire _266_;
+ wire _267_;
+ wire _268_;
+ wire _269_;
  wire \a[0] ;
  wire \a[1] ;
  wire \a[2] ;
  wire \a[3] ;
- wire \a_next[3] ;
  wire c;
  wire c_next;
+ wire \dt[1] ;
+ wire \dt[2] ;
+ wire \dt[3] ;
+ wire \high[0] ;
+ wire \high[1] ;
+ wire \high[2] ;
+ wire \high[3] ;
+ wire \high[4] ;
+ wire \high[5] ;
+ wire \high[6] ;
+ wire \high[7] ;
  wire \inc[3] ;
  wire \ins[0] ;
  wire \ins[1] ;
@@ -253,6 +305,14 @@ module tt_um_pettit_microcpu_7t (clk,
  wire jt;
  wire k;
  wire kp;
+ wire \low[0] ;
+ wire \low[1] ;
+ wire \low[2] ;
+ wire \low[3] ;
+ wire \low[4] ;
+ wire \low[5] ;
+ wire \low[6] ;
+ wire \low[7] ;
  wire \pc[0] ;
  wire \pc[10] ;
  wire \pc[11] ;
@@ -280,22 +340,22 @@ module tt_um_pettit_microcpu_7t (clk,
  wire \r2[1] ;
  wire \r2[2] ;
  wire \r2[3] ;
- wire \r3[0] ;
- wire \r3[1] ;
- wire \r3[2] ;
  wire \r3[3] ;
+ wire \sph[0] ;
+ wire \sph[1] ;
+ wire \sph[2] ;
+ wire \sph[3] ;
+ wire \spl[0] ;
+ wire \spl[1] ;
+ wire \spl[2] ;
+ wire \spl[3] ;
  wire z;
  wire z_next;
  wire net1;
  wire net2;
  wire net3;
  wire net4;
- wire net5;
  wire clk_regs;
- wire clknet_leaf_0_clk;
- wire clknet_leaf_1_clk;
- wire clknet_leaf_2_clk;
- wire clknet_leaf_3_clk;
  wire clknet_0_clk;
  wire clknet_1_0__leaf_clk;
  wire clknet_1_1__leaf_clk;
@@ -313,6 +373,7 @@ module tt_um_pettit_microcpu_7t (clk,
  wire delaynet_2_clk;
  wire delaynet_3_clk;
  wire delaynet_4_clk;
+ wire net5;
  wire net6;
  wire net7;
  wire net8;
@@ -320,347 +381,265 @@ module tt_um_pettit_microcpu_7t (clk,
  wire net10;
  wire net11;
 
- sg13cmos5l7t_decap_9 FILLER_0_1 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_0_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_0_10 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_0_102 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_0_101 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_0_110 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_0_107 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_0_121 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_0_110 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_0_130 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_0_119 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_0_133 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_0_128 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_0_146 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_0_141 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_0_160 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_0_146 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_0_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_0_152 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_0_23 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_0_159 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_0_32 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_0_165 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_0_19 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_0_28 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_0_34 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_0_35 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_9 FILLER_0_38 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_0_47 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_0_47 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_0_53 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_0_56 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_0_59 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_0_65 (.VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_fill_1 FILLER_0_7 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_9 FILLER_0_74 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_9 FILLER_0_83 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_0_92 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_0_92 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_10_1 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_0_95 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_10_10 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_10_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_10_102 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_10_159 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_10_105 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_10_165 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_10_113 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_10_35 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_10_116 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_10_39 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_10_13 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_10_47 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_10_137 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_10_65 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_10_160 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_10_166 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_10_36 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_10_42 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_10_70 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_10_7 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_11_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_11_116 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_11_110 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_11_127 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_11_155 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_11_13 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_11_160 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_11_132 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_11_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_11_142 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_11_150 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_11_159 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_11_165 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_11_33 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_11_40 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_11_45 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_11_29 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_11_7 (.VDD(VPWR),
     .VSS(VGND));
+ sg13cmos5l7t_decap_3 FILLER_11_70 (.VDD(VPWR),
+    .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_11_73 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_11_76 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_11_83 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_11_85 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_12_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_11_90 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_12_10 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_11_96 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_12_110 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_12_1 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_12_120 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_12_132 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_12_160 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_12_157 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_12_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_12_20 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_12_31 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_12_51 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_12_57 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_12_7 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_12_74 (.VDD(VPWR),
-    .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_13_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_13_108 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_13_114 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_13_150 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_13_160 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_13_157 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_13_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_13_39 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_13_26 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_13_68 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_13_52 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_13_7 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_13_7 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_13_83 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_13_89 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_13_93 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_13_99 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_14_1 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_14_109 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_14_134 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_14_154 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_14_160 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_14_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_14_49 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_14_65 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_14_7 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_14_68 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_14_72 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_14_75 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_14_7 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_15_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_15_159 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_15_106 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_15_165 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_15_157 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_15_63 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_15_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_15_68 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_15_40 (.VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_decap_3 FILLER_15_49 (.VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_fill_1 FILLER_15_52 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_15_7 (.VDD(VPWR),
     .VSS(VGND));
+ sg13cmos5l7t_fill_1 FILLER_15_76 (.VDD(VPWR),
+    .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_16_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_16_128 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_16_109 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_16_160 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_16_158 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_16_166 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_16_7 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_16_29 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_16_79 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_16_42 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_16_86 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_16_67 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_17_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_16_7 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_17_115 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_16_79 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_17_120 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_17_1 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_17_130 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_2 FILLER_17_146 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_17_150 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_17_160 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_17_157 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_17_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_17_29 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_17_52 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_17_45 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_17_7 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_17_84 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_18_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_17_87 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_18_10 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_18_1 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_18_134 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_18_160 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_18_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_18_60 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_18_48 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_18_63 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_18_56 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_18_7 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_18_76 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_18_93 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_19_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_18_96 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_19_105 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_19_1 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_19_108 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_19_117 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_19_126 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_19_150 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_19_160 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_19_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_19_73 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_19_51 (.VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_fill_1 FILLER_19_7 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_9 FILLER_1_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_1_10 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_1_108 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_1_101 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_1_120 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_1_126 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_1_136 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_1_135 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_1_139 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_1_144 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_1_147 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_1_150 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_1_143 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_1_160 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_1_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_1_20 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_1_19 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_1_31 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_1_43 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_1_43 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_1_60 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_1_56 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_1_63 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_1_65 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_1_85 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_1_76 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_1_92 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_1_95 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_1_93 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_20_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_20_110 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_20_115 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_20_127 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_20_154 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_20_130 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_20_136 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_20_139 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_20_146 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_20_149 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_20_154 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_20_160 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_20_163 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_20_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_20_32 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_20_38 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_20_41 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_20_46 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_20_55 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_20_58 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_20_59 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_20_7 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_20_74 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_20_71 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_20_83 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_20_86 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_20_95 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_2_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_2_102 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_2_104 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_2_113 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_2_110 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_2_122 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_2_118 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_2_131 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_2_143 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_2_124 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_9 FILLER_2_158 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_2_20 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_2_16 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_2_26 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_2_24 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_3 FILLER_2_33 (.VDD(VPWR),
     .VSS(VGND));
@@ -668,247 +647,195 @@ module tt_um_pettit_microcpu_7t (clk,
     .VSS(VGND));
  sg13cmos5l7t_decap_9 FILLER_2_39 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_2_48 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_2_48 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_2_59 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_2_51 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_2_68 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_2_56 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_2_7 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_2_63 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_2_82 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_2_7 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_2_91 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_2_72 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_3_1 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_2_93 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_3_103 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_3_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_3_106 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_3_138 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_3_121 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_3_141 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_3_130 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_3_150 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_3_160 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_3_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_3_21 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_3_19 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_3_27 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_3_25 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_3_38 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_3_41 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_3_47 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_3_58 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_3_55 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_3_67 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_3_67 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_3_76 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_3_7 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_3_85 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_3_76 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_3_94 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_3_81 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_4_1 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_3_86 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_4_103 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_3_92 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_4_109 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_4_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_4_113 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_4_106 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_4_122 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_4_117 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_4_132 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_4_123 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_4_137 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_4_128 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_4_143 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_4_139 (.VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_fill_2 FILLER_4_148 (.VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_fill_2 FILLER_4_153 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_4_160 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_4_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_4_26 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_4_20 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_4_31 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_4_29 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_4_39 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_4_35 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_4_51 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_4_39 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_4_60 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_4_47 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_4_63 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_4_58 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_4_69 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_4_69 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_4_78 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_4_7 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_4_90 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_4_84 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_4_96 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_5_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_5_1 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_5_10 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_5_107 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_5_104 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_5_110 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_5_131 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_5_121 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_5_159 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_5_130 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_5_165 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_5_137 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_5_20 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_5_150 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_5_37 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_5_160 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_5_55 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_5_166 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_5_58 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_5_45 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_5_54 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_5_61 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_5_7 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_5_70 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_5_73 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_5_76 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_5_85 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_5_91 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_5_98 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_5_94 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_6_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_6_106 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_6_103 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_2 FILLER_6_109 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_3 FILLER_6_113 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_6_120 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_6_134 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_6_146 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_6_149 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_6_12 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_6_159 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_2 FILLER_6_165 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_6_27 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_6_39 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_6_34 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_6_45 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_6_39 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_6_63 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_6_52 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_6_7 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_6_59 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_6_95 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_6_65 (.VDD(VPWR),
+ sg13cmos5l7t_decap_9 FILLER_7_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_6_7 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_7_10 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_6_79 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_6_88 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_6_97 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_7_1 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_7_102 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_7_108 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_7_119 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_7_13 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_7_145 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_7_150 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_7_16 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_7_160 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_7_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_7_22 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_7_54 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_7_48 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_7_71 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_7_57 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_8_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_7_66 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_8_102 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_7_7 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_8_105 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_7_81 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_8_153 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_7_87 (.VDD(VPWR),
+ sg13cmos5l7t_decap_6 FILLER_8_159 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_8_1 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_8_165 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_8_10 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_8_18 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_8_102 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_8_25 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_8_113 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_8_39 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_6 FILLER_8_160 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_8_54 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_8_166 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_8_57 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_8_44 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_8_7 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_8_61 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_8_70 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_8_84 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_8_93 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_8_88 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_9 FILLER_9_1 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_9_10 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_9_10 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_9_104 (.VDD(VPWR),
+ sg13cmos5l7t_fill_1 FILLER_9_111 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_2 FILLER_9_129 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_9_140 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_9_150 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_9_150 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_decap_6 FILLER_9_160 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 FILLER_9_166 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_9_19 (.VDD(VPWR),
+ sg13cmos5l7t_decap_3 FILLER_9_24 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_9_49 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_9_71 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_9 FILLER_9_76 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_decap_3 FILLER_9_85 (.VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_fill_1 FILLER_9_88 (.VDD(VPWR),
+ sg13cmos5l7t_fill_2 FILLER_9_42 (.VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_fill_1 PHY_EDGE_ROW_0_Left_21 (.VDD(VPWR),
     .VSS(VGND));
@@ -1086,1580 +1013,1871 @@ module tt_um_pettit_microcpu_7t (clk,
     .VSS(VGND));
  sg13cmos5l7t_tap TAP_TAPCELL_ROW_9_63 (.VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_inv_1 _228_ (.A(ui_in[5]),
-    .Y(_198_),
+ sg13cmos5l7t_nor3_0 _270_ (.A(_237_),
+    .B(\a[3] ),
+    .C(_252_),
+    .Y(_262_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_inv_1 _229_ (.A(ui_in[0]),
-    .Y(_199_),
+ sg13cmos5l7t_a21oi_0 _271_ (.A1(\r2[0] ),
+    .A2(_244_),
+    .B1(\r2[1] ),
+    .Y(_263_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_and2_1 _230_ (.A(ui_in[4]),
-    .B(ui_in[7]),
-    .Y(_207_),
+ sg13cmos5l7t_nor3_0 _272_ (.A(_242_),
+    .B(_245_),
+    .C(_236_),
+    .Y(_020_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _231_ (.A1(_068_),
-    .A2(_076_),
-    .B1(_072_),
-    .Y(_077_),
+ sg13cmos5l7t_mux2_1 _273_ (.A0(\a[0] ),
+    .A1(\a[1] ),
+    .S(_030_),
+    .Y(_010_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2_0 _232_ (.A(_073_),
-    .B(_077_),
-    .Y(\ins[0] ),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _233_ (.A(_205_),
-    .B(_069_),
-    .Y(_078_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_xnor2_1 _234_ (.A(_205_),
-    .B(_069_),
-    .Y(_079_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand3_0 _235_ (.A(_054_),
-    .B(_068_),
-    .C(_079_),
-    .Y(_080_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _236_ (.A0(\pc[1] ),
-    .A1(ui_in[1]),
-    .S(_028_),
-    .Y(_081_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _237_ (.A(_068_),
-    .B(_081_),
-    .Y(_082_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _238_ (.A1(ui_in[1]),
-    .A2(_054_),
-    .B1(_080_),
-    .Y(_083_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _239_ (.A(_082_),
-    .B(_083_),
-    .Y(\ins[1] ),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor3_0 _240_ (.A(_204_),
-    .B(_205_),
-    .C(_069_),
-    .Y(\inc[3] ),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2_0 _241_ (.A(ui_in[4]),
-    .B(ui_in[7]),
-    .Y(_208_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_xnor2_1 _242_ (.A(\pc[2] ),
-    .B(_078_),
-    .Y(_084_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand3_0 _243_ (.A(_054_),
-    .B(_068_),
-    .C(_084_),
-    .Y(_085_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _244_ (.A0(\pc[2] ),
-    .A1(ui_in[2]),
-    .S(net1),
-    .Y(_086_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _245_ (.A(_068_),
-    .B(_086_),
-    .Y(_087_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _246_ (.A1(ui_in[2]),
-    .A2(_054_),
-    .B1(_085_),
-    .Y(_088_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _247_ (.A(_087_),
-    .B(_088_),
-    .Y(\ins[2] ),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor3_0 _248_ (.A(pend),
-    .B(_024_),
-    .C(_057_),
-    .Y(_089_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _249_ (.A1(pend),
-    .A2(_024_),
-    .B1(_089_),
-    .Y(_090_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_inv_1 _250_ (.A(_090_),
-    .Y(_005_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _251_ (.A(jt),
-    .B(net1),
-    .Y(_091_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_and2_1 _252_ (.A(ui_in[6]),
-    .B(ui_in[5]),
-    .Y(_209_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _253_ (.A(_200_),
-    .B(_221_),
-    .Y(_092_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _254_ (.A0(\r0[1] ),
-    .A1(\r2[1] ),
-    .S(ui_in[1]),
-    .Y(_093_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _255_ (.A0(\r0[3] ),
-    .A1(\r2[3] ),
-    .S(ui_in[1]),
-    .Y(_094_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _256_ (.A0(\r0[2] ),
-    .A1(\r2[2] ),
-    .S(ui_in[1]),
-    .Y(_095_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor3_0 _257_ (.A(_093_),
-    .B(_094_),
-    .C(_095_),
-    .Y(_096_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_and3_1 _258_ (.A(_093_),
-    .B(_094_),
-    .C(_095_),
-    .Y(_097_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand3_0 _259_ (.A(_200_),
-    .B(_221_),
-    .C(_097_),
-    .Y(_098_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _260_ (.A1(_092_),
-    .A2(_096_),
-    .B1(_029_),
-    .Y(_099_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _261_ (.A1(_098_),
-    .A2(_099_),
-    .B1(_091_),
+ sg13cmos5l7t_nor3_0 _274_ (.A(_090_),
+    .B(_093_),
+    .C(\a[0] ),
     .Y(_100_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_xnor2_1 _262_ (.A(_200_),
-    .B(_222_),
+ sg13cmos5l7t_nand3_0 _275_ (.A(_238_),
+    .B(_065_),
+    .C(_068_),
     .Y(_101_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _263_ (.A(ui_in[6]),
-    .B(ui_in[5]),
-    .Y(_210_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _264_ (.A(pend),
-    .B(_212_),
+ sg13cmos5l7t_o21ai_0 _276_ (.A1(_238_),
+    .A2(_087_),
+    .B1(_101_),
     .Y(_102_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _265_ (.A(_100_),
-    .B(_101_),
+ sg13cmos5l7t_nand2_0 _277_ (.A(_257_),
+    .B(_102_),
     .Y(_103_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_mux2_1 _266_ (.A0(_067_),
-    .A1(_103_),
-    .S(_211_),
+ sg13cmos5l7t_o21ai_0 _278_ (.A1(\spl[0] ),
+    .A2(_061_),
+    .B1(_103_),
     .Y(_104_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _267_ (.A1(pend),
-    .A2(_104_),
-    .B1(_054_),
-    .Y(_004_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2_0 _268_ (.A(_212_),
-    .B(_037_),
+ sg13cmos5l7t_nor2_0 _279_ (.A(_100_),
+    .B(_104_),
     .Y(_105_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _269_ (.A1(_208_),
-    .A2(_055_),
+ sg13cmos5l7t_o21ai_0 _280_ (.A1(\dt[2] ),
+    .A2(_094_),
     .B1(_105_),
     .Y(_106_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2_0 _270_ (.A(ui_in[3]),
-    .B(_216_),
+ sg13cmos5l7t_nor2_0 _281_ (.A(_238_),
+    .B(_251_),
     .Y(_107_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_inv_1 _271_ (.A(_107_),
+ sg13cmos5l7t_nand2_0 _282_ (.A(_245_),
+    .B(_107_),
     .Y(_108_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _272_ (.A(ui_in[2]),
-    .B(_107_),
+ sg13cmos5l7t_o21ai_0 _283_ (.A1(_239_),
+    .A2(_020_),
+    .B1(ui_in[4]),
+    .Y(_021_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_a21oi_0 _284_ (.A1(ui_in[2]),
+    .A2(c),
+    .B1(ui_in[4]),
     .Y(_109_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_inv_1 _273_ (.A(_109_),
+ sg13cmos5l7t_o21ai_0 _285_ (.A1(ui_in[2]),
+    .A2(_245_),
+    .B1(_109_),
     .Y(_110_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_and3_1 _274_ (.A(ui_in[3]),
-    .B(_207_),
-    .C(_209_),
-    .Y(_211_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor3_0 _275_ (.A(pend),
-    .B(_106_),
-    .C(_110_),
+ sg13cmos5l7t_o21ai_0 _286_ (.A1(ui_in[6]),
+    .A2(ui_in[7]),
+    .B1(_110_),
     .Y(_111_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2b_0 _276_ (.A(_111_),
-    .B_N(z),
+ sg13cmos5l7t_a21oi_0 _287_ (.A1(ui_in[7]),
+    .A2(_108_),
+    .B1(_111_),
     .Y(_112_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _277_ (.A(_213_),
-    .B(_010_),
+ sg13cmos5l7t_nor3_0 _288_ (.A(_234_),
+    .B(_112_),
+    .C(_086_),
     .Y(_113_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _278_ (.A(_209_),
-    .B(_215_),
+ sg13cmos5l7t_o21ai_0 _289_ (.A1(_094_),
+    .A2(_229_),
+    .B1(_113_),
     .Y(_114_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _279_ (.A(_113_),
-    .B(_114_),
+ sg13cmos5l7t_o21ai_0 _290_ (.A1(k),
+    .A2(_227_),
+    .B1(_114_),
     .Y(_115_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_and2_1 _280_ (.A(_031_),
+ sg13cmos5l7t_nand2_0 _291_ (.A(_106_),
     .B(_115_),
     .Y(_116_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _281_ (.A(_031_),
-    .B(_115_),
+ sg13cmos5l7t_nand2_0 _292_ (.A(_245_),
+    .B(_102_),
     .Y(_117_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _282_ (.A1(_035_),
-    .A2(_050_),
-    .B1(_048_),
+ sg13cmos5l7t_o21ai_0 _293_ (.A1(_245_),
+    .A2(_102_),
+    .B1(_117_),
     .Y(_118_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _283_ (.A(_012_),
-    .B(_013_),
+ sg13cmos5l7t_nand2_0 _294_ (.A(ui_in[6]),
+    .B(ui_in[5]),
+    .Y(_022_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _295_ (.A1(_238_),
+    .A2(\ph[1] ),
+    .B1(_268_),
     .Y(_119_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _284_ (.A1(ui_in[6]),
-    .A2(ui_in[4]),
-    .B1(ui_in[7]),
+ sg13cmos5l7t_a21oi_0 _296_ (.A1(ui_in[2]),
+    .A2(\ph[1] ),
+    .B1(_119_),
     .Y(_120_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand3_0 _285_ (.A(ui_in[3]),
-    .B(_207_),
-    .C(_209_),
-    .Y(_212_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand3_0 _286_ (.A(_210_),
-    .B(_214_),
-    .C(_120_),
+ sg13cmos5l7t_nand2b_0 _297_ (.A_N(\ph[1] ),
+    .B(\ph[0] ),
     .Y(_121_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _287_ (.A(_119_),
-    .B(_121_),
+ sg13cmos5l7t_a21oi_0 _298_ (.A1(_245_),
+    .A2(_255_),
+    .B1(_120_),
     .Y(_122_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_inv_1 _288_ (.A(_122_),
+ sg13cmos5l7t_o21ai_0 _299_ (.A1(ui_in[1]),
+    .A2(_121_),
+    .B1(_122_),
     .Y(_123_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2_0 _289_ (.A(_024_),
-    .B(_040_),
+ sg13cmos5l7t_or2_1 _300_ (.A(ui_in[5]),
+    .B(_123_),
     .Y(_124_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _290_ (.A1(\a[1] ),
-    .A2(_024_),
-    .B1(_124_),
+ sg13cmos5l7t_nor2_0 _301_ (.A(_236_),
+    .B(_124_),
     .Y(_125_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _291_ (.A1(_038_),
-    .A2(_125_),
-    .B1(_123_),
+ sg13cmos5l7t_a21oi_0 _302_ (.A1(ui_in[5]),
+    .A2(_118_),
+    .B1(_125_),
     .Y(_126_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_and3_1 _292_ (.A(_035_),
-    .B(_047_),
-    .C(_050_),
+ sg13cmos5l7t_nor2b_0 _303_ (.A(ui_in[7]),
+    .B_N(_024_),
     .Y(_127_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor3_0 _293_ (.A(_118_),
-    .B(_126_),
-    .C(_127_),
+ sg13cmos5l7t_nand2_0 _304_ (.A(_236_),
+    .B(_123_),
     .Y(_128_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_or3_1 _294_ (.A(_118_),
-    .B(_126_),
-    .C(_127_),
+ sg13cmos5l7t_or2_1 _305_ (.A(_022_),
+    .B(ui_in[4]),
+    .Y(_023_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand3_0 _306_ (.A(_127_),
+    .B(_128_),
+    .C(_126_),
     .Y(_129_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_mux2_1 _295_ (.A0(_223_),
-    .A1(_031_),
-    .S(_210_),
+ sg13cmos5l7t_nor2_0 _307_ (.A(_086_),
+    .B(_127_),
     .Y(_130_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2_0 _296_ (.A(ui_in[6]),
-    .B(ui_in[5]),
-    .Y(_213_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2_0 _297_ (.A(_012_),
-    .B(_036_),
+ sg13cmos5l7t_nor2_0 _308_ (.A(_252_),
+    .B(_096_),
     .Y(_131_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _298_ (.A1(_198_),
-    .A2(ui_in[4]),
-    .B1(_131_),
+ sg13cmos5l7t_o21ai_0 _309_ (.A1(_094_),
+    .A2(_131_),
+    .B1(_130_),
     .Y(_132_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _299_ (.A1(\a[0] ),
-    .A2(_130_),
-    .B1(_132_),
+ sg13cmos5l7t_o21ai_0 _310_ (.A1(_100_),
+    .A2(_132_),
+    .B1(_129_),
     .Y(_133_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _300_ (.A1(\a[0] ),
-    .A2(_130_),
-    .B1(_133_),
+ sg13cmos5l7t_nor3_0 _311_ (.A(ui_in[2]),
+    .B(ui_in[3]),
+    .C(_046_),
     .Y(_134_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _301_ (.A1(ui_in[3]),
-    .A2(_012_),
-    .B1(_198_),
+ sg13cmos5l7t_xor2_1 _312_ (.A(_133_),
+    .B(_213_),
     .Y(_135_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand3_0 _302_ (.A(\a[0] ),
-    .B(_130_),
-    .C(_135_),
+ sg13cmos5l7t_nand2_0 _313_ (.A(_116_),
+    .B(_135_),
     .Y(_136_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_and3_1 _303_ (.A(_122_),
-    .B(_134_),
-    .C(_136_),
+ sg13cmos5l7t_o21ai_0 _314_ (.A1(_106_),
+    .A2(_115_),
+    .B1(_136_),
+    .Y(_009_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _315_ (.A0(\a[1] ),
+    .A1(\a[2] ),
+    .S(_030_),
+    .Y(_008_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _316_ (.A1(ui_in[7]),
+    .A2(_023_),
+    .B1(_021_),
+    .Y(_024_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_xnor2_1 _317_ (.A(_243_),
+    .B(_214_),
     .Y(_137_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand3_0 _304_ (.A(_122_),
-    .B(_134_),
-    .C(_136_),
+ sg13cmos5l7t_mux2_1 _318_ (.A0(_137_),
+    .A1(\dt[3] ),
+    .S(_030_),
+    .Y(_007_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _319_ (.A(ui_in[7]),
+    .B(_023_),
     .Y(_138_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _305_ (.A1(_129_),
+ sg13cmos5l7t_o21ai_0 _320_ (.A1(_134_),
     .A2(_138_),
-    .B1(_107_),
+    .B1(_246_),
     .Y(_139_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _306_ (.A1(_128_),
-    .A2(_137_),
-    .B1(_108_),
+ sg13cmos5l7t_nand3_0 _321_ (.A(_255_),
+    .B(_260_),
+    .C(_024_),
     .Y(_140_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_or2_1 _307_ (.A(ui_in[6]),
-    .B(ui_in[5]),
-    .Y(_214_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2b_0 _308_ (.A_N(_223_),
-    .B(_107_),
+ sg13cmos5l7t_nand2b_0 _322_ (.A_N(_095_),
+    .B(_227_),
     .Y(_141_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2b_0 _309_ (.A(_115_),
-    .B_N(_141_),
+ sg13cmos5l7t_nand2_0 _323_ (.A(c),
+    .B(_140_),
     .Y(_142_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2b_0 _310_ (.A_N(_115_),
-    .B(_141_),
+ sg13cmos5l7t_mux2_1 _324_ (.A0(_216_),
+    .A1(_142_),
+    .S(_141_),
     .Y(_143_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _311_ (.A1(_140_),
-    .A2(_142_),
-    .B1(_116_),
+ sg13cmos5l7t_o21ai_0 _325_ (.A1(_259_),
+    .A2(_140_),
+    .B1(_143_),
+    .Y(c_next),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor3_0 _326_ (.A(ui_in[2]),
+    .B(_245_),
+    .C(_029_),
     .Y(_144_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _312_ (.A1(_139_),
-    .A2(_143_),
-    .B1(_117_),
+ sg13cmos5l7t_nand2_0 _327_ (.A(ui_in[7]),
+    .B(ui_in[4]),
+    .Y(_025_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _328_ (.A(_240_),
+    .B(_144_),
     .Y(_145_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_xor2_1 _313_ (.A(_222_),
-    .B(_100_),
+ sg13cmos5l7t_nand2b_0 _329_ (.A_N(_208_),
+    .B(_145_),
     .Y(_146_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _314_ (.A1(z),
-    .A2(net1),
-    .B1(_111_),
+ sg13cmos5l7t_nand2_0 _330_ (.A(_268_),
+    .B(_146_),
     .Y(_147_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _315_ (.A1(_211_),
-    .A2(_146_),
-    .B1(_147_),
+ sg13cmos5l7t_nor2_0 _331_ (.A(\ph[0] ),
+    .B(_146_),
     .Y(_148_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _316_ (.A1(_144_),
-    .A2(_148_),
-    .B1(_112_),
+ sg13cmos5l7t_nand2_0 _332_ (.A(\r1[0] ),
+    .B(_148_),
     .Y(_149_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_inv_1 _317_ (.A(_149_),
-    .Y(z_next),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2b_0 _318_ (.A(ui_in[4]),
-    .B_N(ui_in[7]),
-    .Y(_215_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2b_0 _319_ (.A(\ph[0] ),
-    .B_N(\r1[1] ),
+ sg13cmos5l7t_o21ai_0 _333_ (.A1(_250_),
+    .A2(net1),
+    .B1(_149_),
     .Y(_150_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _320_ (.A1(\r3[0] ),
-    .A2(net4),
+ sg13cmos5l7t_a21oi_0 _334_ (.A1(_255_),
+    .A2(c_next),
     .B1(_150_),
     .Y(_151_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _321_ (.A1(net2),
-    .A2(_149_),
+ sg13cmos5l7t_o21ai_0 _335_ (.A1(_249_),
+    .A2(_121_),
     .B1(_151_),
+    .Y(\high[4] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_xnor2_1 _336_ (.A(_081_),
+    .B(_088_),
     .Y(_152_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_mux2_1 _322_ (.A0(\a[2] ),
-    .A1(\pc[5] ),
-    .S(net2),
+ sg13cmos5l7t_nor2_0 _337_ (.A(_254_),
+    .B(_152_),
     .Y(_153_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_mux2_1 _323_ (.A0(_153_),
-    .A1(_152_),
-    .S(clknet_leaf_1_clk),
-    .Y(uo_out[5]),
+ sg13cmos5l7t_nand3_0 _338_ (.A(ui_in[7]),
+    .B(ui_in[4]),
+    .C(_240_),
+    .Y(_026_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_and3_1 _324_ (.A(_009_),
-    .B(_016_),
-    .C(_037_),
+ sg13cmos5l7t_nand2_0 _339_ (.A(_027_),
+    .B(_085_),
     .Y(_154_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor3_0 _325_ (.A(pend),
-    .B(_024_),
-    .C(_154_),
+ sg13cmos5l7t_o21ai_0 _340_ (.A1(_106_),
+    .A2(_115_),
+    .B1(_116_),
     .Y(_155_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_mux2_1 _326_ (.A0(c),
-    .A1(_006_),
-    .S(_155_),
-    .Y(c_next),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_inv_1 _327_ (.A(c_next),
+ sg13cmos5l7t_xnor2_1 _341_ (.A(_133_),
+    .B(_155_),
     .Y(_156_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2b_0 _328_ (.A(\ph[0] ),
-    .B_N(\r1[0] ),
+ sg13cmos5l7t_nand2b_0 _342_ (.A_N(_156_),
+    .B(_154_),
     .Y(_157_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _329_ (.A(_213_),
-    .B(_215_),
-    .Y(_216_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _330_ (.A1(\r3[3] ),
-    .A2(net4),
-    .B1(_157_),
+ sg13cmos5l7t_nand3_0 _343_ (.A(ui_in[6]),
+    .B(\a[0] ),
+    .C(_073_),
     .Y(_158_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _331_ (.A1(net2),
-    .A2(_156_),
-    .B1(_158_),
+ sg13cmos5l7t_nor2_0 _344_ (.A(_126_),
+    .B(_158_),
     .Y(_159_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_mux2_1 _332_ (.A0(\a[1] ),
-    .A1(\pc[4] ),
-    .S(net3),
+ sg13cmos5l7t_nor2_0 _345_ (.A(ui_in[4]),
+    .B(_128_),
     .Y(_160_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_mux2_1 _333_ (.A0(_160_),
-    .A1(_159_),
-    .S(clknet_leaf_0_clk),
-    .Y(uo_out[4]),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _334_ (.A(\r1[3] ),
-    .B(net4),
+ sg13cmos5l7t_a21oi_0 _346_ (.A1(_247_),
+    .A2(_124_),
+    .B1(_160_),
     .Y(_161_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _335_ (.A1(\r3[2] ),
-    .A2(_023_),
-    .B1(clknet_leaf_1_clk),
+ sg13cmos5l7t_a21oi_0 _347_ (.A1(_242_),
+    .A2(_245_),
+    .B1(_102_),
     .Y(_162_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _336_ (.A1(ui_in[6]),
-    .A2(_008_),
-    .B1(_014_),
+ sg13cmos5l7t_o21ai_0 _348_ (.A1(_236_),
+    .A2(_162_),
+    .B1(_128_),
     .Y(_163_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand3_0 _337_ (.A(_219_),
-    .B(_111_),
-    .C(_163_),
+ sg13cmos5l7t_nand2_0 _349_ (.A(_024_),
+    .B(_026_),
+    .Y(_027_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2b_0 _350_ (.A(_163_),
+    .B_N(ui_in[4]),
     .Y(_164_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_mux2_1 _338_ (.A0(_145_),
-    .A1(\a[0] ),
-    .S(_164_),
-    .Y(\a_next[3] ),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _339_ (.A1(_201_),
-    .A2(net3),
-    .B1(clknet_leaf_0_clk),
+ sg13cmos5l7t_nor2_0 _351_ (.A(_161_),
+    .B(_164_),
     .Y(_165_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_inv_1 _340_ (.A(ui_in[2]),
-    .Y(_200_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_and3_1 _341_ (.A(ui_in[3]),
-    .B(_213_),
-    .C(_215_),
-    .Y(_217_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _342_ (.A1(net2),
-    .A2(\a_next[3] ),
-    .B1(_165_),
+ sg13cmos5l7t_nor3_0 _352_ (.A(ui_in[7]),
+    .B(_165_),
+    .C(_159_),
     .Y(_166_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _343_ (.A1(_161_),
-    .A2(_162_),
-    .B1(_166_),
-    .Y(uo_out[7]),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _344_ (.A(\r3[1] ),
-    .B(_023_),
+ sg13cmos5l7t_a21oi_0 _353_ (.A1(ui_in[6]),
+    .A2(_123_),
+    .B1(_082_),
     .Y(_167_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _345_ (.A1(\r1[2] ),
-    .A2(net4),
-    .B1(clknet_leaf_1_clk),
+ sg13cmos5l7t_or3_1 _354_ (.A(_154_),
+    .B(_167_),
+    .C(_166_),
     .Y(_168_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _346_ (.A1(_202_),
-    .A2(net2),
-    .B1(clknet_leaf_0_clk),
+ sg13cmos5l7t_o21ai_0 _355_ (.A1(_218_),
+    .A2(_168_),
+    .B1(_157_),
     .Y(_169_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _347_ (.A1(\a[3] ),
-    .A2(net2),
-    .B1(_169_),
+ sg13cmos5l7t_nor2_0 _356_ (.A(_083_),
+    .B(_117_),
     .Y(_170_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _348_ (.A1(_167_),
-    .A2(_168_),
-    .B1(_170_),
-    .Y(uo_out[6]),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _349_ (.A(\r0[3] ),
-    .B(net4),
+ sg13cmos5l7t_nor2_0 _357_ (.A(_169_),
+    .B(_170_),
     .Y(_171_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _350_ (.A1(\r2[2] ),
-    .A2(_023_),
-    .B1(clknet_leaf_1_clk),
+ sg13cmos5l7t_o21ai_0 _358_ (.A1(pend),
+    .A2(_085_),
+    .B1(_139_),
     .Y(_172_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _351_ (.A1(_203_),
-    .A2(net2),
-    .B1(clknet_leaf_0_clk),
+ sg13cmos5l7t_o21ai_0 _359_ (.A1(_153_),
+    .A2(_171_),
+    .B1(_172_),
     .Y(_173_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand3_0 _352_ (.A(ui_in[3]),
-    .B(_213_),
-    .C(_215_),
-    .Y(_218_),
+ sg13cmos5l7t_nor2_0 _360_ (.A(_022_),
+    .B(_025_),
+    .Y(_028_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _353_ (.A1(net2),
-    .A2(\ins[2] ),
-    .B1(_173_),
+ sg13cmos5l7t_and2_1 _361_ (.A(_227_),
+    .B(_172_),
     .Y(_174_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _354_ (.A1(_171_),
-    .A2(_172_),
-    .B1(_174_),
-    .Y(uo_out[3]),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _355_ (.A(\r0[2] ),
-    .B(_022_),
+ sg13cmos5l7t_o21ai_0 _362_ (.A1(z),
+    .A2(_174_),
+    .B1(_173_),
     .Y(_175_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _356_ (.A1(\r2[1] ),
-    .A2(_023_),
-    .B1(clknet_leaf_2_clk),
+ sg13cmos5l7t_nor2_0 _363_ (.A(\dt[1] ),
+    .B(_121_),
     .Y(_176_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _357_ (.A1(_204_),
-    .A2(net3),
-    .B1(clknet_leaf_3_clk),
+ sg13cmos5l7t_a21oi_0 _364_ (.A1(_253_),
+    .A2(_148_),
+    .B1(_176_),
     .Y(_177_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _358_ (.A1(net3),
-    .A2(\ins[1] ),
+ sg13cmos5l7t_o21ai_0 _365_ (.A1(\sph[1] ),
+    .A2(_147_),
     .B1(_177_),
     .Y(_178_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _359_ (.A1(_175_),
-    .A2(_176_),
+ sg13cmos5l7t_a21oi_0 _366_ (.A1(_255_),
+    .A2(_175_),
     .B1(_178_),
-    .Y(uo_out[2]),
+    .Y(\high[5] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2_0 _360_ (.A(\r0[1] ),
-    .B(_022_),
+ sg13cmos5l7t_or2_1 _367_ (.A(_255_),
+    .B(_148_),
     .Y(_179_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _361_ (.A1(\r2[0] ),
-    .A2(_023_),
-    .B1(clknet_leaf_2_clk),
+ sg13cmos5l7t_nand2_0 _368_ (.A(ui_in[1]),
+    .B(_144_),
     .Y(_180_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _362_ (.A1(_205_),
-    .A2(net3),
-    .B1(clknet_leaf_3_clk),
+ sg13cmos5l7t_mux2_1 _369_ (.A0(\spl[0] ),
+    .A1(\r0[0] ),
+    .S(_180_),
     .Y(_181_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2_0 _363_ (.A(_211_),
-    .B(_217_),
-    .Y(_219_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _364_ (.A1(net3),
-    .A2(\ins[0] ),
-    .B1(_181_),
+ sg13cmos5l7t_nor2_0 _370_ (.A(_242_),
+    .B(_083_),
     .Y(_182_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _365_ (.A1(_179_),
-    .A2(_180_),
-    .B1(_182_),
-    .Y(uo_out[1]),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _366_ (.A(\r2[3] ),
-    .B(_023_),
-    .Y(_183_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _367_ (.A1(\r0[0] ),
-    .A2(_022_),
-    .B1(clknet_leaf_2_clk),
-    .Y(_184_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _368_ (.A1(_206_),
-    .A2(net2),
-    .B1(clknet_leaf_2_clk),
-    .Y(_185_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _369_ (.A1(\pc[11] ),
-    .A2(net2),
-    .B1(_185_),
-    .Y(_186_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _370_ (.A1(_183_),
-    .A2(_184_),
-    .B1(_186_),
-    .Y(uo_out[0]),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _371_ (.A1(_219_),
-    .A2(_109_),
-    .B1(pend),
-    .Y(_187_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_inv_1 _372_ (.A(_187_),
-    .Y(_188_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor3_0 _373_ (.A(ui_in[0]),
-    .B(ui_in[1]),
-    .C(_188_),
-    .Y(_189_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor3_0 _374_ (.A(\a[0] ),
-    .B(_211_),
-    .C(_217_),
-    .Y(_220_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _375_ (.A0(\a[0] ),
-    .A1(_145_),
-    .S(_109_),
-    .Y(_190_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _376_ (.A0(\r0[0] ),
-    .A1(_190_),
-    .S(_189_),
-    .Y(_000_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor3_0 _377_ (.A(_199_),
-    .B(ui_in[1]),
-    .C(_188_),
-    .Y(_191_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor3_0 _378_ (.A(pend),
-    .B(ui_in[1]),
-    .C(_212_),
-    .Y(_192_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _379_ (.A0(\r1[0] ),
-    .A1(_146_),
-    .S(_192_),
-    .Y(_193_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _380_ (.A0(_193_),
-    .A1(_190_),
-    .S(_191_),
-    .Y(_001_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand3_0 _381_ (.A(_199_),
-    .B(ui_in[1]),
-    .C(_187_),
-    .Y(_194_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _382_ (.A0(_190_),
-    .A1(\r2[0] ),
-    .S(_194_),
-    .Y(_002_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand3_0 _383_ (.A(ui_in[0]),
-    .B(ui_in[1]),
-    .C(_187_),
-    .Y(_195_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2_0 _384_ (.A(ui_in[1]),
-    .B(_102_),
-    .Y(_196_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _385_ (.A0(\r0[0] ),
-    .A1(\r2[0] ),
-    .S(ui_in[1]),
-    .Y(_221_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _386_ (.A0(_146_),
-    .A1(\r3[0] ),
-    .S(_196_),
-    .Y(_197_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _387_ (.A0(_190_),
-    .A1(_197_),
-    .S(_195_),
-    .Y(_003_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_xor2_1 _388_ (.A(\ph[0] ),
-    .B(\ph[1] ),
-    .Y(_227_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _389_ (.A0(\r1[0] ),
-    .A1(\r3[0] ),
-    .S(ui_in[1]),
-    .Y(_222_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _390_ (.A0(_221_),
-    .A1(_222_),
-    .S(ui_in[0]),
-    .Y(_223_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _391_ (.A(_219_),
-    .B(_223_),
-    .Y(_224_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_or2_1 _392_ (.A(_220_),
-    .B(_224_),
-    .Y(_225_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2b_0 _393_ (.A_N(ui_in[7]),
-    .B(ui_in[4]),
-    .Y(_007_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_inv_1 _394_ (.A(\ph[0] ),
-    .Y(_226_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _395_ (.A(ui_in[5]),
-    .B(_007_),
-    .Y(_008_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2b_0 _396_ (.A_N(_007_),
-    .B(_198_),
-    .Y(_009_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _397_ (.A(ui_in[4]),
-    .B(ui_in[7]),
-    .Y(_010_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2_0 _398_ (.A(_209_),
-    .B(_010_),
-    .Y(_011_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _399_ (.A(_210_),
-    .B(_007_),
-    .Y(_012_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2_0 _400_ (.A(ui_in[2]),
-    .B(ui_in[3]),
-    .Y(_013_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor3_0 _401_ (.A(_210_),
-    .B(_007_),
-    .C(_013_),
-    .Y(_014_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_or3_1 _402_ (.A(_210_),
-    .B(_007_),
-    .C(_013_),
-    .Y(_015_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _403_ (.A1(_209_),
-    .A2(_010_),
-    .B1(_014_),
-    .Y(_016_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2_0 _404_ (.A(_011_),
-    .B(_015_),
-    .Y(_017_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_inv_1 _405_ (.A(\pc[7] ),
-    .Y(_201_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _406_ (.A1(_212_),
-    .A2(_218_),
-    .B1(ui_in[2]),
-    .Y(_018_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor3_0 _407_ (.A(_220_),
-    .B(_017_),
-    .C(_018_),
-    .Y(_019_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_xnor2_1 _408_ (.A(ui_in[3]),
-    .B(_223_),
-    .Y(_020_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _409_ (.A(_016_),
-    .B(_020_),
-    .Y(_021_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2b_0 _410_ (.A(\ph[1] ),
-    .B_N(\ph[0] ),
-    .Y(_022_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2b_0 _411_ (.A_N(\ph[1] ),
-    .B(\ph[0] ),
-    .Y(_023_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2_0 _412_ (.A(\ph[0] ),
-    .B(\ph[1] ),
-    .Y(_024_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_and3_1 _413_ (.A(ui_in[3]),
-    .B(\ph[0] ),
-    .C(\ph[1] ),
-    .Y(_025_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _414_ (.A1(ui_in[1]),
-    .A2(_022_),
-    .B1(_025_),
-    .Y(_026_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand3_0 _415_ (.A(ui_in[2]),
-    .B(_226_),
-    .C(\ph[1] ),
-    .Y(_027_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_inv_1 _416_ (.A(\pc[6] ),
-    .Y(_202_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor2_0 _417_ (.A(\ph[0] ),
-    .B(\ph[1] ),
-    .Y(_028_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_inv_1 _418_ (.A(net1),
+ sg13cmos5l7t_nand3_0 _371_ (.A(_246_),
+    .B(_028_),
+    .C(ui_in[0]),
     .Y(_029_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _419_ (.A(ui_in[0]),
-    .B(net1),
+ sg13cmos5l7t_o21ai_0 _372_ (.A1(_257_),
+    .A2(_182_),
+    .B1(_246_),
+    .Y(_183_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand3_0 _373_ (.A(_238_),
+    .B(_240_),
+    .C(_261_),
+    .Y(_184_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _374_ (.A(_181_),
+    .B(_184_),
+    .Y(_185_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _375_ (.A1(_184_),
+    .A2(_223_),
+    .B1(_185_),
+    .Y(_001_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2b_0 _376_ (.A(net1),
+    .B_N(\sph[2] ),
+    .Y(_186_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_a21oi_0 _377_ (.A1(\r1[2] ),
+    .A2(_179_),
+    .B1(_186_),
+    .Y(_187_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _378_ (.A1(_243_),
+    .A2(_121_),
+    .B1(_187_),
+    .Y(\high[6] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2b_0 _379_ (.A(net1),
+    .B_N(\sph[3] ),
+    .Y(_188_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_a21oi_0 _380_ (.A1(\r1[3] ),
+    .A2(_179_),
+    .B1(_188_),
+    .Y(_189_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _381_ (.A1(_235_),
+    .A2(_121_),
+    .B1(_189_),
+    .Y(\high[7] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2_0 _382_ (.A(\dt[1] ),
+    .B(_263_),
+    .Y(_264_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_or3_1 _383_ (.A(_029_),
+    .B(_234_),
+    .C(_027_),
     .Y(_030_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand3_0 _420_ (.A(_026_),
-    .B(_027_),
-    .C(_030_),
+ sg13cmos5l7t_a21oi_0 _384_ (.A1(_236_),
+    .A2(_238_),
+    .B1(_183_),
+    .Y(_190_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _385_ (.A(_240_),
+    .B(_190_),
+    .Y(_191_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _386_ (.A0(_223_),
+    .A1(_152_),
+    .S(ui_in[4]),
+    .Y(_192_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _387_ (.A0(\sph[0] ),
+    .A1(\r1[0] ),
+    .S(_180_),
+    .Y(_193_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _388_ (.A(_191_),
+    .B(_193_),
+    .Y(_194_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _389_ (.A1(_191_),
+    .A2(_192_),
+    .B1(_194_),
+    .Y(_002_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand3_0 _390_ (.A(ui_in[1]),
+    .B(_261_),
+    .C(_238_),
+    .Y(_195_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _391_ (.A(\r2[0] ),
+    .B(_195_),
+    .Y(_196_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _392_ (.A1(_223_),
+    .A2(_195_),
+    .B1(_196_),
+    .Y(_003_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_or2_1 _393_ (.A(\r1[0] ),
+    .B(_145_),
+    .Y(_197_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2b_0 _394_ (.A(_030_),
+    .B_N(_019_),
     .Y(_031_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_xor2_1 _421_ (.A(ui_in[6]),
-    .B(_031_),
+ sg13cmos5l7t_o21ai_0 _395_ (.A1(\sph[0] ),
+    .A2(_146_),
+    .B1(_197_),
+    .Y(_198_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_a21oi_0 _396_ (.A1(_208_),
+    .A2(_152_),
+    .B1(_198_),
+    .Y(_006_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2_0 _397_ (.A(_227_),
+    .B(_255_),
+    .Y(_269_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _398_ (.A0(\ins[0] ),
+    .A1(\pc[1] ),
+    .S(_033_),
+    .Y(\low[1] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _399_ (.A(\pc[1] ),
+    .B(\pc[2] ),
+    .Y(_199_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2_0 _400_ (.A(_052_),
+    .B(_199_),
+    .Y(\inc[3] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _401_ (.A0(\ins[1] ),
+    .A1(\pc[2] ),
+    .S(_033_),
+    .Y(\low[2] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _402_ (.A0(\ins[2] ),
+    .A1(\pc[3] ),
+    .S(net2),
+    .Y(\low[3] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _403_ (.A1(_236_),
+    .A2(_021_),
+    .B1(_260_),
+    .Y(_200_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _404_ (.A(_095_),
+    .B(_200_),
+    .Y(_201_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_or3_1 _405_ (.A(_235_),
+    .B(_030_),
+    .C(_018_),
     .Y(_032_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2_0 _422_ (.A(_009_),
-    .B(_032_),
-    .Y(_033_),
+ sg13cmos5l7t_mux2_1 _406_ (.A0(\a[0] ),
+    .A1(_171_),
+    .S(_201_),
+    .Y(_202_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor3_0 _423_ (.A(_008_),
-    .B(_019_),
-    .C(_021_),
-    .Y(_034_),
+ sg13cmos5l7t_mux2_1 _407_ (.A0(_202_),
+    .A1(\pc[7] ),
+    .S(net2),
+    .Y(\low[7] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _424_ (.A1(_033_),
-    .A2(_034_),
-    .B1(_225_),
-    .Y(_035_),
+ sg13cmos5l7t_mux2_1 _408_ (.A0(\pc[11] ),
+    .A1(\pc[0] ),
+    .S(_033_),
+    .Y(\low[0] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2_0 _425_ (.A(ui_in[2]),
-    .B(ui_in[3]),
-    .Y(_036_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand3_0 _426_ (.A(_207_),
-    .B(_213_),
-    .C(_036_),
-    .Y(_037_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_inv_1 _427_ (.A(\pc[3] ),
+ sg13cmos5l7t_and3_1 _409_ (.A(ui_in[1]),
+    .B(_190_),
+    .C(_192_),
     .Y(_203_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_or2_1 _428_ (.A(ui_in[1]),
-    .B(_037_),
-    .Y(_038_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_or2_1 _429_ (.A(k),
-    .B(_028_),
-    .Y(_039_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2_0 _430_ (.A(ui_in[0]),
-    .B(c),
-    .Y(_040_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor3_0 _431_ (.A(_211_),
-    .B(_217_),
-    .C(_040_),
-    .Y(_041_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor3_0 _432_ (.A(_017_),
-    .B(_018_),
-    .C(_041_),
-    .Y(_042_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_mux2_1 _433_ (.A0(ui_in[3]),
-    .A1(c),
-    .S(ui_in[2]),
-    .Y(_043_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _434_ (.A1(_011_),
-    .A2(_043_),
-    .B1(_009_),
-    .Y(_044_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _435_ (.A1(ui_in[6]),
-    .A2(_008_),
-    .B1(_029_),
-    .Y(_045_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _436_ (.A1(_042_),
-    .A2(_044_),
-    .B1(_045_),
-    .Y(_046_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2_0 _437_ (.A(_039_),
-    .B(_046_),
-    .Y(_047_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_inv_1 _438_ (.A(\pc[2] ),
+ sg13cmos5l7t_a21oi_0 _410_ (.A1(ui_in[1]),
+    .A2(_190_),
+    .B1(\dt[1] ),
     .Y(_204_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand3_0 _439_ (.A(_038_),
-    .B(_039_),
-    .C(_046_),
+ sg13cmos5l7t_nor2_0 _411_ (.A(_237_),
+    .B(_258_),
+    .Y(_205_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _412_ (.A0(\a[3] ),
+    .A1(\pc[6] ),
+    .S(net2),
+    .Y(\low[6] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _413_ (.A0(_098_),
+    .A1(_202_),
+    .S(_030_),
+    .Y(_000_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor3_0 _414_ (.A(ui_in[3]),
+    .B(_033_),
+    .C(pend),
+    .Y(_206_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _415_ (.A(_206_),
+    .B(_028_),
+    .Y(_207_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _416_ (.A1(_249_),
+    .A2(_031_),
+    .B1(_032_),
+    .Y(_015_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2_0 _417_ (.A(_061_),
+    .B(pend),
+    .Y(_208_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2_0 _418_ (.A(_045_),
+    .B(_208_),
+    .Y(_209_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _419_ (.A0(_096_),
+    .A1(_209_),
+    .S(_095_),
+    .Y(_210_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor3_0 _420_ (.A(_263_),
+    .B(_262_),
+    .C(_258_),
+    .Y(_211_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _421_ (.A(_134_),
+    .B(_234_),
+    .Y(_212_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2_0 _422_ (.A(_212_),
+    .B(_026_),
+    .Y(_213_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor3_0 _423_ (.A(_266_),
+    .B(_267_),
+    .C(_258_),
+    .Y(_214_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_and2_1 _424_ (.A(\r2[0] ),
+    .B(\a[0] ),
+    .Y(_215_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _425_ (.A1(_215_),
+    .A2(\dt[1] ),
+    .B1(_229_),
+    .Y(_216_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _426_ (.A0(_107_),
+    .A1(\a[1] ),
+    .S(_033_),
+    .Y(_217_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _427_ (.A(\ph[0] ),
+    .B(\ph[1] ),
+    .Y(_033_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2b_0 _428_ (.A(_025_),
+    .B_N(_217_),
+    .Y(_218_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _429_ (.A0(\spl[0] ),
+    .A1(\r2[3] ),
+    .S(net1),
+    .Y(_219_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _430_ (.A0(_219_),
+    .A1(\r0[0] ),
+    .S(_179_),
+    .Y(\high[0] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _431_ (.A0(\spl[1] ),
+    .A1(\r2[0] ),
+    .S(net1),
+    .Y(_220_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _432_ (.A0(_220_),
+    .A1(\r0[1] ),
+    .S(_179_),
+    .Y(\high[1] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _433_ (.A0(\spl[2] ),
+    .A1(\r2[1] ),
+    .S(net1),
+    .Y(_221_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _434_ (.A0(_221_),
+    .A1(\r0[2] ),
+    .S(_179_),
+    .Y(\high[2] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _435_ (.A0(\spl[3] ),
+    .A1(\r2[2] ),
+    .S(net1),
+    .Y(_222_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _436_ (.A0(_222_),
+    .A1(\r0[3] ),
+    .S(_179_),
+    .Y(\high[3] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2b_0 _437_ (.A_N(_100_),
+    .B(_157_),
+    .Y(_223_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _438_ (.A0(\a[1] ),
+    .A1(\pc[4] ),
+    .S(net2),
+    .Y(\low[4] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _439_ (.A0(_156_),
+    .A1(\r0[0] ),
+    .S(ui_in[6]),
+    .Y(_224_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _440_ (.A0(\spl[0] ),
+    .A1(_224_),
+    .S(_146_),
+    .Y(_005_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _441_ (.A0(_156_),
+    .A1(k),
+    .S(_255_),
+    .Y(_225_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_xor2_1 _442_ (.A(\a[3] ),
+    .B(_205_),
+    .Y(_226_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _443_ (.A0(_226_),
+    .A1(_231_),
+    .S(_030_),
+    .Y(_004_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2_0 _444_ (.A(\ph[1] ),
+    .B(\ph[0] ),
+    .Y(_227_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_or3_1 _445_ (.A(\r0[1] ),
+    .B(\r0[2] ),
+    .C(\r0[3] ),
+    .Y(_228_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _446_ (.A(\dt[1] ),
+    .B(_215_),
+    .Y(_229_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2_0 _447_ (.A(_204_),
+    .B(_203_),
+    .Y(_230_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _448_ (.A0(_225_),
+    .A1(_230_),
+    .S(_095_),
+    .Y(_231_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _449_ (.A0(\a[2] ),
+    .A1(\a[3] ),
+    .S(_030_),
+    .Y(_014_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand3_0 _450_ (.A(\r0[1] ),
+    .B(\r0[3] ),
+    .C(\r0[2] ),
+    .Y(_232_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2_0 _451_ (.A(_232_),
+    .B(_068_),
+    .Y(_233_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _452_ (.A(_227_),
+    .Y(_234_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _453_ (.A(\dt[3] ),
+    .Y(_235_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _454_ (.A(ui_in[6]),
+    .Y(_236_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _455_ (.A(\r2[0] ),
+    .Y(_237_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _456_ (.A(ui_in[0]),
+    .Y(_238_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _457_ (.A(ui_in[5]),
+    .Y(_239_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _458_ (.A(ui_in[1]),
+    .Y(_240_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _459_ (.A(jt),
+    .Y(_241_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _460_ (.A(jt),
+    .B(pend),
+    .Y(_034_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _461_ (.A(ui_in[2]),
+    .Y(_242_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _462_ (.A(\dt[2] ),
+    .Y(_243_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _463_ (.A(\a[3] ),
+    .Y(_244_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _464_ (.A(ui_in[3]),
+    .Y(_245_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _465_ (.A(pend),
+    .Y(_246_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _466_ (.A(\a[0] ),
+    .Y(_247_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _467_ (.A(\ph[0] ),
+    .Y(_268_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _468_ (.A(\r2[3] ),
+    .Y(_248_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _469_ (.A(\r3[3] ),
+    .Y(_249_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _470_ (.A(\sph[0] ),
+    .Y(_250_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor3_0 _471_ (.A(ui_in[3]),
+    .B(_254_),
+    .C(_240_),
+    .Y(_035_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _472_ (.A(c),
+    .Y(_251_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _473_ (.A(\r2[1] ),
+    .Y(_252_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _474_ (.A(\r1[1] ),
+    .Y(_253_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _475_ (.A(_028_),
+    .Y(_254_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _476_ (.A(_033_),
+    .Y(_255_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _477_ (.A(_038_),
+    .Y(_256_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _478_ (.A(_085_),
+    .Y(_257_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _479_ (.A(_098_),
+    .Y(_258_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _480_ (.A(_009_),
+    .Y(_259_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _481_ (.A(_139_),
+    .Y(_260_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2_0 _482_ (.A(_239_),
+    .B(_035_),
+    .Y(_036_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _483_ (.A(_175_),
+    .Y(z_next),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_inv_1 _484_ (.A(_183_),
+    .Y(_261_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2_0 _485_ (.A(_262_),
+    .B(_264_),
+    .Y(_265_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_and2_1 _486_ (.A(z),
+    .B(_036_),
+    .Y(_037_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _487_ (.A1(ui_in[0]),
+    .A2(_254_),
+    .B1(ui_in[4]),
+    .Y(_038_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor3_0 _488_ (.A(_251_),
+    .B(_036_),
+    .C(_038_),
+    .Y(_039_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand3_0 _489_ (.A(_245_),
+    .B(_028_),
+    .C(ui_in[2]),
+    .Y(_040_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _490_ (.A1(z),
+    .A2(_256_),
+    .B1(_040_),
+    .Y(_041_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor3_0 _491_ (.A(_039_),
+    .B(_041_),
+    .C(_037_),
+    .Y(_042_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _492_ (.A(_238_),
+    .B(_240_),
+    .Y(_043_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor3_0 _493_ (.A(_251_),
+    .B(_043_),
+    .C(_040_),
+    .Y(_044_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor3_0 _494_ (.A(pend),
+    .B(_042_),
+    .C(_044_),
+    .Y(_045_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _495_ (.A(_236_),
+    .B(_239_),
+    .Y(_046_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2b_0 _496_ (.A(_265_),
+    .B_N(\r2[2] ),
+    .Y(_266_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_and3_1 _497_ (.A(_022_),
+    .B(_046_),
+    .C(ui_in[7]),
+    .Y(_047_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _498_ (.A(_045_),
+    .B(_047_),
     .Y(_048_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2b_0 _440_ (.A(_048_),
-    .B_N(_035_),
+ sg13cmos5l7t_o21ai_0 _499_ (.A1(_234_),
+    .A2(_048_),
+    .B1(_034_),
     .Y(_049_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_or3_1 _441_ (.A(_225_),
-    .B(_033_),
-    .C(_034_),
+ sg13cmos5l7t_nand2_0 _500_ (.A(ui_in[1]),
+    .B(_049_),
     .Y(_050_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _442_ (.A1(_028_),
-    .A2(_038_),
-    .B1(_050_),
+ sg13cmos5l7t_or2_1 _501_ (.A(kp),
+    .B(_227_),
     .Y(_051_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2_0 _443_ (.A(_049_),
+ sg13cmos5l7t_nand2_0 _502_ (.A(\pc[0] ),
     .B(_051_),
     .Y(_052_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2_0 _444_ (.A(_038_),
-    .B(_039_),
+ sg13cmos5l7t_nor2b_0 _503_ (.A(_052_),
+    .B_N(_048_),
     .Y(_053_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2_0 _445_ (.A(_052_),
+ sg13cmos5l7t_nand2_0 _504_ (.A(\pc[1] ),
     .B(_053_),
-    .Y(_006_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nand2_0 _446_ (.A(jt),
-    .B(pend),
     .Y(_054_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand3_0 _447_ (.A(ui_in[7]),
-    .B(_210_),
-    .C(_214_),
+ sg13cmos5l7t_o21ai_0 _505_ (.A1(\pc[1] ),
+    .A2(_053_),
+    .B1(_054_),
     .Y(_055_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor3_0 _448_ (.A(ui_in[3]),
-    .B(_208_),
-    .C(_210_),
+ sg13cmos5l7t_o21ai_0 _506_ (.A1(_049_),
+    .A2(_055_),
+    .B1(_050_),
+    .Y(\ins[1] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2b_0 _507_ (.A(\r2[2] ),
+    .B_N(_265_),
+    .Y(_267_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_xnor2_1 _508_ (.A(\pc[2] ),
+    .B(_054_),
     .Y(_056_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_inv_1 _449_ (.A(\pc[1] ),
-    .Y(_205_),
+ sg13cmos5l7t_mux2_1 _509_ (.A0(_056_),
+    .A1(ui_in[2]),
+    .S(_049_),
+    .Y(\ins[2] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_or3_1 _450_ (.A(ui_in[3]),
-    .B(_208_),
-    .C(_210_),
+ sg13cmos5l7t_xor2_1 _510_ (.A(\pc[0] ),
+    .B(_051_),
     .Y(_057_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _451_ (.A1(ui_in[0]),
-    .A2(_057_),
-    .B1(ui_in[4]),
+ sg13cmos5l7t_mux2_1 _511_ (.A0(ui_in[3]),
+    .A1(\pc[0] ),
+    .S(\ph[1] ),
     .Y(_058_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _452_ (.A(ui_in[2]),
-    .B(_056_),
+ sg13cmos5l7t_mux2_1 _512_ (.A0(_058_),
+    .A1(_057_),
+    .S(_048_),
     .Y(_059_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _453_ (.A(ui_in[1]),
-    .B(_056_),
+ sg13cmos5l7t_mux2_1 _513_ (.A0(_059_),
+    .A1(ui_in[0]),
+    .S(_049_),
+    .Y(\ins[0] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _514_ (.A1(_246_),
+    .A2(_255_),
+    .B1(_207_),
+    .Y(_013_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor3_0 _515_ (.A(_242_),
+    .B(_245_),
+    .C(_026_),
     .Y(_060_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _454_ (.A(ui_in[5]),
-    .B(_060_),
+ sg13cmos5l7t_nand3_0 _516_ (.A(_236_),
+    .B(_239_),
+    .C(_060_),
     .Y(_061_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _455_ (.A1(z),
-    .A2(_058_),
-    .B1(_059_),
+ sg13cmos5l7t_nand2b_0 _517_ (.A_N(_061_),
+    .B(_238_),
     .Y(_062_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _456_ (.A1(z),
-    .A2(_061_),
-    .B1(_062_),
+ sg13cmos5l7t_nor2_0 _518_ (.A(\dt[2] ),
+    .B(_267_),
+    .Y(_016_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand3_0 _519_ (.A(\spl[1] ),
+    .B(\spl[2] ),
+    .C(\spl[3] ),
     .Y(_063_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _457_ (.A1(c),
-    .A2(_058_),
-    .B1(_059_),
+ sg13cmos5l7t_nor2b_0 _520_ (.A(_063_),
+    .B_N(\spl[0] ),
     .Y(_064_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _458_ (.A(c),
-    .B(_061_),
+ sg13cmos5l7t_nand2_0 _521_ (.A(\r2[0] ),
+    .B(ui_in[1]),
     .Y(_065_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_a21oi_0 _459_ (.A1(_058_),
-    .A2(_059_),
-    .B1(_065_),
+ sg13cmos5l7t_nand2_0 _522_ (.A(\r2[3] ),
+    .B(\r2[2] ),
     .Y(_066_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_inv_1 _460_ (.A(\pc[0] ),
-    .Y(_206_),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_nor3_0 _461_ (.A(_063_),
-    .B(_064_),
+ sg13cmos5l7t_nor3_0 _523_ (.A(_252_),
+    .B(_065_),
     .C(_066_),
     .Y(_067_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_or3_1 _462_ (.A(pend),
-    .B(_055_),
-    .C(_067_),
+ sg13cmos5l7t_nand2_0 _524_ (.A(_240_),
+    .B(\r0[0] ),
     .Y(_068_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_o21ai_0 _463_ (.A1(kp),
-    .A2(_028_),
-    .B1(\pc[0] ),
+ sg13cmos5l7t_nor3_0 _525_ (.A(ui_in[2]),
+    .B(_067_),
+    .C(_233_),
     .Y(_069_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_or3_1 _464_ (.A(\pc[0] ),
-    .B(kp),
-    .C(_028_),
+ sg13cmos5l7t_nor3_0 _526_ (.A(ui_in[1]),
+    .B(\r0[0] ),
+    .C(_228_),
     .Y(_070_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _465_ (.A(_069_),
-    .B(_070_),
+ sg13cmos5l7t_nor3_0 _527_ (.A(\r2[3] ),
+    .B(\r2[1] ),
+    .C(\r2[2] ),
     .Y(_071_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand3_0 _466_ (.A(_054_),
-    .B(_068_),
+ sg13cmos5l7t_and3_1 _528_ (.A(_237_),
+    .B(ui_in[1]),
     .C(_071_),
     .Y(_072_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nor2_0 _467_ (.A(ui_in[0]),
-    .B(_054_),
+ sg13cmos5l7t_nor2_0 _529_ (.A(_266_),
+    .B(_016_),
+    .Y(_017_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _530_ (.A(ui_in[5]),
+    .B(ui_in[2]),
     .Y(_073_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _468_ (.A(ui_in[3]),
-    .B(_022_),
+ sg13cmos5l7t_nor3_0 _531_ (.A(_070_),
+    .B(_073_),
+    .C(_072_),
     .Y(_074_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand2_0 _469_ (.A(\pc[0] ),
-    .B(\ph[1] ),
+ sg13cmos5l7t_nor2_0 _532_ (.A(\spl[0] ),
+    .B(\spl[1] ),
     .Y(_075_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_nand3_0 _470_ (.A(_030_),
-    .B(_074_),
-    .C(_075_),
+ sg13cmos5l7t_nor2_0 _533_ (.A(\spl[2] ),
+    .B(\spl[3] ),
     .Y(_076_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _471_ (.D(\a[1] ),
-    .CLK(clknet_3_0__leaf_clk_regs),
-    .RESET_B(rst_n),
-    .Q(\a[0] ),
+ sg13cmos5l7t_a21oi_0 _534_ (.A1(_075_),
+    .A2(_076_),
+    .B1(_238_),
+    .Y(_077_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _472_ (.D(\a[2] ),
-    .CLK(clknet_3_2__leaf_clk_regs),
-    .RESET_B(net5),
-    .Q(\a[1] ),
+ sg13cmos5l7t_or3_1 _535_ (.A(_234_),
+    .B(_077_),
+    .C(_074_),
+    .Y(_078_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _473_ (.D(\a[3] ),
-    .CLK(clknet_3_6__leaf_clk_regs),
-    .RESET_B(net5),
-    .Q(\a[2] ),
+ sg13cmos5l7t_nor2_0 _536_ (.A(_069_),
+    .B(_078_),
+    .Y(_079_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _474_ (.D(\a_next[3] ),
-    .CLK(clknet_3_1__leaf_clk_regs),
-    .RESET_B(net5),
-    .Q(\a[3] ),
+ sg13cmos5l7t_o21ai_0 _537_ (.A1(_062_),
+    .A2(_064_),
+    .B1(_079_),
+    .Y(_080_),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _475_ (.D(c_next),
-    .CLK(clknet_3_0__leaf_clk_regs),
-    .RESET_B(rst_n),
+ sg13cmos5l7t_o21ai_0 _538_ (.A1(_241_),
+    .A2(_227_),
+    .B1(_080_),
+    .Y(_081_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2b_0 _539_ (.A_N(ui_in[4]),
+    .B(ui_in[7]),
+    .Y(_082_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_xor2_1 _540_ (.A(_248_),
+    .B(_017_),
+    .Y(_018_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_or2_1 _541_ (.A(_046_),
+    .B(_082_),
+    .Y(_083_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _542_ (.A1(ui_in[0]),
+    .A2(_254_),
+    .B1(_083_),
+    .Y(_084_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _543_ (.A(ui_in[3]),
+    .B(_084_),
+    .Y(_085_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _544_ (.A1(ui_in[2]),
+    .A2(_085_),
+    .B1(_062_),
+    .Y(_086_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _545_ (.A0(\dt[1] ),
+    .A1(\r1[0] ),
+    .S(_240_),
+    .Y(_087_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _546_ (.A0(\sph[0] ),
+    .A1(_087_),
+    .S(_061_),
+    .Y(_088_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_xnor2_1 _547_ (.A(_086_),
+    .B(_088_),
+    .Y(_089_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _548_ (.A(_061_),
+    .B(_085_),
+    .Y(_090_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _549_ (.A(ui_in[4]),
+    .B(_090_),
+    .Y(_091_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_a21oi_0 _550_ (.A1(_081_),
+    .A2(_089_),
+    .B1(_091_),
+    .Y(_092_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _551_ (.A(_235_),
+    .B(_018_),
+    .Y(_019_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nor2b_0 _552_ (.A(_022_),
+    .B_N(_060_),
+    .Y(_093_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _553_ (.A(_085_),
+    .B(_093_),
+    .Y(_094_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2b_0 _554_ (.A_N(_094_),
+    .B(_246_),
+    .Y(_095_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _555_ (.A0(_247_),
+    .A1(_241_),
+    .S(_234_),
+    .Y(_096_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _556_ (.A1(_092_),
+    .A2(_210_),
+    .B1(_034_),
+    .Y(_012_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_o21ai_0 _557_ (.A1(_248_),
+    .A2(_017_),
+    .B1(_019_),
+    .Y(_097_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_nand2_0 _558_ (.A(_249_),
+    .B(_097_),
+    .Y(_098_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_xor2_1 _559_ (.A(\dt[1] ),
+    .B(_211_),
+    .Y(_099_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _560_ (.A0(_099_),
+    .A1(\dt[2] ),
+    .S(_030_),
+    .Y(_011_),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 _561_ (.A0(\a[2] ),
+    .A1(\pc[5] ),
+    .S(net2),
+    .Y(\low[5] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _562_ (.D(c_next),
+    .CLK(clknet_3_5__leaf_clk_regs),
+    .RESET_B(net4),
     .Q(c),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _476_ (.D(z_next),
-    .CLK(clknet_3_4__leaf_clk_regs),
+ sg13cmos5l7t_dfrtp_1 _563_ (.D(z_next),
+    .CLK(clknet_3_5__leaf_clk_regs),
     .RESET_B(rst_n),
     .Q(z),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _477_ (.D(\r0[1] ),
-    .CLK(clknet_3_5__leaf_clk_regs),
-    .RESET_B(rst_n),
+ sg13cmos5l7t_dfrtp_1 _564_ (.D(\r0[1] ),
+    .CLK(clknet_3_1__leaf_clk_regs),
+    .RESET_B(net4),
     .Q(\r0[0] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _478_ (.D(\r0[2] ),
-    .CLK(clknet_3_4__leaf_clk_regs),
-    .RESET_B(rst_n),
+ sg13cmos5l7t_dfrtp_1 _565_ (.D(\r0[2] ),
+    .CLK(clknet_3_1__leaf_clk_regs),
+    .RESET_B(net4),
     .Q(\r0[1] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _479_ (.D(\r0[3] ),
-    .CLK(clknet_3_7__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _566_ (.D(\r0[3] ),
+    .CLK(clknet_3_1__leaf_clk_regs),
+    .RESET_B(net4),
     .Q(\r0[2] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _480_ (.D(_000_),
-    .CLK(clknet_3_7__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _567_ (.D(_001_),
+    .CLK(clknet_3_1__leaf_clk_regs),
+    .RESET_B(net4),
     .Q(\r0[3] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _481_ (.D(\r1[1] ),
-    .CLK(clknet_3_7__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _568_ (.D(\r1[1] ),
+    .CLK(clknet_3_6__leaf_clk_regs),
+    .RESET_B(net4),
     .Q(\r1[0] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _482_ (.D(net10),
-    .CLK(clknet_3_5__leaf_clk_regs),
-    .RESET_B(rst_n),
+ sg13cmos5l7t_dfrtp_1 _569_ (.D(\r1[2] ),
+    .CLK(clknet_3_6__leaf_clk_regs),
+    .RESET_B(net3),
     .Q(\r1[1] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _483_ (.D(\r1[3] ),
-    .CLK(clknet_3_4__leaf_clk_regs),
-    .RESET_B(rst_n),
+ sg13cmos5l7t_dfrtp_1 _570_ (.D(\r1[3] ),
+    .CLK(clknet_3_3__leaf_clk_regs),
+    .RESET_B(net3),
     .Q(\r1[2] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _484_ (.D(_001_),
-    .CLK(clknet_3_6__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _571_ (.D(_002_),
+    .CLK(clknet_3_3__leaf_clk_regs),
+    .RESET_B(net3),
     .Q(\r1[3] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _485_ (.D(\r2[1] ),
-    .CLK(clknet_3_4__leaf_clk_regs),
-    .RESET_B(rst_n),
+ sg13cmos5l7t_dfrtp_1 _572_ (.D(\r2[1] ),
+    .CLK(clknet_3_2__leaf_clk_regs),
+    .RESET_B(net4),
     .Q(\r2[0] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _486_ (.D(\r2[2] ),
-    .CLK(clknet_3_5__leaf_clk_regs),
-    .RESET_B(rst_n),
+ sg13cmos5l7t_dfrtp_1 _573_ (.D(\r2[2] ),
+    .CLK(clknet_3_2__leaf_clk_regs),
+    .RESET_B(net4),
     .Q(\r2[1] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _487_ (.D(\r2[3] ),
-    .CLK(clknet_3_7__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _574_ (.D(\r2[3] ),
+    .CLK(clknet_3_2__leaf_clk_regs),
+    .RESET_B(net4),
     .Q(\r2[2] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _488_ (.D(_002_),
-    .CLK(clknet_3_6__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _575_ (.D(_003_),
+    .CLK(clknet_3_0__leaf_clk_regs),
+    .RESET_B(net4),
     .Q(\r2[3] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _489_ (.D(net11),
-    .CLK(clknet_3_5__leaf_clk_regs),
-    .RESET_B(rst_n),
-    .Q(\r3[0] ),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _490_ (.D(\r3[2] ),
-    .CLK(clknet_3_7__leaf_clk_regs),
-    .RESET_B(rst_n),
-    .Q(\r3[1] ),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _491_ (.D(\r3[3] ),
-    .CLK(clknet_3_6__leaf_clk_regs),
-    .RESET_B(net5),
-    .Q(\r3[2] ),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _492_ (.D(_003_),
-    .CLK(clknet_3_6__leaf_clk_regs),
-    .RESET_B(net5),
-    .Q(\r3[3] ),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _493_ (.D(\inc[3] ),
+ sg13cmos5l7t_dfrtp_1 _576_ (.D(\spl[1] ),
     .CLK(clknet_3_0__leaf_clk_regs),
+    .RESET_B(net4),
+    .Q(\spl[0] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _577_ (.D(\spl[2] ),
+    .CLK(clknet_3_0__leaf_clk_regs),
+    .RESET_B(net4),
+    .Q(\spl[1] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _578_ (.D(\spl[3] ),
+    .CLK(clknet_3_0__leaf_clk_regs),
+    .RESET_B(net4),
+    .Q(\spl[2] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _579_ (.D(_005_),
+    .CLK(clknet_3_0__leaf_clk_regs),
+    .RESET_B(net4),
+    .Q(\spl[3] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _580_ (.D(\sph[1] ),
+    .CLK(clknet_3_4__leaf_clk_regs),
+    .RESET_B(net3),
+    .Q(\sph[0] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _581_ (.D(net11),
+    .CLK(clknet_3_6__leaf_clk_regs),
+    .RESET_B(net3),
+    .Q(\sph[1] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _582_ (.D(net9),
+    .CLK(clknet_3_1__leaf_clk_regs),
+    .RESET_B(net3),
+    .Q(\sph[2] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _583_ (.D(_006_),
+    .CLK(clknet_3_3__leaf_clk_regs),
+    .RESET_B(net3),
+    .Q(\sph[3] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _584_ (.D(\inc[3] ),
+    .CLK(clknet_3_5__leaf_clk_regs),
     .RESET_B(rst_n),
     .Q(kp),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _494_ (.D(_226_),
-    .CLK(clknet_3_1__leaf_clk_regs),
-    .RESET_B(rst_n),
+ sg13cmos5l7t_dfrtp_1 _585_ (.D(_268_),
+    .CLK(clknet_3_4__leaf_clk_regs),
+    .RESET_B(net3),
     .Q(\ph[0] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _495_ (.D(_227_),
-    .CLK(clknet_3_0__leaf_clk_regs),
+ sg13cmos5l7t_dfrtp_1 _586_ (.D(_269_),
+    .CLK(clknet_3_5__leaf_clk_regs),
     .RESET_B(rst_n),
     .Q(\ph[1] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _496_ (.D(\pc[3] ),
-    .CLK(clknet_3_1__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _587_ (.D(\pc[3] ),
+    .CLK(clknet_3_4__leaf_clk_regs),
+    .RESET_B(rst_n),
     .Q(\pc[0] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _497_ (.D(net7),
-    .CLK(clknet_3_1__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _588_ (.D(\pc[4] ),
+    .CLK(clknet_3_7__leaf_clk_regs),
+    .RESET_B(rst_n),
     .Q(\pc[1] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _498_ (.D(\pc[5] ),
-    .CLK(clknet_3_3__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _589_ (.D(net8),
+    .CLK(clknet_3_7__leaf_clk_regs),
+    .RESET_B(rst_n),
     .Q(\pc[2] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _499_ (.D(\pc[6] ),
-    .CLK(clknet_3_3__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _590_ (.D(\pc[6] ),
+    .CLK(clknet_3_4__leaf_clk_regs),
+    .RESET_B(net3),
     .Q(\pc[3] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _500_ (.D(\pc[7] ),
-    .CLK(clknet_3_2__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _591_ (.D(\pc[7] ),
+    .CLK(clknet_3_7__leaf_clk_regs),
+    .RESET_B(rst_n),
     .Q(\pc[4] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _501_ (.D(net8),
-    .CLK(clknet_3_3__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _592_ (.D(net5),
+    .CLK(clknet_3_6__leaf_clk_regs),
+    .RESET_B(rst_n),
     .Q(\pc[5] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _502_ (.D(net6),
-    .CLK(clknet_3_3__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _593_ (.D(net6),
+    .CLK(clknet_3_6__leaf_clk_regs),
+    .RESET_B(net3),
     .Q(\pc[6] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _503_ (.D(net9),
-    .CLK(clknet_3_2__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _594_ (.D(net7),
+    .CLK(clknet_3_7__leaf_clk_regs),
+    .RESET_B(rst_n),
     .Q(\pc[7] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _504_ (.D(\pc[11] ),
-    .CLK(clknet_3_3__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _595_ (.D(net10),
+    .CLK(clknet_3_7__leaf_clk_regs),
+    .RESET_B(rst_n),
     .Q(\pc[8] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _505_ (.D(\ins[0] ),
-    .CLK(clknet_3_2__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _596_ (.D(\ins[0] ),
+    .CLK(clknet_3_4__leaf_clk_regs),
+    .RESET_B(net3),
     .Q(\pc[9] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _506_ (.D(\ins[1] ),
-    .CLK(clknet_3_2__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _597_ (.D(\ins[1] ),
+    .CLK(clknet_3_7__leaf_clk_regs),
+    .RESET_B(rst_n),
     .Q(\pc[10] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _507_ (.D(\ins[2] ),
-    .CLK(clknet_3_1__leaf_clk_regs),
-    .RESET_B(net5),
+ sg13cmos5l7t_dfrtp_1 _598_ (.D(\ins[2] ),
+    .CLK(clknet_3_4__leaf_clk_regs),
+    .RESET_B(rst_n),
     .Q(\pc[11] ),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _508_ (.D(_005_),
-    .CLK(clknet_3_4__leaf_clk_regs),
+ sg13cmos5l7t_dfrtp_1 _599_ (.D(_013_),
+    .CLK(clknet_3_5__leaf_clk_regs),
     .RESET_B(rst_n),
     .Q(pend),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _509_ (.D(_004_),
-    .CLK(clknet_3_5__leaf_clk_regs),
-    .RESET_B(rst_n),
+ sg13cmos5l7t_dfrtp_1 _600_ (.D(_012_),
+    .CLK(clknet_3_1__leaf_clk_regs),
+    .RESET_B(net4),
     .Q(jt),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_dfrtp_1 _510_ (.D(_006_),
+ sg13cmos5l7t_dfrtp_1 _601_ (.D(_009_),
     .CLK(clknet_3_0__leaf_clk_regs),
-    .RESET_B(rst_n),
+    .RESET_B(net4),
     .Q(k),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _602_ (.D(_011_),
+    .CLK(clknet_3_2__leaf_clk_regs),
+    .RESET_B(net4),
+    .Q(\dt[1] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _603_ (.D(_007_),
+    .CLK(clknet_3_2__leaf_clk_regs),
+    .RESET_B(net4),
+    .Q(\dt[2] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _604_ (.D(_015_),
+    .CLK(clknet_3_3__leaf_clk_regs),
+    .RESET_B(net3),
+    .Q(\dt[3] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _605_ (.D(_004_),
+    .CLK(clknet_3_2__leaf_clk_regs),
+    .RESET_B(net3),
+    .Q(\r3[3] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _606_ (.D(_010_),
+    .CLK(clknet_3_5__leaf_clk_regs),
+    .RESET_B(net4),
+    .Q(\a[0] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _607_ (.D(_008_),
+    .CLK(clknet_3_3__leaf_clk_regs),
+    .RESET_B(net3),
+    .Q(\a[1] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _608_ (.D(_014_),
+    .CLK(clknet_3_6__leaf_clk_regs),
+    .RESET_B(net3),
+    .Q(\a[2] ),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_dfrtp_1 _609_ (.D(_000_),
+    .CLK(clknet_3_3__leaf_clk_regs),
+    .RESET_B(net3),
+    .Q(\a[3] ),
     .VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_buf_4 clkbuf_0_clk (.A(delaynet_4_clk),
@@ -2710,41 +2928,19 @@ module tt_um_pettit_microcpu_7t (clk,
     .Y(clknet_3_7__leaf_clk_regs),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_buf_2 clkbuf_leaf_0_clk (.A(clknet_1_0__leaf_clk),
-    .Y(clknet_leaf_0_clk),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_buf_2 clkbuf_leaf_1_clk (.A(clknet_1_1__leaf_clk),
-    .Y(clknet_leaf_1_clk),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_buf_2 clkbuf_leaf_2_clk (.A(clknet_1_1__leaf_clk),
-    .Y(clknet_leaf_2_clk),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_buf_2 clkbuf_leaf_3_clk (.A(clknet_1_0__leaf_clk),
-    .Y(clknet_leaf_3_clk),
-    .VDD(VPWR),
-    .VSS(VGND));
  sg13cmos5l7t_buf_4 clkbuf_regs_0_clk (.A(clk),
     .Y(clk_regs),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_buf_4 clkload0 (.A(clknet_leaf_3_clk),
-    .VDD(VPWR),
-    .VSS(VGND));
- sg13cmos5l7t_buf_2 clkload1 (.A(clknet_leaf_2_clk),
     .VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_buf_4 delaybuf_0_clk (.A(clk),
     .Y(delaynet_0_clk),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_buf_2 delaybuf_1_clk (.A(delaynet_0_clk),
+ sg13cmos5l7t_buf_4 delaybuf_1_clk (.A(delaynet_0_clk),
     .Y(delaynet_1_clk),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_buf_2 delaybuf_2_clk (.A(delaynet_1_clk),
+ sg13cmos5l7t_buf_4 delaybuf_2_clk (.A(delaynet_1_clk),
     .Y(delaynet_2_clk),
     .VDD(VPWR),
     .VSS(VGND));
@@ -2756,48 +2952,96 @@ module tt_um_pettit_microcpu_7t (clk,
     .Y(delaynet_4_clk),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_buf_1 hold10 (.A(\r1[2] ),
+ sg13cmos5l7t_buf_1 hold10 (.A(\pc[11] ),
     .Y(net10),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_buf_1 hold11 (.A(\r3[1] ),
+ sg13cmos5l7t_buf_1 hold11 (.A(\sph[2] ),
     .Y(net11),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_buf_1 hold5 (.A(\pc[8] ),
+    .Y(net5),
     .VDD(VPWR),
     .VSS(VGND));
  sg13cmos5l7t_buf_1 hold6 (.A(\pc[9] ),
     .Y(net6),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_buf_1 hold7 (.A(\pc[4] ),
+ sg13cmos5l7t_buf_1 hold7 (.A(\pc[10] ),
     .Y(net7),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_buf_1 hold8 (.A(\pc[8] ),
+ sg13cmos5l7t_buf_1 hold8 (.A(\pc[5] ),
     .Y(net8),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_buf_1 hold9 (.A(\pc[10] ),
+ sg13cmos5l7t_buf_1 hold9 (.A(\sph[3] ),
     .Y(net9),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_buf_2 max_cap1 (.A(_028_),
+ sg13cmos5l7t_buf_4 max_cap1 (.A(_147_),
     .Y(net1),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_buf_4 max_cap2 (.A(net3),
+ sg13cmos5l7t_buf_2 max_cap2 (.A(_033_),
     .Y(net2),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_buf_2 max_cap3 (.A(_024_),
+ sg13cmos5l7t_buf_8 max_cap3 (.A(rst_n),
     .Y(net3),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_buf_2 max_cap4 (.A(_022_),
+ sg13cmos5l7t_buf_8 max_cap4 (.A(rst_n),
     .Y(net4),
     .VDD(VPWR),
     .VSS(VGND));
- sg13cmos5l7t_buf_8 max_cap5 (.A(rst_n),
-    .Y(net5),
+ sg13cmos5l7t_mux2_1 \view/_0_  (.A0(\low[0] ),
+    .A1(\high[0] ),
+    .S(clknet_1_0__leaf_clk),
+    .Y(uo_out[0]),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 \view/_1_  (.A0(\low[1] ),
+    .A1(\high[1] ),
+    .S(clknet_1_0__leaf_clk),
+    .Y(uo_out[1]),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 \view/_2_  (.A0(\low[2] ),
+    .A1(\high[2] ),
+    .S(clknet_1_1__leaf_clk),
+    .Y(uo_out[2]),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 \view/_3_  (.A0(\low[3] ),
+    .A1(\high[3] ),
+    .S(clknet_1_0__leaf_clk),
+    .Y(uo_out[3]),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 \view/_4_  (.A0(\low[4] ),
+    .A1(\high[4] ),
+    .S(clknet_1_0__leaf_clk),
+    .Y(uo_out[4]),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 \view/_5_  (.A0(\low[5] ),
+    .A1(\high[5] ),
+    .S(clknet_1_1__leaf_clk),
+    .Y(uo_out[5]),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 \view/_6_  (.A0(\low[6] ),
+    .A1(\high[6] ),
+    .S(clknet_1_1__leaf_clk),
+    .Y(uo_out[6]),
+    .VDD(VPWR),
+    .VSS(VGND));
+ sg13cmos5l7t_mux2_1 \view/_7_  (.A0(\low[7] ),
+    .A1(\high[7] ),
+    .S(clknet_1_1__leaf_clk),
+    .Y(uo_out[7]),
     .VDD(VPWR),
     .VSS(VGND));
 endmodule

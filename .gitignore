@@ -1,5 +1,6 @@
 # the local build (runs, views, the assembled tile before promotion, logs, done markers)
 harden/build/
+harden/build.*/
 harden/out/
 harden/lvs/
 harden/precheck_tmp/

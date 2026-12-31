@@ -408,3 +408,45 @@ no clock NDR, slew margin 35%). RTL bench 2,533,000 clocks against the model, 0 
   own bench). The chain on c8 (`harden/chain-c8-maze-t2.log`): the three checks OK,
   assembled, LVS match, precheck passed, gate level 6/6 from seeds 1 and 2 (the maze's
   860,000 clocks 0 mismatches); `docs/layout.png` redrawn. Not promoted.
+
+## Metal4 for the micro slots: c9 with the MicroCPU's t9 (2026-12-30 evening, branch tall-v2)
+
+Ken's question: does the container route any Metal4 of its own over the micro slots, other
+than its power stripes and the center spine? If not, a micro tile in its slot could route
+on Metal4 between the stripe lanes, as the 1x2 tile does. Measured on c8's routed DEF (the
+container's 82 Metal4 signal segments, 38 nets, 1300 um): the tall slot 0, proj2 0, proj4
+two nets (`clk` to the slot and `uo_out_proj2[5]`, 114 um, hugging the first stripe lane
+at x 113.76-131.04), the spine 56 segments of 31 nets (1045 um), the top band under the
+tile's pins 32 (132 um). The micro placeholder's LEF obstructs Metal1-3 over the whole
+slot but Metal4 only on its jumper column, so nothing had kept the container off the
+slots; it stayed off them by itself.
+
+- **Trial m4a** (a scratch worktree): c8's recipe plus a Metal4 routing obstruction over
+  each micro slot's body (the jumper column open). Clean, every signoff count 0; the two
+  nets moved into the spine (Metal4 there 1239 um, 33 nets); router 318 285 292 38 2 2 0,
+  seven iterations against c8's ten; 6736 um of wire (c8 6662).
+- **The MicroCPU** (ttihp27a-um-pettit-microcpu-7t, its HARDEN.md): the stack pointer,
+  MULS and DIVS design would not legalize on the shuttle's micro template (its clock-tree
+  step had built nine trees on the output mux's cone), and, that fixed, would not route on
+  Metal2/Metal3 (t8: 824 violations at iteration 25, stopped on Ken's word: "kill t8 and
+  let's just run with Metal4 open"). Its t9, RT_MAX_LAYER Metal4 with obstructions over
+  the three lanes in the tile's frame (x 3.45-10.85, 33.45-40.85, 63.45-70.85 = 202.08 minus
+  the container's lanes k = 4, 5, 6; the slot is FN with its body at container x
+  115.68-202.08), routed in seven iterations: 3943 um2, 79.2%, hold +0.052, GL 8/8.
+- **The container's side**: `tall_container.container_config` obstructs Metal4 over the
+  micro slots' bodies (the m4a change), and `check_micro_lanes` tests a micro macro's Metal4
+  against the lanes as `check_tall_tile` does the tall one's (the shuttle's
+  `check_micro_tile` does not look at Metal4); `build.py check` runs both for a micro slot.
+  Its first version passed trivially: it reused `def_template_tall.m4_lanes()`, which stops
+  at the 1x2 tile's width, so it saw no lanes over the micro slots; it now continues the
+  pairs across the whole container and prints three lanes per micro slot.
+- **c9** (`harden/build.c8` is the copy of build/ before this `make prepare`; `container
+  TAG=c9`): the same placement and routing as m4a (361 instances, utilization 0.939, 6736 um,
+  seven router iterations, every signoff count 0, hold +7.9, setup +10.4 at 50 ns); no
+  Metal4 signal wire over any slot. `macros/` proj4 = the MicroCPU's t9 (a07628b), its RTL
+  copy and SOURCES.md row. The chain (`harden/chain-c9-microcpu.log`): the three checks OK
+  (the lane check included), collect, assemble, LVS match, precheck passed; the gate-level
+  bench 6/6 once `test/microcpu.py` was the new model and `word()` took the new views ({R3,
+  R2} after MULS and DIVS, SP on the first clock after INSP, PUSH and LDSP; the first run
+  failed the MicroCPU test on the old model). `docs/layout.png` redrawn. **Not promoted**:
+  `local_build/` is still c8 with the TTLC-lite's l11 and the MicroCPU's t4.

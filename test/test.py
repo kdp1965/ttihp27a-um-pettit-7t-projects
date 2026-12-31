@@ -258,15 +258,16 @@ async def cpu_reset(dut):
 
 async def word(dut, m, w, what, check=True):
     """Four clocks (the MicroCPU bench's): w is ui_in for an instruction, the 12-bit address
-    after a JMP; check=False while the registers are not known yet."""
+    after a JMP; check=False while the registers are not known yet.  The views are the
+    2026-12-30 design's (microcpu.py: r32_shown, the SP shown after the instructions that
+    write it)."""
     lo = int(dut.uo_out.value)
     assert lo == m.pc & 0xFF, "%s: PC[7:0] %02x, model PC %03x" % (what, lo, m.pc)
     operand = m.pend
     old = list(m.r)
     m.step(w)
-    wr = () if operand else (w & 3,) if (w >> 4) == 8 and (w & 0xC) else ((), (), (2, 3), (3,))[w & 3] if (w & 0xF8) == 0xF8 else ()
-    r32 = [(old[k] & 0xE) | (m.r[k] & 1) if k in wr else old[k] for k in (2, 3)]
-    r32 = (r32[1] << 4) | r32[0]
+    r32 = old[2] | (old[3] << 4) if operand else m.r32_shown(w, old)
+    p0 = m.sp if not operand and m.spw(w) else m.port        # the first clock after the word: SP after INSP, PUSH, LDSP
     for ph in range(4):
         dut.ui_drive.value = ((w >> (3 * ph)) & 7) if operand else w
         await Timer(HALF, unit="ns")
@@ -283,8 +284,8 @@ async def word(dut, m, w, what, check=True):
             f = int(dut.uo_out.value) >> 4 & 3
             assert f == (m.z << 1) | m.c, "%s after %03x: Z C = %d %d, model %d %d" % (what, w, f >> 1, f & 1, m.z, m.c)
         if ph == 3:
-            port = int(dut.uo_out.value) if check else m.port
-            assert port == m.port, "%s after %03x: {R1, R0} %02x, model %02x" % (what, w, port, m.port)
+            port = int(dut.uo_out.value) if check else p0
+            assert port == p0, "%s after %03x: %s %02x, model %02x" % (what, w, "SP" if not operand and m.spw(w) else "{R1, R0}", port, p0)
         dut.clk.value = 0
     await Timer(1, unit="ns")
 

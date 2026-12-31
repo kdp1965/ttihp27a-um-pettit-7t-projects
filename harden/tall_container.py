@@ -280,6 +280,15 @@ def container_config() -> dict:
     # Metal4 keeps M4.f's wide-metal spacing (0.6) from it, as from the placeholder's
     # obstruction; its stripes are pdngen's, not the router's, and cross anyway
     obstructions.append(obstruction("Metal4", 0, 0, TALL_W + 0.6, TALL_H + 0.6))
+    # The micro slots too (their placeholder obstructs Metal1-3 and the jumper column only):
+    # the micro tiles route on Metal4 between the lanes of the container's stripe pairs, like
+    # the tall one (microcpu-7t t9, 2026-12-30), so the container's own Metal4 keeps to the
+    # spine and the top band. c8 had two nets crossing proj4 there; without them the router
+    # closed in 7 iterations against 10 (trial m4a).
+    for slot in SLOTS:
+        if slot[1] != "tall":
+            box = slot_box(slot)
+            obstructions.append(obstruction("Metal4", box.left + (slot_w - width) - 0.6, box.bottom - 0.6, box.right, box.top + 0.6))
     x = width + t.edge_clearance[pin]
     reach = t.edge_clearance[pin] - t.router_spacing[pin]
     for y1, y2 in ((height, height + t.slot_gap), (top, top + reach)):
@@ -602,9 +611,47 @@ def check_tall_tile(tile_dir: str, macro: str) -> List[str]:
     return errors
 
 
+def micro_lanes(slot) -> List[pya.DBox]:
+    """The container's Metal4 stripe lanes that cross a micro slot's body, in the tile's own
+    frame (the slot is placed FN: x_tile = right edge - x_container)."""
+    width, height = mc.tile_size(PDK, mc.MICRO_TILE_SIZE)
+    die_w = mc.tile_size(PDK, "1x1")[0]
+    trans = slot_trans(slot)
+    body = pya.DBox(0, 0, width, height).transformed(trans)
+    out, k = [], 0
+    # the same stripe pairs as tall_def.m4_lanes(), continued across the whole container
+    # (m4_lanes stops at the 1x2 tile's width)
+    while tall_def.M4_STRIPE_CENTRES[0] + k * tall_def.M4_STRIPE_PITCH < die_w * 1000:
+        x1 = tall_def.M4_STRIPE_CENTRES[0] + k * tall_def.M4_STRIPE_PITCH - tall_def.M4_STRIPE_W // 2 - tall_def.M4_LANE_MARGIN
+        x2 = tall_def.M4_STRIPE_CENTRES[1] + k * tall_def.M4_STRIPE_PITCH + tall_def.M4_STRIPE_W // 2 + tall_def.M4_LANE_MARGIN
+        lane = pya.DBox(x1 / 1000, body.bottom, x2 / 1000, body.top) & body
+        if not lane.empty():
+            out.append(lane.transformed(trans.inverted()))
+        k += 1
+    return out
+
+
+def check_micro_lanes(tile_dir: str, macro: str, slot=None) -> List[str]:
+    """A micro tile's Metal4 out of the lanes of the container's stripes (as check_tall_tile
+    does for the tall one; the shuttle's check_micro_tile does not look at Metal4)."""
+    slot = slot or next(s for s in SLOTS if s[1] != "tall")
+    errors = []
+    layout = pya.Layout()
+    layout.read(mc.micro_tile_layout_path(tile_dir, macro))
+    top = layout.cell(macro)
+    index = layout.find_layer(*mc.gds_layer(PDK, tech_map[PDK].project_top_metal_layer))
+    if top is not None and index is not None:
+        m4 = pya.Region(top.begin_shapes_rec(index)).merged()
+        for lane in micro_lanes(slot):
+            hit = m4 & pya.Region(lane.to_itype(layout.dbu))
+            if not hit.is_empty():
+                errors.append(f"Metal4 in the container's stripe lane {lane.left:.2f}-{lane.right:.2f}: {hit.count()} shapes, e.g. {hit.bbox().to_dtype(layout.dbu)}")
+    return errors
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 4 and sys.argv[1] in ("check-tall", "check-micro"):
-        errors = check_tall_tile(sys.argv[2], sys.argv[3]) if sys.argv[1] == "check-tall" else mc.check_micro_tile(PDK, sys.argv[2], sys.argv[3])
+        errors = check_tall_tile(sys.argv[2], sys.argv[3]) if sys.argv[1] == "check-tall" else mc.check_micro_tile(PDK, sys.argv[2], sys.argv[3]) + check_micro_lanes(sys.argv[2], sys.argv[3])
         print(f"{sys.argv[1]} {sys.argv[3]}:", "OK" if not errors else "\n  ".join(["", *errors]))
         sys.exit(1 if errors else 0)
     raise SystemExit(__doc__)
