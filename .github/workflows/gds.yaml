@@ -56,6 +56,12 @@ jobs:
         with:
           name: tt_submission
 
+      - name: Checkout the TTLC-lite's repository (its bench and flash model serve the tall slot's checks)
+        uses: actions/checkout@v7
+        with:
+          repository: kdp1965/ttihp27a-um-pettit-ttlc-7t
+          path: ttlc-repo
+
       - name: Install the ihp-sg13cmos5l PDK
         uses: TinyTapeout/ciel-action@v1
         with:
@@ -89,7 +95,7 @@ jobs:
           cd test
           rm -f tb.vcd tb.fst results.xml
           GATES=yes make clean
-          GATES=yes make
+          GATES=yes TTLC_REPO=${{ github.workspace }}/ttlc-repo make
           # make succeeds even if tests fail, so check results.xml
           python -m cocotb_tools.check_results results.xml
 
