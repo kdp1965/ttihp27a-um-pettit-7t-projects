@@ -366,7 +366,9 @@ container's run and both designs re-hardened on it. NOT promoted: `main` keeps t
   "Circuits match uniquely", the precheck passed, gate level 6/6 (168 flops initialized;
   `test/tb.v` has the PSRAM model on uio[6] beside the flash model, SD1 muxed between
   them). `macros/` holds l11's views and `macros/rtl/` its RTL (the core with the skip fix).
-  Not promoted (`local_build/` is c7 with l8).
+  PROMOTED (Ken, 2026-12-30 evening: "Promote l11 to local_build and the c8 assembly"):
+  `local_build/` is this assembly, c8 with l11, the Micro Maze t2 and the MicroCPU t4;
+  `docs/layout.png` and `docs/tall_layout.png` are rendered from it.
 
 ## The third 7T design: the Micro Maze (2026-12-30, branch tall-v2)
 

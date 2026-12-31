@@ -1,6 +1,6 @@
 {
   "top": "tt_um_pettit_7t_projects",
-  "container_run": "build/ihp-sg13cmos5l/tt_um_pettit_7t_projects/src/runs/c7",
+  "container_run": "build/ihp-sg13cmos5l/tt_um_pettit_7t_projects/src/runs/c8",
   "container_metrics": {
     "route__drc_errors": 0,
     "magic__drc_error__count": 0,
@@ -18,7 +18,7 @@
       "select": 3
     },
     "proj2": {
-      "macro": "tt_um_pettit_adpcm_7t",
+      "macro": "tt_um_pettit_micro_maze_7t",
       "select": 0
     },
     "proj4": {
