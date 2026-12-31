@@ -90,8 +90,8 @@ svg = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/
 <text x="70" y="212" class="s b" font-size="58" fill="url(#title)" letter-spacing="-1.5">Designs in 7T</text>
 <rect x="%(boxx).0f" y="%(boxy).0f" width="%(boxw)d" height="%(boxh)d" rx="14" fill="#0f2a22" stroke="#3ddc84" stroke-width="2.5"/>
 <text x="%(boxcx).0f" y="%(boxcy).0f" class="m b" font-size="34" text-anchor="middle" fill="#3ddc84">7T</text>
-<text x="72" y="274" class="s" font-size="22" fill="#d5dcec">The shuttle's micro tile container with its left column</text>
-<text x="72" y="302" class="s" font-size="22" fill="#d5dcec">made one slot, two tiles high, and every design in</text>
+<text x="72" y="274" class="s" font-size="22" fill="#d5dcec">A custom micro tile container with its left column</text>
+<text x="72" y="302" class="s" font-size="22" fill="#d5dcec">two tiles high and every design using</text>
 <text x="72" y="330" class="s" font-size="22" fill="#d5dcec"><tspan class="b" fill="#ffffff">Michael Bell's seven-track cells</tspan>.</text>
 
 %(legend)s
