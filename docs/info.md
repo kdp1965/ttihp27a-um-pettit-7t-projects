@@ -52,7 +52,7 @@ RTL, its bench and its own datasheet.
 ### Tile selection
 
 The two upper bidirectional pins, `uio[7]` and `uio[6]`, are the container's select inputs,
-and the chip never drives them. `uio[7]` high connects the 1x2 slot to the tile's pins. With
+and the chip never drives them. Driving `uio[7]` high connects the 1x2 slot to the tile's pins. With
 `uio[7]` low, `uio[6]` chooses between the two micro slots: high selects the upper right slot
 and low selects the lower right slot. While the 1x2 slot is selected, `uio[6]` is also that
 slot's seventh bidirectional pin, as the next section describes.
@@ -84,8 +84,8 @@ running would receive a partial first clock pulse, because the clock gate is com
 
 The seven lower bidirectional pins belong to the 1x2 slot. The TTLC-lite drives them as its
 QSPI interface while it is selected, and the container turns all of them into inputs whenever
-a micro slot is selected. `uio[6]` is the TTLC-lite's PSRAM chip select while the 1x2 slot is
-selected and the micro slot select otherwise. `uio[7]` is always an input.
+a micro slot is selected. The pin `uio[6]` is the TTLC-lite's PSRAM chip select while the 1x2
+slot is selected and the micro slot select otherwise. The pin `uio[7]` is always an input.
 
 The pinout matches the Tiny Tapeout QSPI Pmod, which places the flash on chip select 0 and its
 two PSRAMs on the two upper pins:
@@ -176,7 +176,7 @@ The 8-bit address of an instruction selects one bit of the I/O map:
 | 0x60 - 0x63 | `D0` to `D3`, the direct output flops | |
 | 0x80 - 0xFF | `M0` to `M2047`, a PSRAM bit | One byte of the PSRAM per bit; `X0` to `X2047` are the same addresses named for the external device |
 
-A minimal program reads as follows. `IEN ONE` and `OEN ONE` enable the inputs and the outputs,
+A minimal program reads as follows. The instructions `IEN ONE` and `OEN ONE` enable the inputs and the outputs,
 `LD IN0` and `AND IN1` compute the AND of two chain inputs, `STO OUT0` writes it to the first
 chain output, and `NOPO` runs the scan that makes it visible. Any address not in the table
 reads 0.
