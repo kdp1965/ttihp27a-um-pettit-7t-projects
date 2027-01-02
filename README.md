@@ -22,7 +22,7 @@ datasheets of all three.
 
 All three use Michael Bell's
 [seven-track cell library](https://github.com/MichaelBell/ihp-cmos5l-7t) for IHP sg13cmos5l. The
-library has not been taped out before, so these designs are also its functional test.
+library has not been taped out before, so these designs will be part of its functional tests.
 
 ## TTLC
 

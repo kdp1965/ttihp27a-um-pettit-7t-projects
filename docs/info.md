@@ -19,7 +19,8 @@ full datasheet.
 
 The designs are built with Michael Bell's
 [seven-track standard cell library](https://github.com/MichaelBell/ihp-cmos5l-7t) for IHP
-sg13cmos5l. The library has not been tested in silicon, and these designs are its functional test.
+sg13cmos5l. The library has not been tested in silicon, and these designs will be part of its
+functional tests.
 
 ### Structure of the tile
 
