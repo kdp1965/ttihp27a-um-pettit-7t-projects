@@ -1,11 +1,11 @@
 # Tiny Tapeout project information
 project:
-  title:        "The 7T projects tile: the TTLC-lite, the MicroCPU and the Micro Maze in a 7T library, in a custom micro tile container"
+  title:        "7T Projects: TTLC, MicroCPU and Micro Maze"
   author:       "Ken Pettit"
   discord:      "busy_courgette_50064"
-  description:  "The shuttle's micro tile container with its left column made one 1x2 tile holding the TTLC-lite (an MC14500B controller fetching from the QSPI Pmod's flash); the right column holds the MicroCPU's and the Micro Maze's (VGA) 7T ports, all in Michael Bell's sg13cmos5l7t library."
+  description:  "Three designs in one tile, selected by two pins: a programmable logic controller with a 1-bit CPU, a 4-bit CPU that runs programs from a host, and an endless scrolling VGA maze"
   language:     "Verilog"
-  clock_hz:     50000000            # the TTLC-lite and the container were hardened at 50 MHz, the micro tiles at 20 (the maze wants 25.175)
+  clock_hz:     50000000            # TTLC's maximum; MicroCPU runs at up to 20 MHz and Micro Maze at 25.175 MHz
 
   # How many tiles your design occupies? A single tile is about 167x108 uM.
   tiles: "1x1"
@@ -23,34 +23,34 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: "tile ui_in[0]"
-  ui[1]: "tile ui_in[1]"
-  ui[2]: "tile ui_in[2]"
-  ui[3]: "tile ui_in[3]"
-  ui[4]: "tile ui_in[4]"
-  ui[5]: "tile ui_in[5]"
-  ui[6]: "tile ui_in[6]"
-  ui[7]: "tile ui_in[7]"
+  ui[0]: "TTLC chain in / CPU n0 / Maze color 0"
+  ui[1]: "TTLC P1 / CPU n1 / Maze color 1"
+  ui[2]: "TTLC P2 / CPU n2 / Maze background 0"
+  ui[3]: "TTLC P3 / CPU n3 / Maze background 1"
+  ui[4]: "TTLC P4 / CPU op0 / Maze hold"
+  ui[5]: "TTLC P5 / CPU op1 / Maze big cells"
+  ui[6]: "TTLC P6 / CPU op2 / Maze select 0"
+  ui[7]: "TTLC run / CPU op3 / Maze select 1"
 
   # Outputs
-  uo[0]: "tile uo_out[0]"
-  uo[1]: "tile uo_out[1]"
-  uo[2]: "tile uo_out[2]"
-  uo[3]: "tile uo_out[3]"
-  uo[4]: "tile uo_out[4]"
-  uo[5]: "tile uo_out[5]"
-  uo[6]: "tile uo_out[6]"
-  uo[7]: "tile uo_out[7]"
+  uo[0]: "TTLC chain out / CPU out0 / Maze R1"
+  uo[1]: "TTLC chain clock / CPU out1 / Maze G1"
+  uo[2]: "TTLC chain latch / CPU out2 / Maze B1"
+  uo[3]: "TTLC D0 / CPU out3 / Maze VSYNC"
+  uo[4]: "TTLC D1 / CPU out4 / Maze R0"
+  uo[5]: "TTLC D2 / CPU out5 / Maze G0"
+  uo[6]: "TTLC D3 / CPU out6 / Maze B0"
+  uo[7]: "TTLC external CS / CPU out7 / Maze HSYNC"
 
   # Bidirectional pins
-  uio[0]: "tall tile uio[0]"
-  uio[1]: "tall tile uio[1]"
-  uio[2]: "tall tile uio[2]"
-  uio[3]: "tall tile uio[3]"
-  uio[4]: "tall tile uio[4]"
-  uio[5]: "tall tile uio[5]"
-  uio[6]: "select[0]"
-  uio[7]: "select[1]"
+  uio[0]: "TTLC flash CS"
+  uio[1]: "TTLC SD0"
+  uio[2]: "TTLC SD1"
+  uio[3]: "TTLC SCK"
+  uio[4]: "TTLC SD2"
+  uio[5]: "TTLC SD3"
+  uio[6]: "Select 0 / TTLC PSRAM CS"
+  uio[7]: "Select 1"
 
 # Do not change!
 yaml_version: 6
